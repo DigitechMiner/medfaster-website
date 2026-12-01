@@ -11,6 +11,7 @@ const POPUPS: { id: ModalId; label: string }[] = [
   { id: "get-started", label: "Get Started" },
   { id: "get-app", label: "Get the App" },
   { id: "request-demo", label: "Request a Demo" },
+  { id: "investor", label: "Series A" },
 ];
 const popupParam = () => new URLSearchParams(window.location.search).get("kr-popup") ?? "";
 // Elements whose text editors can change

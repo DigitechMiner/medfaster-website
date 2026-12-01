@@ -42,6 +42,19 @@ export const POPUPS_DEFAULTS = {
     successBody: "Our team will contact you shortly to schedule your KeRaeva demo.",
     closeLabel: "Close",
   },
+  // Shown once per visit a few seconds after someone arrives (not on the
+  // Investors page). The figures come from Pages → Investors → Round, from the
+  // round marked Current.
+  seriesA: {
+    show: true,
+    delaySeconds: 4,
+    badge: "Now raising",
+    heading: "Our Series A Is **Open**",
+    body: "KeRaeva is raising its Series A to grow our team, our reach and our product across Canada. If you're interested in investing, we'd love to hear from you.",
+    showRoundDetails: true,
+    primaryButton: { label: "Learn More & Invest", link: "/investors" },
+    dismissLabel: "Maybe later",
+  },
 };
 
 export type PopupsContent = typeof POPUPS_DEFAULTS;

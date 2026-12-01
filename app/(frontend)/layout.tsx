@@ -18,6 +18,8 @@ import { SiteSettingsProvider } from "@/components/providers/site-settings";
 import { HeaderFooterProvider } from "@/components/providers/header-footer";
 import { TrackingProvider } from "@/components/providers/tracking";
 import { getTracking } from "@/lib/cms/tracking";
+import { pagePath } from "@/lib/cms/page-addresses";
+import { visibleRounds } from "@/lib/investors/rounds";
 
 // Favicon comes from Settings → Site Settings → Branding
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,7 +48,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   // Shared by the header, footer, popups and buttons on every page
-  const [siteSettings, headerFooter, popups, tracking, { isEnabled: previewing }] = await Promise.all([getSiteSettings(), getHeaderFooter(), getPageContent("popups"), getTracking(), draftMode()]);
+  const [siteSettings, headerFooter, popups, tracking, { isEnabled: previewing }, investors, investorsPath] = await Promise.all([getSiteSettings(), getHeaderFooter(), getPageContent("popups"), getTracking(), draftMode(), getPageContent("investors"), pagePath("investors")]);
+  // The round marked Current on the Investors page, for the Series A pop-up
+  const current = visibleRounds(investors.round.rounds).find((round) => round.current);
+  const currentRound = current ? { name: current.name, items: current.items } : null;
   return (
     <html lang="en" className={fonts}>
       <body
@@ -59,7 +64,7 @@ export default async function RootLayout({
         <TrackingProvider value={tracking}>
         <Preloader />
         {children}
-        <GlobalModals content={popups} />
+        <GlobalModals content={popups} currentRound={currentRound} investorsPath={investorsPath} />
         <ScrollReveal />
         <ToastContainer
           position="top-right"

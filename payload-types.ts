@@ -5222,6 +5222,25 @@ export interface PagePopup {
     successBody?: string | null;
     closeLabel?: string | null;
   };
+  seriesA?: {
+    show?: boolean | null;
+    delaySeconds?: number | null;
+    badge?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    body?: string | null;
+    showRoundDetails?: boolean | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+       */
+      link?: string | null;
+    };
+    dismissLabel?: string | null;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -6917,6 +6936,23 @@ export interface PagePopupsSelect<T extends boolean = true> {
         successHeading?: T;
         successBody?: T;
         closeLabel?: T;
+      };
+  seriesA?:
+    | T
+    | {
+        show?: T;
+        delaySeconds?: T;
+        badge?: T;
+        heading?: T;
+        body?: T;
+        showRoundDetails?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+            };
+        dismissLabel?: T;
       };
   _status?: T;
   updatedAt?: T;
