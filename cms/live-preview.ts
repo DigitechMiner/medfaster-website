@@ -5,7 +5,10 @@ import { PAGE_REGISTRY } from "../content/pages";
 // refreshes it as you type (drafts autosave every second). The page opens
 // through /api/preview, which turns on draft mode for signed-in editors only.
 
-const PAGE_PATHS: Record<string, string> = Object.fromEntries(Object.values(PAGE_REGISTRY).map((page) => [page.slug, page.path]));
+// Pop-ups have no page of their own: preview them open over the home page
+const PAGE_PATHS: Record<string, string> = Object.fromEntries(
+  Object.values(PAGE_REGISTRY).map((page) => [page.slug, "popup" in page && page.popup ? `${page.path}?kr-popup=get-started` : page.path])
+);
 
 export const PREVIEW_GLOBALS = [...Object.values(PAGE_REGISTRY).map((page) => page.slug), "header-footer"];
 export const PREVIEW_COLLECTIONS = ["pages"];

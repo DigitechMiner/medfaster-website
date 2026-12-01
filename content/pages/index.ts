@@ -3,10 +3,12 @@
 export type PageEntry = {
   slug: string;
   label: string;
-  // Where the page lives on the website
+  // Where the page lives on the website ("/" for content that isn't a page of its own)
   path: string;
   description: string;
   defaults: object;
+  // Pop-up windows shown over any page: no web address of their own
+  popup?: boolean;
 };
 
 import { HOME_DEFAULTS } from "./home";

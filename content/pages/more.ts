@@ -39,6 +39,7 @@ export const MORE_PAGES = {
     slug: "page-popups",
     label: "Pop-ups",
     path: "/",
+    popup: true,
     description: "Text in the Get Started, Get the App and Request a Demo pop-ups. App store links are in Site Settings.",
     defaults: POPUPS_DEFAULTS,
   },

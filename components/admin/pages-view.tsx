@@ -137,16 +137,16 @@ export async function PagesView({ initPageResult, params, searchParams }: AdminV
                   <IconChip icon={FileText} />
                   <div className="kr-row__text">
                     <h2>{page.label}</h2>
-                    <span className="kr-muted kr-small">{SITE_URL.replace(/^https?:\/\//, "")}{page.path}</span>
+                    <span className="kr-muted kr-small">{isPopup(page) ? "Pop-up windows · open on any page" : `${SITE_URL.replace(/^https?:\/\//, "")}${page.path}`}</span>
                   </div>
-                  <Badge tone="success">Live</Badge>
+                  <Badge tone={isPopup(page) ? "info" : "success"}>{isPopup(page) ? "Pop-ups" : "Live"}</Badge>
                 </div>
                 <p className="kr-muted">{page.description}</p>
                 <div className="kr-page-card__foot">
                   <span className="kr-muted kr-small">{page.updatedAt ? `Edited ${relativeTime(page.updatedAt).toLowerCase()}` : "Not edited yet"}</span>
                   <div className="kr-inline">
-                    <ButtonLink href={`${SITE_URL}${page.path}`} icon={ExternalLink} variant="ghost" size="sm" external>View</ButtonLink>
-                    <ButtonLink href={adminUrl(`/globals/${page.slug}?visual=1`)} icon={SquarePen} variant="secondary" size="sm" external>Edit page</ButtonLink>
+                    {!isPopup(page) && <ButtonLink href={`${SITE_URL}${page.path}`} icon={ExternalLink} variant="ghost" size="sm" external>View</ButtonLink>}
+                    <ButtonLink href={adminUrl(`/globals/${page.slug}?visual=1`)} icon={SquarePen} variant="secondary" size="sm" external>{isPopup(page) ? "Edit pop-ups" : "Edit page"}</ButtonLink>
                   </div>
                 </div>
               </article>
@@ -157,4 +157,9 @@ export async function PagesView({ initPageResult, params, searchParams }: AdminV
       </div>
     </DefaultTemplate>
   );
+}
+
+// Pop-ups (Get Started, Get the App, Request a Demo) open over any page and have no address
+function isPopup(page: object) {
+  return "popup" in page && Boolean((page as { popup?: boolean }).popup);
 }
