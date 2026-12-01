@@ -1652,6 +1652,22 @@ export interface Tracking {
  */
 export interface HeaderFooter {
   id: number;
+  announcementBar?: {
+    show?: boolean | null;
+    messages?:
+      | {
+          text?: string | null;
+          linkLabel?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    secondsPerMessage?: number | null;
+    closeLabel?: string | null;
+  };
   header?: {
     menu?:
       | {
@@ -5252,6 +5268,21 @@ export interface TrackingSelect<T extends boolean = true> {
  * via the `definition` "header-footer_select".
  */
 export interface HeaderFooterSelect<T extends boolean = true> {
+  announcementBar?:
+    | T
+    | {
+        show?: T;
+        messages?:
+          | T
+          | {
+              text?: T;
+              linkLabel?: T;
+              link?: T;
+              id?: T;
+            };
+        secondsPerMessage?: T;
+        closeLabel?: T;
+      };
   header?:
     | T
     | {

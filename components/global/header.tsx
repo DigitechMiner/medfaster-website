@@ -10,6 +10,7 @@ import { useModalStore } from "@/stores/modalStore";
 import { cn } from "@/lib/utils";
 import { resolveLink } from "@/lib/links";
 import { useHeaderFooter } from "@/components/providers/header-footer";
+import { AnnouncementBar } from "./announcement-bar";
 import { useSiteSettings } from "@/components/providers/site-settings";
 import type { HeaderFooter } from "@/content/header-footer";
 
@@ -151,6 +152,7 @@ export default function Header({ children }: HeaderProps) {
 
   return (
     <>
+      <AnnouncementBar />
       <div className="w-full bg-white rounded-lg md:rounded-xl lg:rounded-2xl xl:rounded-3xl">
         <header className="relative z-50 w-full flex items-center justify-between p-2 md:p-4 lg:p-6 xl:p-8 px-4 md:px-8 lg:px-16 xl:px-16">
           {/* Left Side - Mobile Menu + Logo */}

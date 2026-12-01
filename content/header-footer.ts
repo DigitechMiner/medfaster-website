@@ -3,6 +3,16 @@
 // Links can be a page (/about), a full URL, or #get-app, #get-started,
 // #request-demo or #start-hiring to open the matching popup or recruiter sign-up.
 export const HEADER_FOOTER_DEFAULTS = {
+  // Slim bar above the header on every page. With more than one message it
+  // rotates (pausing while hovered); visitors can close it until it changes.
+  announcementBar: {
+    show: true,
+    messages: [
+      { text: "We're raising our Series A. Investors, let's talk.", linkLabel: "Learn more", link: "/investors" },
+    ],
+    secondsPerMessage: 6,
+    closeLabel: "Close announcement",
+  },
   header: {
     menu: [
       { label: "Home", link: "/", dropdownLinks: [] as { label: string; link: string; description: string }[] },
