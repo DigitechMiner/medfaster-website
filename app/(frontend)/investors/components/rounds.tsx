@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, FileText, TrendingUp } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ChevronLeft, ChevronRight, FileText, Pause, Play, TrendingUp } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { Paragraph } from "@/components/ui/paragraph";
 import { IconChip } from "@/components/ui/icon-chip";
@@ -11,6 +11,23 @@ import { visibleRounds } from "@/lib/investors/rounds";
 // Funding rounds as sliding cards (Pages → Investors → Round). Every round
 // added in the admin becomes a slide; the one marked Current shows first.
 // Swipe or scroll on touch screens, arrows and dots everywhere.
+// With more than one round it moves on every 3 seconds, sliding forward to the
+// last round and then back to the first. It pauses while hovered, focused or
+// touched, has a pause button, and stays still for reduced-motion visitors.
+
+const AUTO_SECONDS = 3;
+
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false
+  );
+}
 
 export function RoundsCard({ round }: { round: InvestorsContent["round"] }) {
   const rounds = visibleRounds(round.rounds);
@@ -59,6 +76,41 @@ export function RoundsCard({ round }: { round: InvestorsContent["round"] }) {
     return () => observer.disconnect();
   }, [active]);
 
+  // Auto-slide: forward to the last round, then back to the first, and so on
+  const reducedMotion = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const direction = useRef(1);
+  const touchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoplay = rounds.length > 1 && !reducedMotion;
+  const running = autoplay && !stopped && !hovered && !touched;
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => {
+      const current = activeRef.current;
+      let next = current + direction.current;
+      if (next < 0 || next >= rounds.length) {
+        direction.current *= -1;
+        next = current + direction.current;
+      }
+      goTo(next);
+    }, AUTO_SECONDS * 1000);
+    return () => clearInterval(timer);
+  }, [running, rounds.length, goTo]);
+
+  useEffect(() => () => {
+    if (touchTimer.current) clearTimeout(touchTimer.current);
+  }, []);
+
+  // A touch pauses for a few seconds so people can read or swipe
+  const onTouch = () => {
+    setTouched(true);
+    if (touchTimer.current) clearTimeout(touchTimer.current);
+    touchTimer.current = setTimeout(() => setTouched(false), 6000);
+  };
+
   const onScroll = () => {
     const track = trackRef.current;
     if (!track || !track.clientWidth) return;
@@ -69,7 +121,19 @@ export function RoundsCard({ round }: { round: InvestorsContent["round"] }) {
     "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E9EAEB] text-[#252B37] transition-colors hover:border-[#F3651B] hover:text-[#F3651B] disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50";
 
   return (
-    <div className="rounded-2xl lg:rounded-3xl bg-white p-6 lg:p-7 shadow-sm" role="region" aria-roledescription="carousel" aria-label={round.heading}>
+    <div
+      className="rounded-2xl lg:rounded-3xl bg-white p-6 lg:p-7 shadow-sm"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={round.heading}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHovered(false);
+      }}
+      onTouchStart={onTouch}
+    >
       <div className="flex items-center gap-3">
         <IconChip icon={TrendingUp} size="sm" />
         <div className="flex-1 min-w-0">
@@ -84,6 +148,11 @@ export function RoundsCard({ round }: { round: InvestorsContent["round"] }) {
         </div>
         {rounds.length > 1 && (
           <div className="flex items-center gap-1.5">
+            {autoplay && (
+              <button type="button" className={arrow} onClick={() => setStopped((value) => !value)} aria-label={stopped ? "Play slideshow" : "Pause slideshow"}>
+                {stopped ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
+              </button>
+            )}
             <button type="button" className={arrow} onClick={() => goTo(active - 1)} disabled={active <= 0} aria-label={round.previousLabel}>
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -97,6 +166,7 @@ export function RoundsCard({ round }: { round: InvestorsContent["round"] }) {
       <div
         ref={trackRef}
         onScroll={onScroll}
+        aria-live={running ? "off" : "polite"}
         className="mt-5 flex items-start snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain transition-[height] duration-300 motion-reduce:transition-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={height ? { height } : undefined}
       >

@@ -106,6 +106,7 @@ export function AnnouncementBar() {
                   active ? "opacity-100" : "opacity-0 pointer-events-none"
                 )}
               >
+                {message.dot === "green" || message.dot === "orange" ? <StatusDot color={message.dot} /> : null}
                 <span>{message.text}</span>
                 {message.linkLabel && resolved.kind !== "none" && (
                   <>
@@ -156,5 +157,16 @@ export function AnnouncementBar() {
         </button>
       </div>
     </div>
+  );
+}
+
+// Green: a round that's raising now (gently pulses). Orange: a completed round.
+function StatusDot({ color }: { color: "green" | "orange" }) {
+  const fill = color === "green" ? "bg-[#17B26A]" : "bg-[#F3651B]";
+  return (
+    <span className="relative mr-2 inline-flex h-2 w-2 align-middle" aria-hidden="true">
+      {color === "green" && <span className={`absolute inline-flex h-full w-full rounded-full ${fill} opacity-70 motion-safe:animate-ping`} />}
+      <span className={`relative inline-flex h-2 w-2 rounded-full ${fill}`} />
+    </span>
   );
 }

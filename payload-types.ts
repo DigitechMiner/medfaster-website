@@ -1656,6 +1656,10 @@ export interface HeaderFooter {
     show?: boolean | null;
     messages?:
       | {
+          /**
+           * Green for a round that's raising now, orange for a completed round.
+           */
+          dot?: ('green' | 'orange' | 'none') | null;
           text?: string | null;
           linkLabel?: string | null;
           /**
@@ -5321,6 +5325,7 @@ export interface HeaderFooterSelect<T extends boolean = true> {
         messages?:
           | T
           | {
+              dot?: T;
               text?: T;
               linkLabel?: T;
               link?: T;

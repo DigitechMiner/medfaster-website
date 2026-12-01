@@ -100,6 +100,22 @@ function stringField(key: string, value: string, path: string): Field {
       admin: { description: "Icon from the site's icon set." },
     };
   }
+  // Coloured status dot in front of a message (announcement bar)
+  if (key === "dot") {
+    return {
+      name: key,
+      label: "Dot",
+      type: "select",
+      defaultValue: value,
+      enumName: `e_${shortName(path)}`,
+      options: [
+        { label: "Green · now raising / open", value: "green" },
+        { label: "Orange · round completed", value: "orange" },
+        { label: "No dot", value: "none" },
+      ],
+      admin: { description: "Green for a round that's raising now, orange for a completed round." },
+    };
+  }
   if (isFileKey(key)) {
     return {
       name: key,

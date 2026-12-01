@@ -8,7 +8,7 @@ export const HEADER_FOOTER_DEFAULTS = {
   announcementBar: {
     show: true,
     messages: [
-      { text: "We're raising our Series A. Investors, let's talk.", linkLabel: "Learn more", link: "/investors" },
+      { dot: "green", text: "We're raising our Series A. Investors, let's talk.", linkLabel: "Learn more", link: "/investors" },
     ],
     secondsPerMessage: 6,
     closeLabel: "Close announcement",
