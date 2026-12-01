@@ -2,24 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  BarChart3,
-  Briefcase,
-  Code2,
-  CircleHelp,
-  FileText,
-  Image as ImageIcon,
-  Inbox,
-  LayoutDashboard,
-  Newspaper,
-  Quote,
-  Scale,
-  Settings,
-  PanelsTopLeft,
-  UserCog,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { BarChart3, Briefcase, CalendarClock, CircleHelp, Code2, FileText, Image as ImageIcon, Inbox, LayoutDashboard, Newspaper, PanelsTopLeft, Quote, Scale, Settings, UserCog, Users, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
   label: string;
@@ -41,6 +24,7 @@ const ICONS = {
   layout: PanelsTopLeft,
   jobs: Briefcase,
   posts: Newspaper,
+  schedule: CalendarClock,
   testimonials: Quote,
   team: Users,
   faqs: CircleHelp,

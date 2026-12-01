@@ -9,8 +9,8 @@ export const Posts: CollectionConfig = {
   admin: {
     group: "Content",
     useAsTitle: "title",
-    defaultColumns: ["title", "author", "_status", "publishedDate"],
-    description: "Articles on the Blog page. Only published posts appear on the website.",
+    defaultColumns: ["title", "schedule", "publishedDate", "author"],
+    description: "Articles on the Blog page. A published post with a future date is scheduled: it appears on the website at that date and time. Plan many at once under Blog Schedule.",
     components: { beforeListTable: ["/components/admin/status-tabs#StatusTabs"] },
     preview: (doc) => `/blog/${doc.slug}`,
   },
@@ -27,17 +27,33 @@ export const Posts: CollectionConfig = {
         { name: "author", type: "text", required: true, defaultValue: "KeRaeva Team" },
         {
           name: "publishedDate",
-          label: "Publish date",
+          label: "Publish date & time",
           type: "date",
           required: true,
           defaultValue: () => new Date().toISOString(),
-          admin: { date: { pickerAppearance: "dayOnly", displayFormat: "MMM d, yyyy" } },
+          admin: {
+            date: { pickerAppearance: "dayAndTime", displayFormat: "MMM d, yyyy h:mm a", timeIntervals: 15 },
+            description: "Pick a future date and time, then Publish, to schedule the post. Times are in your computer's timezone.",
+          },
         },
       ],
     },
     { name: "excerpt", type: "textarea", required: true, admin: { description: "One or two sentences shown on the blog list." } },
     { name: "coverImage", label: "Cover image", type: "upload", relationTo: "media", required: true },
     textList("tags", { label: "Tags", itemLabel: "Tag" }),
+    // Live / Scheduled / Draft, worked out from the status and publish date
+    {
+      name: "schedule",
+      label: "Status",
+      type: "ui",
+      admin: {
+        position: "sidebar",
+        components: {
+          Field: "/components/admin/post-schedule#PostScheduleField",
+          Cell: "/components/admin/post-schedule#PostScheduleCell",
+        },
+      },
+    },
     { name: "featured", type: "checkbox", defaultValue: false, admin: { position: "sidebar" } },
     { name: "content", type: "richText", required: true },
   ],

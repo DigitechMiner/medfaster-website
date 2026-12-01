@@ -5,7 +5,7 @@ import { getBlogPosts, getJobs } from "@/lib/cms/content";
 import { getAddressMoves } from "@/lib/cms/page-addresses";
 
 // Refreshed hourly so new articles and openings are listed without a redeploy
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Pages given a new address in the admin are listed under it

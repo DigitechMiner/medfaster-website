@@ -27,6 +27,8 @@ import { ClickToEdit as ClickToEdit_509bb3d5db95a22b8e2726c0c352bfc2 } from '../
 import { VisualEditor as VisualEditor_0705cd7448fe624d07252be67ecd56c5 } from '../../../components/admin/visual-editor'
 import { RedirectToPages as RedirectToPages_1208d42ab95975fe253667d79d423c49 } from '../../../components/admin/redirect-to-pages'
 import { StatusTabs as StatusTabs_87ac15abbebc49d5e4ede6825ad68f7c } from '../../../components/admin/status-tabs'
+import { PostScheduleField as PostScheduleField_273c7acb3278922296da23a3771b8149 } from '../../../components/admin/post-schedule'
+import { PostScheduleCell as PostScheduleCell_273c7acb3278922296da23a3771b8149 } from '../../../components/admin/post-schedule'
 import { InboxView as InboxView_f019da0a41a6dd77524109fa2a1a5a17 } from '../../../components/admin/inbox-view'
 import { AdminNav as AdminNav_17372ecfb774b723c45e7850896fd315 } from '../../../components/admin/nav'
 import { AdminIcon as AdminIcon_626e24b987f1ce07afe3d44061a1a2bf } from '../../../components/admin/graphics'
@@ -37,6 +39,7 @@ import { LoginIntro as LoginIntro_9c2c6aa4c80f74f35c72289d10b9d6c7 } from '../..
 import { Dashboard as Dashboard_17cbb53d1dcdedc66c123d519d2cff79 } from '../../../components/admin/dashboard'
 import { PagesView as PagesView_01fabdda2de8e79a477fbc788fec77ee } from '../../../components/admin/pages-view'
 import { AnalyticsView as AnalyticsView_e90e55e15670048fc5c26ec3cfcb9be3 } from '../../../components/admin/analytics-view'
+import { BlogScheduleView as BlogScheduleView_b52e358ecbc49e637aff3581e7541a14 } from '../../../components/admin/blog-schedule-view'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
@@ -71,6 +74,8 @@ export const importMap = {
   "/components/admin/visual-editor#VisualEditor": VisualEditor_0705cd7448fe624d07252be67ecd56c5,
   "/components/admin/redirect-to-pages#RedirectToPages": RedirectToPages_1208d42ab95975fe253667d79d423c49,
   "/components/admin/status-tabs#StatusTabs": StatusTabs_87ac15abbebc49d5e4ede6825ad68f7c,
+  "/components/admin/post-schedule#PostScheduleField": PostScheduleField_273c7acb3278922296da23a3771b8149,
+  "/components/admin/post-schedule#PostScheduleCell": PostScheduleCell_273c7acb3278922296da23a3771b8149,
   "/components/admin/inbox-view#InboxView": InboxView_f019da0a41a6dd77524109fa2a1a5a17,
   "/components/admin/nav#AdminNav": AdminNav_17372ecfb774b723c45e7850896fd315,
   "/components/admin/graphics#AdminIcon": AdminIcon_626e24b987f1ce07afe3d44061a1a2bf,
@@ -81,6 +86,7 @@ export const importMap = {
   "/components/admin/dashboard#Dashboard": Dashboard_17cbb53d1dcdedc66c123d519d2cff79,
   "/components/admin/pages-view#PagesView": PagesView_01fabdda2de8e79a477fbc788fec77ee,
   "/components/admin/analytics-view#AnalyticsView": AnalyticsView_e90e55e15670048fc5c26ec3cfcb9be3,
+  "/components/admin/blog-schedule-view#BlogScheduleView": BlogScheduleView_b52e358ecbc49e637aff3581e7541a14,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }

@@ -64,6 +64,7 @@ export default buildConfig({
         dashboard: { Component: "/components/admin/dashboard#Dashboard" },
         pages: { Component: "/components/admin/pages-view#PagesView", path: "/pages", meta: { title: "Pages" } },
         analytics: { Component: "/components/admin/analytics-view#AnalyticsView", path: "/analytics", meta: { title: "Analytics" } },
+        blogSchedule: { Component: "/components/admin/blog-schedule-view#BlogScheduleView", path: "/blog-schedule", meta: { title: "Blog Schedule" } },
       },
     },
   },

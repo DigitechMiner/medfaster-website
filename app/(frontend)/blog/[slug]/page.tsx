@@ -22,6 +22,9 @@ import { BASE_OPEN_GRAPH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 // Published posts are generated at build time; new ones render on first visit
 // and refresh whenever a post is saved.
 export const dynamicParams = true;
+// Refresh every 5 minutes so scheduled posts appear on time
+export const revalidate = 300;
+
 
 type Props = { params: Promise<{ slug: string }> };
 

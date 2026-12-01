@@ -53,6 +53,7 @@ export async function AdminNav({ payload, user, visibleEntities }: NavProps) {
         ...(globals.has("header-footer") ? [{ label: "Header & Footer", href: adminUrl("/globals/header-footer"), icon: "layout" as const }] : []),
         ...(collection("jobs") ? [{ label: "Job Openings", href: adminUrl("/collections/jobs"), icon: "jobs" as const }] : []),
         ...(collection("posts") ? [{ label: "Blog Posts", href: adminUrl("/collections/posts"), icon: "posts" as const }] : []),
+        ...(collection("posts") ? [{ label: "Blog Schedule", href: adminUrl("/blog-schedule"), icon: "schedule" as const }] : []),
         ...(collection("testimonials") ? [{ label: "Testimonials", href: adminUrl("/collections/testimonials"), icon: "testimonials" as const }] : []),
         ...(collection("team-members") ? [{ label: "Team", href: adminUrl("/collections/team-members"), icon: "team" as const }] : []),
         ...(collection("faqs") ? [{ label: "FAQs", href: adminUrl("/collections/faqs"), icon: "faqs" as const }] : []),

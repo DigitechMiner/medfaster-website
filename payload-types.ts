@@ -779,7 +779,7 @@ export interface Job {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Articles on the Blog page. Only published posts appear on the website.
+ * Articles on the Blog page. A published post with a future date is scheduled: it appears on the website at that date and time. Plan many at once under Blog Schedule.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
@@ -792,6 +792,9 @@ export interface Post {
    */
   slug: string;
   author: string;
+  /**
+   * Pick a future date and time, then Publish, to schedule the post. Times are in your computer's timezone.
+   */
   publishedDate: string;
   /**
    * One or two sentences shown on the blog list.

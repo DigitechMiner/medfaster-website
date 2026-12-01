@@ -166,7 +166,8 @@ export const getBlogPosts = cache(
     fromCms<BlogPost[]>([], async (payload) => {
       const result = await payload.find({
         collection: "posts",
-        where: { _status: { equals: "published" } },
+        // Scheduled posts (published with a future date) stay hidden until then
+        where: { and: [{ _status: { equals: "published" } }, { publishedDate: { less_than_equal: new Date().toISOString() } }] },
         sort: "-publishedDate",
         depth: 1,
         limit: 200,
@@ -185,7 +186,14 @@ export const getBlogPost = cache(
     fromCms<BlogArticle | null>(null, async (payload) => {
       const result = await payload.find({
         collection: "posts",
-        where: { and: [{ slug: { equals: slug } }, { _status: { equals: "published" } }] },
+        // Editors previewing can open a scheduled post before it goes live
+        where: {
+          and: [
+            { slug: { equals: slug } },
+            { _status: { equals: "published" } },
+            ...((await isPreview()) ? [] : [{ publishedDate: { less_than_equal: new Date().toISOString() } }]),
+          ],
+        },
         depth: 1,
         limit: 1,
       });
