@@ -7,11 +7,13 @@ import { stripAccents } from "@/components/ui/accent-text";
 import { getPageContent } from "@/lib/cms/content";
 import { getTeam } from "@/lib/cms/team";
 import { AboutSections } from "./sections";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text, images and buttons come from the admin panel (Pages → About)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("about");
-  return { title: stripAccents(seo.title), description: seo.description };
+  const canonical = await pagePath("about");
+  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
 }
 
 export default async function AboutUsPage() {

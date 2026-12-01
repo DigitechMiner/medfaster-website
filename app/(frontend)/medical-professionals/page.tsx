@@ -19,15 +19,19 @@ import {
 import { UrgentStaffingSection } from "@/components/section/urgent-staffing";
 import { ShiftToPaymentSection } from "@/components/section/shift-to-payment";
 import { Screen } from "@/components/global/screen";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text, images and buttons come from the admin panel (Pages → Healthcare Professionals)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("professionals");
+  const canonical = await pagePath("professionals");
   return {
+    alternates: { canonical },
     title: stripAccents(seo.title),
     description: seo.description,
     openGraph: {
       ...BASE_OPEN_GRAPH,
+      url: canonical,
       title: stripAccents(seo.shareTitle || seo.title),
       description: seo.shareDescription || seo.description,
     },

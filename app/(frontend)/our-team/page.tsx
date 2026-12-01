@@ -11,11 +11,13 @@ import { AccentText, stripAccents } from "@/components/ui/accent-text";
 import { getPageContent } from "@/lib/cms/content";
 import { getTeam } from "@/lib/cms/team";
 import { TeamGrid } from "./team-grid";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text comes from Pages → Our Team; people from Content → Team
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("ourTeam");
-  return { title: stripAccents(seo.title), description: seo.description };
+  const canonical = await pagePath("ourTeam");
+  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
 }
 
 export default async function TeamPage() {

@@ -2268,6 +2268,10 @@ export interface PageHome {
  */
 export interface PageProfessional {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /medical-professionals. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -2972,6 +2976,10 @@ export interface PageProfessional {
  */
 export interface PageOrganization {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /medical-organizations. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -3463,6 +3471,10 @@ export interface PageOrganization {
  */
 export interface PageContact {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /contact-us. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -3534,6 +3546,10 @@ export interface PageContact {
  */
 export interface PageInvestor {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /investors. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -3780,6 +3796,10 @@ export interface PageInvestor {
  */
 export interface PageSupport {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /support. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -3864,6 +3884,10 @@ export interface PageSupport {
  */
 export interface PagePricing {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /subscriptions. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -4024,6 +4048,10 @@ export interface PageBlog {
  */
 export interface PageAbout {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /about. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -4325,6 +4353,10 @@ export interface PageAbout {
  */
 export interface PageKeraevaAi {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /keraeva-ai. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -4955,6 +4987,10 @@ export interface PageKeraevaAi {
  */
 export interface PageOurTeam {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /our-team. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -4998,6 +5034,10 @@ export interface PageOurTeam {
  */
 export interface PageComingSoon {
   id: number;
+  /**
+   * The page's web address: keraeva.com/your-address. Leave empty to keep /coming-soon. After you publish, the old address forwards to the new one, so existing links keep working. Changes reach the live site within about a minute.
+   */
+  pageAddress?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -5512,6 +5552,7 @@ export interface PageHomeSelect<T extends boolean = true> {
  * via the `definition` "page-professionals_select".
  */
 export interface PageProfessionalsSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -5730,6 +5771,7 @@ export interface PageProfessionalsSelect<T extends boolean = true> {
  * via the `definition` "page-organizations_select".
  */
 export interface PageOrganizationsSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -5926,6 +5968,7 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
  * via the `definition` "page-contact_select".
  */
 export interface PageContactSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -5987,6 +6030,7 @@ export interface PageContactSelect<T extends boolean = true> {
  * via the `definition` "page-investors_select".
  */
 export interface PageInvestorsSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -6120,6 +6164,7 @@ export interface PageInvestorsSelect<T extends boolean = true> {
  * via the `definition` "page-support_select".
  */
 export interface PageSupportSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -6190,6 +6235,7 @@ export interface PageSupportSelect<T extends boolean = true> {
  * via the `definition` "page-pricing_select".
  */
 export interface PagePricingSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -6330,6 +6376,7 @@ export interface PageBlogSelect<T extends boolean = true> {
  * via the `definition` "page-about_select".
  */
 export interface PageAboutSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -6449,6 +6496,7 @@ export interface PageAboutSelect<T extends boolean = true> {
  * via the `definition` "page-keraeva-ai_select".
  */
 export interface PageKeraevaAiSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -6621,6 +6669,7 @@ export interface PageKeraevaAiSelect<T extends boolean = true> {
  * via the `definition` "page-our-team_select".
  */
 export interface PageOurTeamSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {
@@ -6666,6 +6715,7 @@ export interface PageOurTeamSelect<T extends boolean = true> {
  * via the `definition` "page-coming-soon_select".
  */
 export interface PageComingSoonSelect<T extends boolean = true> {
+  pageAddress?: T;
   seo?:
     | T
     | {

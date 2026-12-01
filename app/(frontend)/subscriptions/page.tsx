@@ -8,11 +8,13 @@ import { Paragraph } from "@/components/ui/paragraph";
 import { AccentText, stripAccents } from "@/components/ui/accent-text";
 import { getPageContent } from "@/lib/cms/content";
 import { PricingCards } from "./components/pricing-cards";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text and plans come from the admin panel (Pages → Pricing)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("pricing");
-  return { title: stripAccents(seo.title), description: seo.description };
+  const canonical = await pagePath("pricing");
+  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
 }
 
 export default async function SubscriptionsPage() {

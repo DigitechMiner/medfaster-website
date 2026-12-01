@@ -16,15 +16,19 @@ import {
   SmartFeaturesSection,
   PrinciplesSection,
 } from "./sections";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text, images and buttons come from the admin panel (Pages → KeRaeva AI)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("keraevaAi");
+  const canonical = await pagePath("keraevaAi");
   return {
+    alternates: { canonical },
     title: stripAccents(seo.title),
     description: seo.description,
     openGraph: {
       ...BASE_OPEN_GRAPH,
+      url: canonical,
       title: stripAccents(seo.shareTitle || seo.title),
       description: seo.shareDescription || seo.description,
     },

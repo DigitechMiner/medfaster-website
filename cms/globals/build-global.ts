@@ -2,6 +2,7 @@ import type { GlobalConfig } from "payload";
 import { anyone, isLoggedIn } from "../access";
 import { revalidateGlobal } from "../hooks/revalidate";
 import { fieldsFromDefaults, humanize } from "../fields/from-defaults";
+import { pageAddressField } from "../fields/page-address";
 
 // One admin screen per page, one tab per section, pre-filled with the current content
 export function buildGlobal(options: {
@@ -12,6 +13,8 @@ export function buildGlobal(options: {
   defaults: Record<string, Record<string, unknown>>;
   /** Draft → Publish with autosave, used by Live Preview */
   drafts?: boolean;
+  /** Built-in path of a page whose web address editors can change */
+  addressPath?: string;
 }): GlobalConfig {
   return {
     slug: options.slug,
@@ -26,6 +29,7 @@ export function buildGlobal(options: {
     versions: options.drafts ? { max: 20, drafts: { autosave: { interval: 1000 } } } : { max: 20 },
     hooks: { afterChange: [revalidateGlobal] },
     fields: [
+      ...(options.addressPath ? [pageAddressField(options.addressPath)] : []),
       {
         type: "tabs",
         tabs: Object.entries(options.defaults).map(([name, section]) => ({

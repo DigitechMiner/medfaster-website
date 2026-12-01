@@ -17,15 +17,19 @@ import { Footer } from "@/components/global/footer";
 import { Screen } from "@/components/global/screen";
 import { UrgentStaffingSection } from "@/components/section/urgent-staffing";
 import { ShiftToPaymentSection } from "@/components/section/shift-to-payment";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text, images and buttons come from the admin panel (Pages → Healthcare Organizations)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("organizations");
+  const canonical = await pagePath("organizations");
   return {
+    alternates: { canonical },
     title: stripAccents(seo.title),
     description: seo.description,
     openGraph: {
       ...BASE_OPEN_GRAPH,
+      url: canonical,
       title: stripAccents(seo.shareTitle || seo.title),
       description: seo.shareDescription || seo.description,
     },

@@ -4,6 +4,7 @@ import { HEADER_FOOTER_DEFAULTS } from "../../content/header-footer";
 import { TRACKING_DEFAULTS } from "../../content/tracking";
 import { PAGE_REGISTRY } from "../../content/pages";
 import { buildGlobal } from "./build-global";
+import { ADDRESSABLE_PAGES } from "../../lib/page-addresses";
 
 export const SiteSettings = buildGlobal({
   slug: "site-settings",
@@ -30,8 +31,9 @@ export const TrackingGlobal = buildGlobal({
   defaults: TRACKING_DEFAULTS as unknown as Record<string, Record<string, unknown>>,
 });
 
-export const PageGlobals: GlobalConfig[] = Object.values(PAGE_REGISTRY).map((page) =>
+export const PageGlobals: GlobalConfig[] = Object.entries(PAGE_REGISTRY).map(([key, page]) =>
   buildGlobal({
+    addressPath: (ADDRESSABLE_PAGES as Record<string, string>)[key],
     slug: page.slug,
     label: page.label,
     group: "Pages",

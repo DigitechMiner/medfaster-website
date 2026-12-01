@@ -9,11 +9,13 @@ import { getPageContent } from "@/lib/cms/content";
 import { InvestorsHero } from "./components/hero";
 import { WhyKeraeva } from "./components/why";
 import { InvestorContact } from "./components/contact";
+import { pagePath } from "@/lib/cms/page-addresses";
 
 // Text, round details and the pitch deck PDF come from the admin panel (Pages → Investors)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("investors");
-  return { title: stripAccents(seo.title), description: seo.description };
+  const canonical = await pagePath("investors");
+  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
 }
 
 export default async function InvestorsPage() {

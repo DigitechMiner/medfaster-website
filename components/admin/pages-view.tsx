@@ -42,13 +42,16 @@ export async function PagesView({ initPageResult, params, searchParams }: AdminV
       .filter((page) => (visibleEntities.globals as string[]).includes(page.slug))
       .map(async (page) => {
         let updatedAt: string | undefined;
+        // A new address set under Page address
+        let path = page.path;
         try {
-          const doc = (await payload.findGlobal({ slug: page.slug as Parameters<typeof payload.findGlobal>[0]["slug"], depth: 0, user, overrideAccess: false })) as { updatedAt?: string };
+          const doc = (await payload.findGlobal({ slug: page.slug as Parameters<typeof payload.findGlobal>[0]["slug"], depth: 0, user, overrideAccess: false })) as { updatedAt?: string; pageAddress?: string | null };
           updatedAt = doc?.updatedAt;
+          if (doc?.pageAddress) path = `/${doc.pageAddress}`;
         } catch {
           // not readable
         }
-        return { ...page, updatedAt };
+        return { ...page, path, updatedAt };
       })
   );
 
