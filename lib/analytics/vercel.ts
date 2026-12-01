@@ -24,6 +24,23 @@ function rows(data: VisitRow[], key: string, metric: "visitors" | "pageviews", r
   return data.map((row) => ({ label: row[key] === "Others" ? "Other" : rename(String(row[key] ?? "")), value: Number(row[metric]) || 0 }));
 }
 
+// Vercel returns at most 100 rows per query, so longer periods (a quarter or
+// a year) are read in windows of up to 100 days
+const DAY_MS = 86_400_000;
+const MAX_DAYS = 100;
+
+async function dailyVisitors(period: Period, token: string) {
+  const windows: { since: string; until: string }[] = [];
+  for (let start = period.start.getTime(); start < period.end.getTime(); start += MAX_DAYS * DAY_MS) {
+    const end = Math.min(start + MAX_DAYS * DAY_MS, period.end.getTime());
+    windows.push({ since: new Date(start).toISOString(), until: new Date(end).toISOString() });
+  }
+  const parts = await Promise.all(
+    windows.map((window) => query<(VisitRow & { timestamp: string })[]>("aggregate", { ...window, by: "day", limit: MAX_DAYS }, token))
+  );
+  return parts.flat();
+}
+
 export async function vercelReport(period: Period): Promise<SourceResult<WebReport>> {
   const token = process.env.VERCEL_ANALYTICS_TOKEN;
   if (!token) return { status: "not-connected", missing: ["VERCEL_ANALYTICS_TOKEN"] };
@@ -31,7 +48,7 @@ export async function vercelReport(period: Period): Promise<SourceResult<WebRepo
   try {
     const [totals, daily, pages, referrers, countries, devices] = await Promise.all([
       query<{ visitors: number; pageviews: number }>("count", range, token),
-      query<(VisitRow & { timestamp: string })[]>("aggregate", { ...range, by: "day", limit: 400 }, token),
+      dailyVisitors(period, token),
       query<VisitRow[]>("aggregate", { ...range, by: "requestPath", limit: 8 }, token),
       query<VisitRow[]>("aggregate", { ...range, by: "referrerHostname", limit: 8 }, token),
       query<VisitRow[]>("aggregate", { ...range, by: "country", limit: 8 }, token),
