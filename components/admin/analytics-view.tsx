@@ -5,7 +5,7 @@ import type { AdminViewServerProps } from "payload";
 import { DefaultTemplate } from "@payloadcms/next/templates";
 import { getTracking } from "@/lib/cms/tracking";
 import { cleanContainerId, cleanMeasurementId, cleanPixelId } from "@/lib/tracking";
-import { RANGES, REFRESH_SECONDS, type RangeDays, type SourceResult, type WebReport } from "@/lib/analytics/types";
+import { RANGES, REFRESH_SECONDS, lastDays, type RangeDays, type SourceResult, type WebReport } from "@/lib/analytics/types";
 import { vercelReport } from "@/lib/analytics/vercel";
 import { googleReport } from "@/lib/analytics/google";
 import { metaReport } from "@/lib/analytics/meta";
@@ -13,6 +13,7 @@ import { inboxReport } from "@/lib/analytics/inbox";
 import { Badge, ButtonLink, IconChip, PageHeader } from "./ui";
 import { DailyColumns, formatNumber, RankList } from "./charts";
 import { adminUrl } from "./paths";
+import { ReportMenu } from "./report-menu";
 
 const SETTINGS_URL = adminUrl("/globals/tracking");
 const VERCEL_ENV_URL = "https://vercel.com/digitech-miners-projects/general-keraeva-website/settings/environment-variables";
@@ -34,11 +35,12 @@ export async function AnalyticsView({ initPageResult, params, searchParams }: Ad
   const pixelId = cleanPixelId(trackingCodes.metaPixelId);
   const googleSource = [gtmId ? `Tag Manager on · ${gtmId}` : "", gaId ? `Analytics code on · ${gaId}` : ""].filter(Boolean).join(" · ") || "Tracking code off";
 
+  const period = lastDays(days);
   const [vercel, google, meta, inbox] = await Promise.all([
-    vercelReport(days),
-    googleReport(days, propertyId),
-    metaReport(days, pixelId),
-    inboxReport(days, payload, user),
+    vercelReport(period),
+    googleReport(period, propertyId),
+    metaReport(period, pixelId),
+    inboxReport(period, payload, user),
   ]);
 
   const metaLeads = meta.status === "ok" ? meta.data.events.filter((e) => e.label === "Lead" || e.label === "Contact").reduce((sum, e) => sum + e.value, 0) : null;
@@ -67,7 +69,12 @@ export async function AnalyticsView({ initPageResult, params, searchParams }: Ad
         <PageHeader
           title="Analytics"
           subtitle={`Visitors and sign-ups on keraeva.com over the last ${days} days. Numbers refresh every ${REFRESH_SECONDS / 60} minutes.`}
-          actions={<ButtonLink href={SETTINGS_URL} icon={Settings} variant="secondary">Tracking &amp; Analytics settings</ButtonLink>}
+          actions={
+            <>
+              <ButtonLink href={SETTINGS_URL} icon={Settings} variant="secondary">Tracking &amp; Analytics settings</ButtonLink>
+              <ReportMenu days={days} />
+            </>
+          }
         />
         <div className="kr-segmented kr-status-tabs" role="group" aria-label="Time period">
           {RANGES.map((range) => (

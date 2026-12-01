@@ -2204,3 +2204,49 @@ html.kr-visual .live-preview-toolbar {
     }
   }
 }
+
+// Analytics → Download report
+.kr-report {
+  position: relative;
+}
+.kr-report__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: min(320px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--kr-surface);
+  border: 1px solid var(--kr-border);
+  border-radius: var(--kr-radius-lg, 12px);
+  box-shadow: var(--kr-shadow-raised);
+  p {
+    margin: 0;
+  }
+  .kr-field select {
+    width: 100%;
+  }
+  .kr-btn {
+    width: 100%;
+  }
+}
+.kr-report__error {
+  color: #b42318;
+  font-size: 13px;
+}
+.kr-spin {
+  animation: kr-spin 0.9s linear infinite;
+}
+@keyframes kr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-spin {
+    animation-duration: 3s;
+  }
+}

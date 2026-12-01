@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { headers } from "next/headers";
-import { REFRESH_SECONDS, errorMessage, fillDays, type RangeDays, type Row, type SourceResult, type WebReport } from "./types";
+import { REFRESH_SECONDS, errorMessage, fillDays, periodDates, type Period, type Row, type SourceResult, type WebReport } from "./types";
 
 // Google Analytics 4 Data API for the property set in Settings → Tracking &
 // Analytics → Google Analytics Property ID.
@@ -111,7 +111,7 @@ function toRows(report: Report, rename: (label: string) => string = (l) => l): R
   return (report.rows ?? []).map((row) => ({ label: rename(row.dimensionValues?.[0]?.value ?? ""), value: Number(row.metricValues?.[0]?.value) || 0 }));
 }
 
-export async function googleReport(days: RangeDays, propertyId: string): Promise<SourceResult<WebReport>> {
+export async function googleReport(period: Period, propertyId: string): Promise<SourceResult<WebReport>> {
   const credentials = (() => {
     try {
       return readCredentials();
@@ -127,7 +127,7 @@ export async function googleReport(days: RangeDays, propertyId: string): Promise
   if (missing.length) return { status: "not-connected", missing };
   try {
     const token = credentials ? await keyAccessToken(credentials) : await keylessAccessToken(oidcToken!);
-    const dateRanges = [{ startDate: `${days - 1}daysAgo`, endDate: "today" }];
+    const dateRanges = [periodDates(period)];
     const call = async (path: string, body: object) => {
       const response = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:${path}`, {
         method: "POST",
@@ -163,7 +163,7 @@ export async function googleReport(days: RangeDays, propertyId: string): Promise
       status: "ok",
       data: {
         totals: { visitors: totalValues[0], pageviews: totalValues[1], sessions: totalValues[2] },
-        daily: fillDays(days, byDay),
+        daily: fillDays(period, byDay),
         pages: toRows(pages),
         sources: toRows(sources, (l) => (l === "(direct)" ? "Direct" : l || "Unknown")),
         countries: toRows(countries, (l) => l || "Unknown"),

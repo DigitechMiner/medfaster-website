@@ -1,4 +1,4 @@
-import { REFRESH_SECONDS, countryName, errorMessage, fillDays, periodStart, type RangeDays, type Row, type SourceResult, type WebReport } from "./types";
+import { REFRESH_SECONDS, countryName, errorMessage, fillDays, type Period, type Row, type SourceResult, type WebReport } from "./types";
 
 // Vercel Web Analytics (already collecting on keraeva.com through <Analytics />).
 // Read with a Vercel access token in VERCEL_ANALYTICS_TOKEN.
@@ -24,14 +24,14 @@ function rows(data: VisitRow[], key: string, metric: "visitors" | "pageviews", r
   return data.map((row) => ({ label: row[key] === "Others" ? "Other" : rename(String(row[key] ?? "")), value: Number(row[metric]) || 0 }));
 }
 
-export async function vercelReport(days: RangeDays): Promise<SourceResult<WebReport>> {
+export async function vercelReport(period: Period): Promise<SourceResult<WebReport>> {
   const token = process.env.VERCEL_ANALYTICS_TOKEN;
   if (!token) return { status: "not-connected", missing: ["VERCEL_ANALYTICS_TOKEN"] };
-  const range = { since: periodStart(days).toISOString(), until: new Date().toISOString() };
+  const range = { since: period.start.toISOString(), until: period.end.toISOString() };
   try {
     const [totals, daily, pages, referrers, countries, devices] = await Promise.all([
       query<{ visitors: number; pageviews: number }>("count", range, token),
-      query<(VisitRow & { timestamp: string })[]>("aggregate", { ...range, by: "day", limit: 100 }, token),
+      query<(VisitRow & { timestamp: string })[]>("aggregate", { ...range, by: "day", limit: 400 }, token),
       query<VisitRow[]>("aggregate", { ...range, by: "requestPath", limit: 8 }, token),
       query<VisitRow[]>("aggregate", { ...range, by: "referrerHostname", limit: 8 }, token),
       query<VisitRow[]>("aggregate", { ...range, by: "country", limit: 8 }, token),
@@ -41,7 +41,7 @@ export async function vercelReport(days: RangeDays): Promise<SourceResult<WebRep
       status: "ok",
       data: {
         totals: { visitors: totals.visitors, pageviews: totals.pageviews },
-        daily: fillDays(days, new Map(daily.map((d) => [String(d.timestamp).slice(0, 10), Number(d.visitors) || 0]))),
+        daily: fillDays(period, new Map(daily.map((d) => [String(d.timestamp).slice(0, 10), Number(d.visitors) || 0]))),
         pages: rows(pages, "requestPath", "pageviews"),
         sources: rows(referrers, "referrerHostname", "visitors", (l) => l || "Direct / unknown"),
         countries: rows(countries, "country", "visitors", countryName),

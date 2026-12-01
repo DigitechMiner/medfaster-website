@@ -1,5 +1,5 @@
 import type { BasePayload, TypedUser } from "payload";
-import { errorMessage, fillDays, periodStart, type InboxReport, type RangeDays, type SourceResult } from "./types";
+import { errorMessage, fillDays, type InboxReport, type Period, type SourceResult } from "./types";
 
 const TYPE_LABELS: Record<string, string> = {
   demo: "Demo requests",
@@ -10,11 +10,11 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 // Form submissions saved to the admin Inbox during the period
-export async function inboxReport(days: RangeDays, payload: BasePayload, user: TypedUser | null): Promise<SourceResult<InboxReport>> {
+export async function inboxReport(period: Period, payload: BasePayload, user: TypedUser | null): Promise<SourceResult<InboxReport>> {
   try {
     const result = await payload.find({
       collection: "form-submissions",
-      where: { createdAt: { greater_than_equal: periodStart(days).toISOString() } },
+      where: { and: [{ createdAt: { greater_than_equal: period.start.toISOString() } }, { createdAt: { less_than: period.end.toISOString() } }] },
       select: { type: true, createdAt: true },
       depth: 0,
       limit: 5000,
@@ -35,7 +35,7 @@ export async function inboxReport(days: RangeDays, payload: BasePayload, user: T
       data: {
         total: result.docs.length,
         byType: Object.keys(TYPE_LABELS).map((type) => ({ label: TYPE_LABELS[type], value: byType.get(type) ?? 0 })),
-        daily: fillDays(days, byDay),
+        daily: fillDays(period, byDay),
       },
     };
   } catch (error) {
