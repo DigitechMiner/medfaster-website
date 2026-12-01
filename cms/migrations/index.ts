@@ -11,8 +11,9 @@ import * as migration_20261120_103958_page_drafts from './20261120_103958_page_d
 import * as migration_20261201_071417_investors_page from './20261201_071417_investors_page';
 import * as migration_20261201_074535_page_addresses from './20261201_074535_page_addresses';
 import * as migration_20261201_075028_announcement_bar from './20261201_075028_announcement_bar';
-import * as migration_20261201_093000_footer_investors_link from './20261201_093000_footer_investors_link';
 import * as migration_20261201_080500_launch_blog_posts from './20261201_080500_launch_blog_posts';
+import * as migration_20261201_083024_blog_article_text from './20261201_083024_blog_article_text';
+import * as migration_20261201_093000_footer_investors_link from './20261201_093000_footer_investors_link';
 
 export const migrations = [
   {
@@ -81,13 +82,18 @@ export const migrations = [
     name: '20261201_075028_announcement_bar',
   },
   {
-    up: migration_20261201_093000_footer_investors_link.up,
-    down: migration_20261201_093000_footer_investors_link.down,
-    name: '20261201_093000_footer_investors_link'
-  },
-  {
     up: migration_20261201_080500_launch_blog_posts.up,
     down: migration_20261201_080500_launch_blog_posts.down,
     name: '20261201_080500_launch_blog_posts',
+  },
+  {
+    up: migration_20261201_083024_blog_article_text.up,
+    down: migration_20261201_083024_blog_article_text.down,
+    name: '20261201_083024_blog_article_text',
+  },
+  {
+    up: migration_20261201_093000_footer_investors_link.up,
+    down: migration_20261201_093000_footer_investors_link.down,
+    name: '20261201_093000_footer_investors_link'
   },
 ];

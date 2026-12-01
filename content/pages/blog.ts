@@ -19,4 +19,20 @@ export const BLOG_DEFAULTS = {
     body: "The latest news, technologies, and resources from our team.",
     buttonLabel: "View all posts",
   },
+  // Each article page (Content → Blog Posts → any post)
+  article: {
+    backLabel: "All articles",
+    readingTimeLabel: "{minutes} min read",
+    shareLabel: "Share this article",
+    copyLinkLabel: "Copy link",
+    copiedLabel: "Link copied",
+    cta: {
+      show: true,
+      heading: "Hiring Healthcare Staff?\nLet's **Talk**",
+      body: "See how KeRaeva helps healthcare organizations across Canada hire faster and fill urgent shifts.",
+      primaryButton: { label: "Request a Demo", link: "#request-demo" },
+      secondaryButton: { label: "Get the App", link: "#get-app" },
+    },
+    moreHeading: "Keep **Reading**",
+  },
 };

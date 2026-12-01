@@ -4052,6 +4052,42 @@ export interface PageBlog {
     body?: string | null;
     buttonLabel?: string | null;
   };
+  article?: {
+    backLabel?: string | null;
+    /**
+     * Words in {curly brackets} are filled in automatically. Keep them exactly as they are.
+     */
+    readingTimeLabel?: string | null;
+    shareLabel?: string | null;
+    copyLinkLabel?: string | null;
+    copiedLabel?: string | null;
+    cta?: {
+      show?: boolean | null;
+      /**
+       * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+       */
+      heading?: string | null;
+      body?: string | null;
+      primaryButton?: {
+        label?: string | null;
+        /**
+         * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+         */
+        link?: string | null;
+      };
+      secondaryButton?: {
+        label?: string | null;
+        /**
+         * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+         */
+        link?: string | null;
+      };
+    };
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    moreHeading?: string | null;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -6396,6 +6432,35 @@ export interface PageBlogSelect<T extends boolean = true> {
         heading?: T;
         body?: T;
         buttonLabel?: T;
+      };
+  article?:
+    | T
+    | {
+        backLabel?: T;
+        readingTimeLabel?: T;
+        shareLabel?: T;
+        copyLinkLabel?: T;
+        copiedLabel?: T;
+        cta?:
+          | T
+          | {
+              show?: T;
+              heading?: T;
+              body?: T;
+              primaryButton?:
+                | T
+                | {
+                    label?: T;
+                    link?: T;
+                  };
+              secondaryButton?:
+                | T
+                | {
+                    label?: T;
+                    link?: T;
+                  };
+            };
+        moreHeading?: T;
       };
   _status?: T;
   updatedAt?: T;
