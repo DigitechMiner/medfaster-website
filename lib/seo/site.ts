@@ -17,6 +17,7 @@ export const PUBLIC_ROUTES = [
   "/blog",
   "/subscriptions",
   "/contact-us",
+  "/investors",
   "/support",
   "/privacy-policy",
   "/terms-conditions",

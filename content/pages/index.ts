@@ -14,6 +14,7 @@ import { MORE_PAGES } from "./more";
 import { PROFESSIONALS_DEFAULTS } from "./professionals";
 import { ORGANIZATIONS_DEFAULTS } from "./organizations";
 import { CONTACT_DEFAULTS } from "./contact";
+import { INVESTORS_DEFAULTS } from "./investors";
 import { SUPPORT_DEFAULTS } from "./support";
 import { PRICING_DEFAULTS } from "./pricing";
 import { CAREERS_DEFAULTS } from "./careers";
@@ -47,6 +48,13 @@ export const PAGE_REGISTRY = {
     path: "/contact-us",
     description: "Title, introduction and labels on the Contact Us page. The phone number and location are in Site Settings.",
     defaults: CONTACT_DEFAULTS,
+  },
+  investors: {
+    slug: "page-investors",
+    label: "Investors",
+    path: "/investors",
+    description: "Raising badge, round details, pitch deck PDF and the investor contact form on the Investors page.",
+    defaults: INVESTORS_DEFAULTS,
   },
   support: {
     slug: "page-support",

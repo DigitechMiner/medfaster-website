@@ -43,6 +43,7 @@ export const SUBMISSION_TYPES: Record<string, { label: string; tone: string }> =
   support: { label: "Support", tone: "warning" },
   demo: { label: "Demo request", tone: "info" },
   newsletter: { label: "Newsletter", tone: "neutral" },
+  investor: { label: "Investor", tone: "success" },
 };
 
 export const SUBMISSION_STATUS: Record<string, { label: string; tone: string }> = {

@@ -24,6 +24,18 @@ export type LeadPayload =
       website?: string;
     }
   | {
+      type: "investor";
+      name: string;
+      email: string;
+      firm?: string;
+      investorType?: string;
+      chequeSize?: string;
+      phone?: string;
+      message?: string;
+      wantsDeck?: "yes";
+      website?: string;
+    }
+  | {
       type: "support";
       issueType: string;
       subject: string;
@@ -36,6 +48,8 @@ export type LeadPayload =
 export interface LeadResult {
   ok: boolean;
   message: string;
+  // Investor pitch deck link, when one was asked for and a deck is uploaded
+  downloadUrl?: string;
 }
 
 // Messages from Site Settings → Forms
@@ -55,6 +69,7 @@ export async function submitLead(payload: LeadPayload, messages: LeadMessages = 
     return {
       ok: response.ok,
       message: data.message ?? (response.ok ? "Thank you." : "Something went wrong. Please try again."),
+      downloadUrl: typeof data.downloadUrl === "string" ? data.downloadUrl : undefined,
     };
   } catch {
     return { ok: false, message: messages.networkErrorMessage || "Network error. Please check your connection and try again." };

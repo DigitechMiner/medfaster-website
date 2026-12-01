@@ -8,6 +8,7 @@ import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 
 import { Users } from "./cms/collections/Users";
 import { Media } from "./cms/collections/Media";
+import { Documents } from "./cms/collections/Documents";
 import { Jobs } from "./cms/collections/Jobs";
 import { Posts } from "./cms/collections/Posts";
 import { Testimonials } from "./cms/collections/Testimonials";
@@ -66,7 +67,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [Users, Media, Pages, Jobs, Posts, Testimonials, TeamMembers, Faqs, LegalDocuments, FormSubmissions],
+  collections: [Users, Media, Documents, Pages, Jobs, Posts, Testimonials, TeamMembers, Faqs, LegalDocuments, FormSubmissions],
   globals: [SiteSettings, TrackingGlobal, HeaderFooterGlobal, ...PageGlobals],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
@@ -87,7 +88,7 @@ export default buildConfig({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       // Same database columns with or without Blob, so migrations made locally match production
       alwaysInsertFields: true,
-      collections: { media: true },
+      collections: { media: true, documents: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
       clientUploads: true,
     }),

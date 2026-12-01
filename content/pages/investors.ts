@@ -1,0 +1,104 @@
+// Investors page content. These defaults are what the site shows until the page
+// is edited in the admin panel (Pages → Investors). The pitch deck PDF is
+// uploaded there too; it stays private and is handed out only after a visitor
+// sends their name and email.
+export const INVESTORS_DEFAULTS = {
+  seo: {
+    title: "Investors | KeRaeva",
+    description: "KeRaeva is raising. Download our pitch deck or talk to our team about investing in the AI-powered healthcare workforce platform for Canada.",
+  },
+  pageHeader: {
+    title: "Investors",
+    breadcrumb: "Investors",
+  },
+  hero: {
+    // Leave empty to hide the badge (e.g. when the round closes)
+    badge: "Now raising · Open to investor conversations",
+    heading: "Invest in the Future of Healthcare Staffing in Canada",
+    body: "KeRaeva is an AI-powered healthcare workforce platform connecting healthcare organizations and professionals across Canada. We're actively raising to grow our team, our reach and our product, and we'd love to talk with investors who share that vision.",
+    deckButtonLabel: "Download Pitch Deck",
+    contactButtonLabel: "Talk to Our Team",
+  },
+  // Round details. A row shows only once its value is filled in, and the card
+  // shows only once at least one row has a value.
+  round: {
+    show: true,
+    heading: "Our Current Round",
+    subheading: "Key details at a glance",
+    items: [
+      { label: "Stage", value: "" },
+      { label: "Raising", value: "" },
+      { label: "Use of funds", value: "" },
+      { label: "Minimum cheque", value: "" },
+    ],
+    note: "Full details are in our pitch deck.",
+  },
+  why: {
+    show: true,
+    eyebrow: "Why KeRaeva",
+    heading: "A Platform That's Already **Live**",
+    body: "We've built and launched a working product for healthcare professionals and the organizations that hire them. Here's what it does today.",
+    items: [
+      { icon: "Sparkles", title: "AI Interviews & Scorecards", description: "Candidates complete an AI interview and recruiters get a scorecard to review." },
+      { icon: "Clock", title: "Urgent Shifts, Filled Fast", description: "Urgent jobs and invites that professionals can accept or decline right in the app." },
+      { icon: "Wallet", title: "Shifts, Check-in & Payouts", description: "Shift check-in plus an in-app wallet with Stripe withdrawals." },
+      { icon: "Smartphone", title: "Live on Android", description: "Our app is live on Google Play, with iOS coming soon." },
+    ],
+  },
+  contact: {
+    heading: "Interested in Investing?\nLet's **Talk**",
+    body: "Tell us a little about yourself and your fund, and our founders will get back to you by email. Prefer to read first? Download our pitch deck.",
+    emailLabel: "Email",
+    phoneLabel: "Phone Number",
+    locationLabel: "Location",
+  },
+  // The pitch deck card and the short form people fill in before downloading
+  deck: {
+    deckFile: "",
+    title: "KeRaeva Pitch Deck",
+    description: "PDF · Our product, market and plans",
+    buttonLabel: "Download",
+    gateHeading: "Get the pitch deck",
+    gateBody: "Tell us who you are and your download will start right away.",
+    gateSubmitLabel: "Download Pitch Deck",
+    downloadingLabel: "Preparing your download...",
+    readyMessage: "Thank you. Your download has started.",
+    downloadAgainLabel: "Download again",
+  },
+  form: {
+    nameLabel: "Full Name",
+    namePlaceholder: "Your full name",
+    emailLabel: "Email Address",
+    emailPlaceholder: "you@yourfund.com",
+    firmLabel: "Firm or Company",
+    firmPlaceholder: "Fund, company or “Independent”",
+    investorTypeLabel: "Investor Type",
+    investorTypePlaceholder: "Select one",
+    investorTypes: ["Angel investor", "Venture capital", "Family office", "Strategic / corporate", "Other"],
+    chequeSizeLabel: "Typical Cheque Size",
+    chequeSizePlaceholder: "Select a range",
+    chequeSizes: ["Under $25K", "$25K – $100K", "$100K – $500K", "$500K – $1M", "Over $1M"],
+    phoneLabel: "Phone Number",
+    phonePlaceholder: "(403) 555-0123",
+    optionalLabel: "(optional)",
+    messageLabel: "Message",
+    messagePlaceholder: "Tell us about your fund, your focus and what you'd like to know about KeRaeva.",
+    deckCheckboxLabel: "I'd also like the pitch deck",
+    submitLabel: "Send to Our Team",
+    sendingLabel: "Sending...",
+    successMessage: "Thank you. Your message has been sent and our team will get back to you by email.",
+    privacyNote: "We only use your details to reply to you.",
+    privacyLinkLabel: "Privacy Policy",
+    errorMessages: {
+      nameRequired: "Please enter your name",
+      emailRequired: "Please enter your email",
+      emailInvalid: "Please enter a valid email",
+      phoneInvalid: "Please enter a valid phone number",
+      investorTypeRequired: "Please choose an investor type",
+      messageRequired: "Please enter a message",
+      messageTooShort: "Message must be at least 10 characters",
+    },
+  },
+};
+
+export type InvestorsContent = typeof INVESTORS_DEFAULTS;

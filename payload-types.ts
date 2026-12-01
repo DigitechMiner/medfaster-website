@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    documents: Document;
     pages: Page;
     jobs: Job;
     posts: Post;
@@ -86,6 +87,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
@@ -111,6 +113,7 @@ export interface Config {
     'page-professionals': PageProfessional;
     'page-organizations': PageOrganization;
     'page-contact': PageContact;
+    'page-investors': PageInvestor;
     'page-support': PageSupport;
     'page-pricing': PagePricing;
     'page-careers': PageCareer;
@@ -129,6 +132,7 @@ export interface Config {
     'page-professionals': PageProfessionalsSelect<false> | PageProfessionalsSelect<true>;
     'page-organizations': PageOrganizationsSelect<false> | PageOrganizationsSelect<true>;
     'page-contact': PageContactSelect<false> | PageContactSelect<true>;
+    'page-investors': PageInvestorsSelect<false> | PageInvestorsSelect<true>;
     'page-support': PageSupportSelect<false> | PageSupportSelect<true>;
     'page-pricing': PagePricingSelect<false> | PagePricingSelect<true>;
     'page-careers': PageCareersSelect<false> | PageCareersSelect<true>;
@@ -205,6 +209,32 @@ export interface Media {
    * Describe the image for screen readers. Leave empty only for purely decorative images.
    */
   alt?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Private PDF files, such as the investor pitch deck. Visitors can only download them after filling in the form on the Investors page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  /**
+   * Name for your own reference, e.g. Pitch deck – December 2026.
+   */
+  title?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -901,14 +931,14 @@ export interface LegalDocument {
   createdAt: string;
 }
 /**
- * Contact, Support, Request a Demo and newsletter submissions from the website.
+ * Contact, Support, Request a Demo, Investor and newsletter submissions from the website.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */
 export interface FormSubmission {
   id: number;
-  type: 'contact' | 'support' | 'demo' | 'newsletter';
+  type: 'contact' | 'support' | 'demo' | 'newsletter' | 'investor';
   status: 'new' | 'in-progress' | 'done' | 'spam';
   summary?: string | null;
   name?: string | null;
@@ -959,6 +989,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: number | Document;
       } | null)
     | ({
         relationTo: 'pages';
@@ -1065,6 +1099,26 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -3473,6 +3527,252 @@ export interface PageContact {
   createdAt?: string | null;
 }
 /**
+ * Raising badge, round details, pitch deck PDF and the investor contact form on the Investors page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-investors".
+ */
+export interface PageInvestor {
+  id: number;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  pageHeader?: {
+    title?: string | null;
+    breadcrumb?: string | null;
+  };
+  hero?: {
+    badge?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    body?: string | null;
+    deckButtonLabel?: string | null;
+    contactButtonLabel?: string | null;
+  };
+  round?: {
+    show?: boolean | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    subheading?: string | null;
+    items?:
+      | {
+          label?: string | null;
+          value?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    note?: string | null;
+  };
+  why?: {
+    show?: boolean | null;
+    eyebrow?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    body?: string | null;
+    items?:
+      | {
+          /**
+           * Icon from the site's icon set.
+           */
+          icon?:
+            | (
+                | 'Activity'
+                | 'ArrowRight'
+                | 'ArrowUpRight'
+                | 'Award'
+                | 'BadgeCheck'
+                | 'Bell'
+                | 'BellRing'
+                | 'Bookmark'
+                | 'Bot'
+                | 'Brain'
+                | 'BrainCircuit'
+                | 'Briefcase'
+                | 'Building2'
+                | 'Calendar'
+                | 'CalendarCheck'
+                | 'CalendarClock'
+                | 'ChartBar'
+                | 'CheckCircle2'
+                | 'CircleCheck'
+                | 'CircleSlash'
+                | 'ClipboardCheck'
+                | 'ClipboardList'
+                | 'Clock'
+                | 'CreditCard'
+                | 'Eye'
+                | 'FileCheck2'
+                | 'FileText'
+                | 'Gauge'
+                | 'Gift'
+                | 'Globe'
+                | 'GraduationCap'
+                | 'Handshake'
+                | 'Heart'
+                | 'HeartHandshake'
+                | 'HeartPulse'
+                | 'Hospital'
+                | 'Inbox'
+                | 'Layers'
+                | 'LayoutDashboard'
+                | 'LayoutGrid'
+                | 'Lightbulb'
+                | 'ListChecks'
+                | 'Lock'
+                | 'Mail'
+                | 'Map'
+                | 'MapPin'
+                | 'MessageSquare'
+                | 'MessageSquareText'
+                | 'Mic'
+                | 'Phone'
+                | 'Repeat'
+                | 'Rocket'
+                | 'Route'
+                | 'Scale'
+                | 'Scan'
+                | 'ScanFace'
+                | 'Search'
+                | 'Send'
+                | 'Shield'
+                | 'ShieldAlert'
+                | 'ShieldCheck'
+                | 'Siren'
+                | 'Smartphone'
+                | 'Sparkle'
+                | 'Sparkles'
+                | 'Star'
+                | 'Stethoscope'
+                | 'Target'
+                | 'ThumbsUp'
+                | 'Timer'
+                | 'ToggleRight'
+                | 'TrendingUp'
+                | 'User'
+                | 'UserCheck'
+                | 'UserPlus'
+                | 'UserRound'
+                | 'Users'
+                | 'Video'
+                | 'Wallet'
+                | 'Wand2'
+                | 'Zap'
+              )
+            | null;
+          title?: string | null;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  contact?: {
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    body?: string | null;
+    emailLabel?: string | null;
+    phoneLabel?: string | null;
+    locationLabel?: string | null;
+  };
+  deck?: {
+    /**
+     * Upload a PDF. It stays private: visitors only get it after filling in the form.
+     */
+    deckFile?: (number | null) | Document;
+    title?: string | null;
+    description?: string | null;
+    buttonLabel?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    gateHeading?: string | null;
+    gateBody?: string | null;
+    gateSubmitLabel?: string | null;
+    downloadingLabel?: string | null;
+    readyMessage?: string | null;
+    downloadAgainLabel?: string | null;
+  };
+  form?: {
+    nameLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    namePlaceholder?: string | null;
+    emailLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    emailPlaceholder?: string | null;
+    firmLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    firmPlaceholder?: string | null;
+    investorTypeLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    investorTypePlaceholder?: string | null;
+    investorTypes?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    chequeSizeLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    chequeSizePlaceholder?: string | null;
+    chequeSizes?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    phoneLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    phonePlaceholder?: string | null;
+    optionalLabel?: string | null;
+    messageLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    messagePlaceholder?: string | null;
+    deckCheckboxLabel?: string | null;
+    submitLabel?: string | null;
+    sendingLabel?: string | null;
+    successMessage?: string | null;
+    privacyNote?: string | null;
+    privacyLinkLabel?: string | null;
+    errorMessages?: {
+      nameRequired?: string | null;
+      emailRequired?: string | null;
+      emailInvalid?: string | null;
+      phoneInvalid?: string | null;
+      investorTypeRequired?: string | null;
+      messageRequired?: string | null;
+      messageTooShort?: string | null;
+    };
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Title, introduction, form heading and FAQ heading on the Support page. Questions are under Content → FAQs.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -5673,6 +5973,139 @@ export interface PageContactSelect<T extends boolean = true> {
               emailRequired?: T;
               emailInvalid?: T;
               phoneInvalid?: T;
+              messageRequired?: T;
+              messageTooShort?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-investors_select".
+ */
+export interface PageInvestorsSelect<T extends boolean = true> {
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  pageHeader?:
+    | T
+    | {
+        title?: T;
+        breadcrumb?: T;
+      };
+  hero?:
+    | T
+    | {
+        badge?: T;
+        heading?: T;
+        body?: T;
+        deckButtonLabel?: T;
+        contactButtonLabel?: T;
+      };
+  round?:
+    | T
+    | {
+        show?: T;
+        heading?: T;
+        subheading?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        note?: T;
+      };
+  why?:
+    | T
+    | {
+        show?: T;
+        eyebrow?: T;
+        heading?: T;
+        body?: T;
+        items?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  contact?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        emailLabel?: T;
+        phoneLabel?: T;
+        locationLabel?: T;
+      };
+  deck?:
+    | T
+    | {
+        deckFile?: T;
+        title?: T;
+        description?: T;
+        buttonLabel?: T;
+        gateHeading?: T;
+        gateBody?: T;
+        gateSubmitLabel?: T;
+        downloadingLabel?: T;
+        readyMessage?: T;
+        downloadAgainLabel?: T;
+      };
+  form?:
+    | T
+    | {
+        nameLabel?: T;
+        namePlaceholder?: T;
+        emailLabel?: T;
+        emailPlaceholder?: T;
+        firmLabel?: T;
+        firmPlaceholder?: T;
+        investorTypeLabel?: T;
+        investorTypePlaceholder?: T;
+        investorTypes?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        chequeSizeLabel?: T;
+        chequeSizePlaceholder?: T;
+        chequeSizes?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        phoneLabel?: T;
+        phonePlaceholder?: T;
+        optionalLabel?: T;
+        messageLabel?: T;
+        messagePlaceholder?: T;
+        deckCheckboxLabel?: T;
+        submitLabel?: T;
+        sendingLabel?: T;
+        successMessage?: T;
+        privacyNote?: T;
+        privacyLinkLabel?: T;
+        errorMessages?:
+          | T
+          | {
+              nameRequired?: T;
+              emailRequired?: T;
+              emailInvalid?: T;
+              phoneInvalid?: T;
+              investorTypeRequired?: T;
               messageRequired?: T;
               messageTooShort?: T;
             };

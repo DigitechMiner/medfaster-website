@@ -50,6 +50,7 @@ export const HEADER_FOOTER_DEFAULTS = {
         links: [
           { label: "About KeRaeva", link: "/about" },
           { label: "Careers", link: "/careers" },
+          { label: "Investors", link: "/investors" },
           { label: "Blog", link: "/blog" },
           { label: "Contact Us", link: "/contact-us" },
         ],

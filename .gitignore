@@ -43,6 +43,7 @@ next-env.d.ts
 
 # Payload CMS local uploads
 /media
+/documents
 
 # Local Claude Code preview config
 /.claude/launch.json

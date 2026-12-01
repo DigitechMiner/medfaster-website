@@ -123,7 +123,7 @@ export async function importWebsiteContent(payload: Payload, { force = false, or
       if (Array.isArray(value)) return value.map((item) => (typeof item === "string" ? { text: item } : toRows(item)));
       if (value && typeof value === "object")
         return Object.fromEntries(
-          Object.entries(value).map(([k, v]) => [k, typeof v === "string" && /(image|photo|logo|screenshot|avatar|portrait)$/i.test(k) ? undefined : toRows(v)])
+          Object.entries(value).map(([k, v]) => [k, typeof v === "string" && (/(image|photo|logo|screenshot|avatar|portrait)$/i.test(k) || /[a-z0-9]File$/.test(k)) ? undefined : toRows(v)])
         );
       return value;
     };

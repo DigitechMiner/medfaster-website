@@ -8,6 +8,7 @@ import * as migration_20261119_214417_form_labels_messages from './20261119_2144
 import * as migration_20261119_215418_analytics_tracking from './20261119_215418_analytics_tracking';
 import * as migration_20261120_024912_tracking_settings from './20261120_024912_tracking_settings';
 import * as migration_20261120_103958_page_drafts from './20261120_103958_page_drafts';
+import * as migration_20261201_071417_investors_page from './20261201_071417_investors_page';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261120_103958_page_drafts.up,
     down: migration_20261120_103958_page_drafts.down,
-    name: '20261120_103958_page_drafts'
+    name: '20261120_103958_page_drafts',
+  },
+  {
+    up: migration_20261201_071417_investors_page.up,
+    down: migration_20261201_071417_investors_page.down,
+    name: '20261201_071417_investors_page'
   },
 ];

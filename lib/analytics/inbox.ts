@@ -6,6 +6,7 @@ const TYPE_LABELS: Record<string, string> = {
   contact: "Contact enquiries",
   support: "Support requests",
   newsletter: "Newsletter sign-ups",
+  investor: "Investor enquiries",
 };
 
 // Form submissions saved to the admin Inbox during the period

@@ -9,6 +9,7 @@ import { CTA_LINK_HELP } from "../../lib/cms/cta-help";
 // - `show: boolean`        -> "Show this section" toggle
 // - `icon: "<LucideName>"` -> icon picker
 // - keys ending in image/photo/logo/screenshot -> image upload (empty keeps the default image)
+// - camelCase keys ending in File (deckFile) -> private PDF upload (Files)
 // - long strings or strings with line breaks -> multi-line text
 // - string arrays -> a list of lines; object arrays -> repeatable items
 // - nested objects -> a group of fields
@@ -83,6 +84,11 @@ export function isImageKey(key: string) {
   return IMAGE_KEY.test(key);
 }
 
+// camelCase keys ending in "File" (e.g. deckFile) upload a private PDF to Files
+export function isFileKey(key: string) {
+  return /[a-z0-9]File$/.test(key);
+}
+
 function stringField(key: string, value: string, path: string): Field {
   if (key === "icon") {
     return {
@@ -92,6 +98,15 @@ function stringField(key: string, value: string, path: string): Field {
       enumName: `e_${shortName(path)}`,
       options: ICON_NAMES.map((name) => ({ label: name, value: name })),
       admin: { description: "Icon from the site's icon set." },
+    };
+  }
+  if (isFileKey(key)) {
+    return {
+      name: key,
+      label: humanize(key),
+      type: "upload",
+      relationTo: "documents",
+      admin: { description: "Upload a PDF. It stays private: visitors only get it after filling in the form." },
     };
   }
   if (isImageKey(key)) {
@@ -156,7 +171,7 @@ function stripImages(value: unknown): unknown {
   if (value && typeof value === "object") {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value)) {
-      if (typeof v === "string" && isImageKey(k)) continue;
+      if (typeof v === "string" && (isImageKey(k) || isFileKey(k))) continue;
       out[k] = Array.isArray(v) && v.every((item) => typeof item === "string") ? v.map((text) => ({ text })) : stripImages(v);
     }
     return out;

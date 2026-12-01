@@ -83,6 +83,7 @@ const CONVERSIONS: Record<string, { meta: string; label: string } | undefined> =
   demo: { meta: "Lead", label: "request_demo" },
   contact: { meta: "Contact", label: "contact" },
   newsletter: { meta: "Lead", label: "newsletter" },
+  investor: { meta: "Lead", label: "investor" },
 };
 
 /** Records a form conversion in whichever trackers are running. Does nothing otherwise. */

@@ -89,7 +89,7 @@ export async function Dashboard({ payload, user }: AdminViewServerProps) {
             <ButtonLink href={adminUrl("/collections/form-submissions")} icon={ArrowRight} variant="ghost" size="sm">Open inbox</ButtonLink>
           </div>
           {latest.length === 0 ? (
-            <p className="kr-empty">No form submissions yet. Contact, Support, Request a Demo and newsletter forms will appear here.</p>
+            <p className="kr-empty">No form submissions yet. Contact, Support, Request a Demo, Investor and newsletter forms will appear here.</p>
           ) : (
             <ul className="kr-rows">
               {latest.map((item) => {

@@ -73,7 +73,7 @@ export async function InboxView({ payload, user, searchParams }: ListViewServerP
 
   return (
     <div className="kr-view kr-view--fill">
-      <PageHeader title="Inbox" subtitle="Every Contact, Support, Request a Demo and newsletter form from the website lands here." />
+      <PageHeader title="Inbox" subtitle="Every Contact, Support, Request a Demo, Investor and newsletter form from the website lands here." />
       <div className="kr-card kr-inbox">
         <nav className="kr-inbox__filters" aria-label="Filter submissions">
           <div className="kr-overline">Status</div>
