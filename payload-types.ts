@@ -3594,13 +3594,23 @@ export interface PageInvestor {
      * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
      */
     subheading?: string | null;
-    items?:
+    rounds?:
       | {
-          label?: string | null;
-          value?: string | null;
+          name?: string | null;
+          status?: string | null;
+          current?: boolean | null;
+          items?:
+            | {
+                label?: string | null;
+                value?: string | null;
+                id?: string | null;
+              }[]
+            | null;
           id?: string | null;
         }[]
       | null;
+    previousLabel?: string | null;
+    nextLabel?: string | null;
     note?: string | null;
   };
   why?: {
@@ -6125,13 +6135,23 @@ export interface PageInvestorsSelect<T extends boolean = true> {
         show?: T;
         heading?: T;
         subheading?: T;
-        items?:
+        rounds?:
           | T
           | {
-              label?: T;
-              value?: T;
+              name?: T;
+              status?: T;
+              current?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
               id?: T;
             };
+        previousLabel?: T;
+        nextLabel?: T;
         note?: T;
       };
   why?:

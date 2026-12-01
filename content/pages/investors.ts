@@ -19,18 +19,38 @@ export const INVESTORS_DEFAULTS = {
     deckButtonLabel: "Download Pitch Deck",
     contactButtonLabel: "Talk to Our Team",
   },
-  // Round details. A row shows only once its value is filled in, and the card
-  // shows only once at least one row has a value.
+  // Funding rounds, shown as slides in the hero (Seed, Series A, and any you
+  // add). A row shows only once its value is filled in; a round shows once it
+  // has a status or a value. The round marked "Current" is shown first.
   round: {
     show: true,
-    heading: "Our Current Round",
+    heading: "Our Funding Rounds",
     subheading: "Key details at a glance",
-    items: [
-      { label: "Stage", value: "" },
-      { label: "Raising", value: "" },
-      { label: "Use of funds", value: "" },
-      { label: "Minimum cheque", value: "" },
+    rounds: [
+      {
+        name: "Seed",
+        status: "",
+        current: false,
+        items: [
+          { label: "Stage", value: "" },
+          { label: "Raised", value: "" },
+          { label: "Use of funds", value: "" },
+          { label: "Valuation", value: "" },
+        ],
+      },
+      {
+        name: "Series A",
+        status: "Now raising",
+        current: true,
+        items: [
+          { label: "Raising", value: "" },
+          { label: "Use of funds", value: "" },
+          { label: "Minimum cheque", value: "" },
+        ],
+      },
     ],
+    previousLabel: "Previous round",
+    nextLabel: "Next round",
     note: "Full details are in our pitch deck.",
   },
   why: {

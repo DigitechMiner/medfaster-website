@@ -1,17 +1,17 @@
-import { ArrowRight, FileText, TrendingUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
-import { Paragraph, ResponsiveParagraph } from "@/components/ui/paragraph";
+import { ResponsiveParagraph } from "@/components/ui/paragraph";
 import { AccentText } from "@/components/ui/accent-text";
-import { IconChip } from "@/components/ui/icon-chip";
 import type { InvestorsContent } from "@/content/pages/investors";
 import { DeckButton } from "./deck";
+import { visibleRounds } from "@/lib/investors/rounds";
+import { RoundsCard } from "./rounds";
 
 // Orange "now raising" band with the round details card
 export function InvestorsHero({ hero, round, hasDeck }: { hero: InvestorsContent["hero"]; round: InvestorsContent["round"]; hasDeck: boolean }) {
-  // Rows show once their value is filled in; the card shows once any row has one
-  const rows = round.items.filter((item) => item.label.trim() && item.value.trim());
-  const showRound = round.show && rows.length > 0;
+  // A round shows once it has a status or a filled-in value
+  const showRound = round.show && visibleRounds(round.rounds).length > 0;
 
   return (
     <Section
@@ -56,39 +56,7 @@ export function InvestorsHero({ hero, round, hasDeck }: { hero: InvestorsContent
           </div>
         </div>
 
-        {showRound && (
-          <div className="rounded-2xl lg:rounded-3xl bg-white p-6 lg:p-7 space-y-5 shadow-sm">
-            <div className="flex items-center gap-3">
-              <IconChip icon={TrendingUp} size="sm" />
-              <div>
-                <Heading as="h3" size="xs" weight="semibold" className="text-[#252B37]">
-                  {round.heading}
-                </Heading>
-                {round.subheading && (
-                  <Paragraph size="sm" className="text-[#717680]">
-                    {round.subheading}
-                  </Paragraph>
-                )}
-              </div>
-            </div>
-            <dl>
-              {rows.map((item) => (
-                <div key={item.label} className="flex items-start justify-between gap-4 border-t border-[#E9EAEB] py-3.5">
-                  <dt className="text-sm text-[#717680]">{item.label}</dt>
-                  <dd className="text-sm font-semibold text-[#252B37] text-right">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-            {round.note && (
-              <div className="flex items-center gap-2 rounded-xl bg-[#F9FAFB] px-4 py-3">
-                <FileText className="w-4 h-4 shrink-0 text-[#717680]" aria-hidden="true" />
-                <Paragraph size="sm" className="text-[#717680]">
-                  {round.note}
-                </Paragraph>
-              </div>
-            )}
-          </div>
-        )}
+        {showRound && <RoundsCard round={round} />}
       </div>
     </Section>
   );
