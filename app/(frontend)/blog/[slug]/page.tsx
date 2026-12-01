@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
-import { RichText } from "@payloadcms/richtext-lexical/react";
 import Header from "@/components/global/header";
 import { Footer } from "@/components/global/footer";
 import { Screen } from "@/components/global/screen";
@@ -15,7 +14,9 @@ import { AccentText } from "@/components/ui/accent-text";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { getBlogPost, getBlogPosts, getPageContent } from "@/lib/cms/content";
 import { BlogCard } from "../components/blog-card";
-import { ArticleCtaButtons, ShareArticle } from "./share";
+import { articleHeadings, readingMinutes } from "@/lib/blog/article";
+import { ArticleBody } from "./article-body";
+import { ArticleCtaButtons, MobileTableOfContents, ReadingProgress, ShareArticle, TableOfContents } from "./share";
 import { BASE_OPEN_GRAPH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
 // Articles written in the admin panel (Content → Blog Posts).
@@ -24,7 +25,6 @@ import { BASE_OPEN_GRAPH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 export const dynamicParams = true;
 // Refresh every 5 minutes so scheduled posts appear on time
 export const revalidate = 300;
-
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,20 +52,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// About 220 words a minute, counted from the article's text
-function readingMinutes(content: unknown) {
-  let words = 0;
-  const walk = (node: unknown) => {
-    if (!node || typeof node !== "object") return;
-    const { text, children, root } = node as { text?: unknown; children?: unknown[]; root?: unknown };
-    if (typeof text === "string") words += text.split(/\s+/).filter(Boolean).length;
-    if (root) walk(root);
-    if (Array.isArray(children)) children.forEach(walk);
-  };
-  walk(content);
-  return Math.max(1, Math.round(words / 220));
-}
-
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const [post, posts, page] = await Promise.all([getBlogPost(slug), getBlogPosts(), getPageContent("blog")]);
@@ -73,8 +59,16 @@ export default async function BlogPostPage({ params }: Props) {
 
   const text = page.article;
   const minutes = readingMinutes(post.content);
-  const more = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  const headings = articleHeadings(post.content);
   const url = `${SITE_URL}/blog/${post.slug}`;
+  const shareLabels = { share: text.shareLabel, copy: text.copyLinkLabel, copied: text.copiedLabel };
+  const readingTime = text.readingTimeLabel.replace("{minutes}", String(minutes));
+  // Posts are newest first: the one before is newer, the one after is older
+  const index = posts.findIndex((item) => item.slug === post.slug);
+  const newer = index > 0 ? posts[index - 1] : null;
+  const older = index >= 0 ? posts[index + 1] ?? null : null;
+  const more = posts.filter((item) => item.slug !== post.slug && item.slug !== newer?.slug && item.slug !== older?.slug).slice(0, 3);
+  const keepReading = more.length > 0 ? more : posts.filter((item) => item.slug !== post.slug).slice(0, 3);
 
   return (
     <Screen>
@@ -91,47 +85,38 @@ export default async function BlogPostPage({ params }: Props) {
           ...(post.image ? { image: post.image } : {}),
         }}
       />
+      <ReadingProgress targetId="article-body" />
+
       <Header>
         <Section className="pt-2 md:pt-4 lg:pt-6 xl:pt-8">
-          <div className="max-w-4xl space-y-5 md:space-y-6">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm md:text-base">
-              <Link href="/" className="text-[#252B37] hover:text-[#F3651B] transition-colors">
+          <div className="mx-auto max-w-3xl text-center">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-1.5 text-sm text-[#717680]">
+              <Link href="/" className="hover:text-[#F3651B] transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-4 h-4 text-[#717680]" aria-hidden="true" />
-              <Link href="/blog" className="text-[#252B37] hover:text-[#F3651B] transition-colors">
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Link href="/blog" className="hover:text-[#F3651B] transition-colors">
                 {page.pageHeader.breadcrumb}
               </Link>
-              <ChevronRight className="w-4 h-4 text-[#717680]" aria-hidden="true" />
-              <span className="text-[#717680]" aria-current="page">
-                Article
-              </span>
             </nav>
 
-            {post.tags.length > 0 && (
-              <ul className="flex flex-wrap gap-2" aria-label="Topics">
-                {post.tags.map((tag) => (
-                  <li key={tag} className="text-xs md:text-sm text-[#C44408] bg-[#FEF0E7] rounded-full px-3 py-1 font-medium">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <p className="mt-6 text-xs md:text-sm font-semibold uppercase tracking-[0.12em] text-[#C44408]">
+              {post.tags[0] ? `${post.tags[0]} · ` : ""}
+              {readingTime}
+            </p>
 
-            <Heading as="h1" size="md" className="text-[#252B37] text-balance">
+            <Heading as="h1" size="md" className="mt-4 text-[#252B37] text-balance tracking-[-0.02em]">
               {post.title}
             </Heading>
 
-            {post.excerpt && <p className="text-lg md:text-xl leading-relaxed text-[#535862] max-w-3xl">{post.excerpt}</p>}
+            {post.excerpt && <p className="mx-auto mt-5 max-w-2xl text-lg md:text-xl leading-relaxed text-[#535862] text-pretty">{post.excerpt}</p>}
 
-            <div className="flex items-center gap-3">
+            <div className="mt-8 flex items-center justify-center gap-3">
               <InitialsAvatar name={post.author} size="sm" />
-              <div className="text-sm leading-snug">
+              <div className="text-left text-sm leading-snug">
                 <p className="font-semibold text-[#252B37]">{post.author}</p>
                 <p className="text-[#717680]">
                   <time dateTime={post.publishedDate}>{post.date}</time>
-                  <span aria-hidden="true"> · </span>
-                  {text.readingTimeLabel.replace("{minutes}", String(minutes))}
                 </p>
               </div>
             </div>
@@ -142,21 +127,89 @@ export default async function BlogPostPage({ params }: Props) {
       <Section>
         <article>
           {post.image && (
-            <div className="relative mx-auto max-w-5xl aspect-[1200/630] overflow-hidden rounded-2xl lg:rounded-3xl bg-[#F9FAFB]">
-              <Image src={post.image} alt="" fill priority sizes="(max-width: 1100px) 100vw, 1024px" className="object-cover" />
+            <div className="relative mx-auto max-w-6xl aspect-[1200/630] overflow-hidden rounded-2xl lg:rounded-3xl bg-[#F9FAFB]">
+              <Image src={post.image} alt="" fill priority sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover" />
             </div>
           )}
 
-          <div className="mx-auto mt-10 max-w-[46rem] md:mt-14">
-            <RichText data={post.content} className="kr-article" />
+          <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-10 md:mt-14 lg:grid-cols-[48px_minmax(0,1fr)_220px] xl:grid-cols-[48px_minmax(0,1fr)_240px] xl:gap-14">
+            {/* Share, beside the article on wide screens */}
+            <aside className="hidden lg:block">
+              <div className="sticky top-28">
+                <ShareArticle url={url} title={post.title} labels={shareLabels} vertical />
+              </div>
+            </aside>
 
-            <div className="mt-12 flex flex-col-reverse gap-6 border-t border-[#E9EAEB] pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <Link href="/blog" className="inline-flex items-center gap-2 font-medium text-[#C44408] hover:text-[#F3651B] transition-colors">
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                {text.backLabel}
-              </Link>
-              <ShareArticle url={url} title={post.title} labels={{ share: text.shareLabel, copy: text.copyLinkLabel, copied: text.copiedLabel }} />
+            <div id="article-body" className="mx-auto w-full max-w-[42rem] min-w-0">
+              <div className="mb-8 lg:hidden">
+                <MobileTableOfContents headings={headings} label={text.onThisPageLabel} />
+              </div>
+
+              <ArticleBody content={post.content} />
+
+              {post.tags.length > 0 && (
+                <div className="mt-12 flex flex-wrap items-center gap-2">
+                  <span className="mr-1 text-sm font-medium text-[#252B37]">{text.topicsLabel}</span>
+                  {post.tags.map((tag) => (
+                    <span key={tag} className="rounded-full border border-[#E9EAEB] px-3 py-1 text-sm text-[#535862]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* About the author */}
+              <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#E9EAEB] bg-[#F9FAFB] p-6 sm:flex-row sm:items-start">
+                <InitialsAvatar name={post.author} size="lg" />
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#717680]">{text.aboutAuthorLabel}</p>
+                  <p className="text-lg font-semibold text-[#252B37]">{post.author}</p>
+                  {text.authorBio && <p className="text-[15px] leading-relaxed text-[#535862]">{text.authorBio}</p>}
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-col-reverse gap-6 border-t border-[#E9EAEB] pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <Link href="/blog" className="inline-flex items-center gap-2 font-medium text-[#C44408] hover:text-[#F3651B] transition-colors">
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  {text.backLabel}
+                </Link>
+                <div className="lg:hidden">
+                  <ShareArticle url={url} title={post.title} labels={shareLabels} />
+                </div>
+              </div>
+
+              {(older || newer) && (
+                <nav aria-label="More articles" className="mt-8 grid gap-4 sm:grid-cols-2">
+                  {older ? (
+                    <Link href={`/blog/${older.slug}`} className="group rounded-2xl border border-[#E9EAEB] p-5 transition-colors hover:border-[#F3651B]">
+                      <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#717680]">
+                        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        {text.previousLabel}
+                      </span>
+                      <span className="mt-2 block font-semibold leading-snug text-[#252B37] group-hover:text-[#C44408] transition-colors">{older.title}</span>
+                    </Link>
+                  ) : (
+                    <span className="hidden sm:block" />
+                  )}
+                  {newer && (
+                    <Link href={`/blog/${newer.slug}`} className="group rounded-2xl border border-[#E9EAEB] p-5 text-right transition-colors hover:border-[#F3651B]">
+                      <span className="flex items-center justify-end gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#717680]">
+                        {text.nextLabel}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <span className="mt-2 block font-semibold leading-snug text-[#252B37] group-hover:text-[#C44408] transition-colors">{newer.title}</span>
+                    </Link>
+                  )}
+                </nav>
+              )}
             </div>
+
+            {/* On this page, beside the article on wide screens */}
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto">
+                <TableOfContents headings={headings} label={text.onThisPageLabel} />
+              </div>
+            </aside>
           </div>
         </article>
       </Section>
@@ -187,7 +240,7 @@ export default async function BlogPostPage({ params }: Props) {
         </Section>
       )}
 
-      {more.length > 0 && (
+      {keepReading.length > 0 && (
         <Section>
           <div className="mb-8 flex items-end justify-between gap-4">
             <Heading as="h2" size="md" className="text-[#252B37]">
@@ -199,7 +252,7 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {more.map((item) => (
+            {keepReading.map((item) => (
               <BlogCard key={item.slug} post={item} />
             ))}
           </div>

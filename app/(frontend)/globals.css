@@ -248,28 +248,33 @@
   color: #414651;
   font-size: 1.0625rem;
   line-height: 1.8;
+  text-wrap: pretty;
 }
-.kr-article > * + * { margin-top: 1.25rem; }
-.kr-article > p:first-child { font-size: 1.1875rem; color: #252B37; }
-.kr-article h2, .kr-article h3, .kr-article h4 { color: #252B37; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-.kr-article h2 { font-size: 1.5rem; margin-top: 2.75rem; }
-.kr-article h3 { font-size: 1.25rem; margin-top: 2rem; }
-.kr-article h4 { font-size: 1.125rem; margin-top: 1.75rem; }
-.kr-article h2 + *, .kr-article h3 + *, .kr-article h4 + * { margin-top: 0.75rem; }
+.kr-article > * + * { margin-top: 1.4em; }
+.kr-article > p:first-child { font-size: 1.125rem; line-height: 1.7; color: #252B37; }
+.kr-article h2, .kr-article h3, .kr-article h4 { color: #252B37; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; scroll-margin-top: 7rem; }
+.kr-article h2 { font-size: 1.5rem; margin-top: 2.5em; }
+.kr-article h3 { font-size: 1.25rem; margin-top: 2em; }
+.kr-article h4 { font-size: 1.125rem; margin-top: 1.75em; }
+.kr-article h2 + *, .kr-article h3 + *, .kr-article h4 + * { margin-top: 0.75em; }
 .kr-article strong { color: #252B37; font-weight: 600; }
-.kr-article a { color: #C44408; text-decoration: underline; text-underline-offset: 3px; }
-.kr-article a:hover { color: #F3651B; }
+.kr-article em { font-style: italic; }
+.kr-article a { color: #C44408; text-decoration: underline; text-decoration-color: rgba(243, 101, 27, 0.4); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
+.kr-article a:hover { text-decoration-color: #F3651B; }
 .kr-article ul { list-style: none; padding-left: 0; }
 .kr-article ul > li { position: relative; padding-left: 1.75rem; }
-.kr-article ul > li::before { content: ""; position: absolute; left: 0.375rem; top: 0.72em; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: #F3651B; }
+.kr-article ul > li::before { content: ""; position: absolute; left: 0.4rem; top: 0.72em; width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: #F3651B; }
 .kr-article ol { list-style: decimal; padding-left: 1.5rem; }
-.kr-article ol > li::marker { color: #F3651B; font-weight: 600; }
-.kr-article li + li { margin-top: 0.75rem; }
-.kr-article blockquote { border-left: 3px solid #F3651B; background: #FEF0E7; border-radius: 0 0.75rem 0.75rem 0; padding: 1rem 1.25rem; color: #252B37; }
-.kr-article img { border-radius: 1rem; }
+.kr-article ol > li { padding-left: 0.35rem; }
+.kr-article ol > li::marker { color: #C44408; font-weight: 600; }
+.kr-article li + li { margin-top: 0.7em; }
+.kr-article blockquote { margin: 2.25em 0; padding: 0.25em 0 0.25em 1.5rem; border-left: 3px solid #F3651B; color: #252B37; font-size: 1.25em; line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; }
+.kr-article img { border-radius: 1rem; margin-left: auto; margin-right: auto; }
+.kr-article hr { border: 0; height: 1px; background: #E9EAEB; margin: 2.75em 0; }
+.kr-article code { font-size: 0.9em; background: #F5F5F5; padding: 0.15em 0.4em; border-radius: 0.375rem; }
 @media (min-width: 768px) {
   .kr-article { font-size: 1.125rem; }
-  .kr-article > p:first-child { font-size: 1.25rem; }
-  .kr-article h2 { font-size: 1.875rem; margin-top: 3.25rem; }
+  .kr-article > p:first-child { font-size: 1.3125rem; }
+  .kr-article h2 { font-size: 1.875rem; }
   .kr-article h3 { font-size: 1.375rem; }
 }

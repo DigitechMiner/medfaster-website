@@ -34,5 +34,11 @@ export const BLOG_DEFAULTS = {
       secondaryButton: { label: "Get the App", link: "#get-app" },
     },
     moreHeading: "Keep **Reading**",
+    onThisPageLabel: "On this page",
+    topicsLabel: "Topics",
+    aboutAuthorLabel: "About the author",
+    authorBio: "KeRaeva is an AI-powered healthcare workforce platform connecting healthcare organizations and professionals across Canada.",
+    previousLabel: "Previous article",
+    nextLabel: "Next article",
   },
 };

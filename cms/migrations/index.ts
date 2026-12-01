@@ -17,6 +17,7 @@ import * as migration_20261201_093000_footer_investors_link from './20261201_093
 import * as migration_20261201_133159_investor_rounds from './20261201_133159_investor_rounds';
 import * as migration_20261201_140409_announcement_dot from './20261201_140409_announcement_dot';
 import * as migration_20261201_140718_series_a_popup from './20261201_140718_series_a_popup';
+import * as migration_20261201_203018_blog_article_layout from './20261201_203018_blog_article_layout';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261201_140718_series_a_popup.up,
     down: migration_20261201_140718_series_a_popup.down,
-    name: '20261201_140718_series_a_popup'
+    name: '20261201_140718_series_a_popup',
+  },
+  {
+    up: migration_20261201_203018_blog_article_layout.up,
+    down: migration_20261201_203018_blog_article_layout.down,
+    name: '20261201_203018_blog_article_layout'
   },
 ];

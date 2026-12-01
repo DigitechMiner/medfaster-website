@@ -4104,6 +4104,12 @@ export interface PageBlog {
      * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
      */
     moreHeading?: string | null;
+    onThisPageLabel?: string | null;
+    topicsLabel?: string | null;
+    aboutAuthorLabel?: string | null;
+    authorBio?: string | null;
+    previousLabel?: string | null;
+    nextLabel?: string | null;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -6508,6 +6514,12 @@ export interface PageBlogSelect<T extends boolean = true> {
                   };
             };
         moreHeading?: T;
+        onThisPageLabel?: T;
+        topicsLabel?: T;
+        aboutAuthorLabel?: T;
+        authorBio?: T;
+        previousLabel?: T;
+        nextLabel?: T;
       };
   _status?: T;
   updatedAt?: T;
