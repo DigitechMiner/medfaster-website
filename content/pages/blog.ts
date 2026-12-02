@@ -5,9 +5,17 @@ export const BLOG_DEFAULTS = {
     title: "Blog | KeRaeva",
     description: "News and insights from KeRaeva on healthcare hiring, staffing and the healthcare workforce in Canada.",
   },
+  // Title area at the top of the page. {count} and {date} are filled in automatically.
   pageHeader: {
     title: "Our Blog",
     breadcrumb: "Our Blog",
+    eyebrow: "KeRaeva Insights",
+    intro: "Practical guides and insights on healthcare hiring, urgent staffing and building a healthcare career in Canada.",
+    articlesLabel: "{count} articles",
+    topicsCountLabel: "{count} topics",
+    updatedLabel: "Updated {date}",
+    topicsHeading: "Explore by topic",
+    browseLabel: "Browse all articles",
   },
   noArticles: {
     heading: "Articles Are **On the Way**",

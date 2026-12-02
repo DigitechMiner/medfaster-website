@@ -4052,6 +4052,25 @@ export interface PageBlog {
   pageHeader?: {
     title?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Words in {curly brackets} are filled in automatically. Keep them exactly as they are.
+     */
+    articlesLabel?: string | null;
+    /**
+     * Words in {curly brackets} are filled in automatically. Keep them exactly as they are.
+     */
+    topicsCountLabel?: string | null;
+    /**
+     * Words in {curly brackets} are filled in automatically. Keep them exactly as they are.
+     */
+    updatedLabel?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    topicsHeading?: string | null;
+    browseLabel?: string | null;
   };
   noArticles?: {
     /**
@@ -6477,6 +6496,13 @@ export interface PageBlogSelect<T extends boolean = true> {
     | {
         title?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        articlesLabel?: T;
+        topicsCountLabel?: T;
+        updatedLabel?: T;
+        topicsHeading?: T;
+        browseLabel?: T;
       };
   noArticles?:
     | T

@@ -11,7 +11,7 @@ import { Screen } from "@/components/global/screen";
 import type { BlogPost } from "../constants";
 import { IconChip } from "@/components/ui/icon-chip";
 import { BlogCard, FeaturedBlogCard } from "./blog-card";
-import { PageTitle } from "@/components/global/page-title";
+import { BlogHeader } from "./blog-header";
 import { AccentText } from "@/components/ui/accent-text";
 import type { BLOG_DEFAULTS } from "@/content/pages/blog";
 
@@ -50,10 +50,18 @@ export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; co
     setVisible(PAGE_SIZE);
   };
 
+  // Topic buttons in the header filter the list and scroll down to it
+  const browseTopic = (value: string) => {
+    chooseTopic(value);
+    setQuery("");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("all-posts")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
   return (
     <Screen>
       <Header>
-        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} />
+        <BlogHeader content={content.pageHeader} articleCount={BLOG_POSTS.length} topics={topics.slice(0, 6)} updated={BLOG_POSTS[0]?.date} onTopic={browseTopic} />
       </Header>
       {BLOG_POSTS.length === 0 ? (
         <Section className="text-center">

@@ -20,6 +20,7 @@ import * as migration_20261201_140718_series_a_popup from './20261201_140718_ser
 import * as migration_20261201_203018_blog_article_layout from './20261201_203018_blog_article_layout';
 import * as migration_20261202_025153_blog_list_labels from './20261202_025153_blog_list_labels';
 import * as migration_20261202_025750_remove_blog_latest from './20261202_025750_remove_blog_latest';
+import * as migration_20261202_044734_blog_header from './20261202_044734_blog_header';
 import * as migration_20261202_090000_scheduled_blog_series from './20261202_090000_scheduled_blog_series';
 
 export const migrations = [
@@ -132,6 +133,11 @@ export const migrations = [
     up: migration_20261202_025750_remove_blog_latest.up,
     down: migration_20261202_025750_remove_blog_latest.down,
     name: '20261202_025750_remove_blog_latest',
+  },
+  {
+    up: migration_20261202_044734_blog_header.up,
+    down: migration_20261202_044734_blog_header.down,
+    name: '20261202_044734_blog_header',
   },
   {
     up: migration_20261202_090000_scheduled_blog_series.up,
