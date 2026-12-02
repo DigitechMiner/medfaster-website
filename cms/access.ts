@@ -1,4 +1,4 @@
-import type { Access, FieldAccess } from "payload";
+import type { Access, FieldAccess, Where } from "payload";
 
 type RoleUser = { roles?: string[] | null } | null | undefined;
 
@@ -18,6 +18,14 @@ export const anyone: Access = () => true;
 export const publishedOrLoggedIn: Access = ({ req: { user } }) => {
   if (user) return true;
   return { _status: { equals: "published" } };
+};
+
+// Blog posts: visitors see a published post only once its publish date has
+// passed, so scheduled posts can't be read early through the API
+export const livePostsOrLoggedIn: Access = ({ req: { user } }) => {
+  if (user) return true;
+  const live: Where = { and: [{ _status: { equals: "published" } }, { publishedDate: { less_than_equal: new Date().toISOString() } }] };
+  return live;
 };
 
 // Admins manage everyone; other users can only see and edit themselves

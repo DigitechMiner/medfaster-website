@@ -40,7 +40,7 @@ export function toLexical(blocks: ArticleBlock[]) {
   return { root: { ...BASE, type: "root", children } };
 }
 
-async function loadImage(publicPath: string): Promise<Buffer> {
+export async function loadImage(publicPath: string): Promise<Buffer> {
   try {
     return await readFile(path.resolve("public" + publicPath));
   } catch {
@@ -58,7 +58,7 @@ async function loadImage(publicPath: string): Promise<Buffer> {
   }
 }
 
-async function coverId(payload: Payload, publicPath: string, alt: string) {
+export async function coverId(payload: Payload, publicPath: string, alt: string) {
   const name = path.basename(publicPath);
   const base = name.replace(/\.\w+$/, "");
   const found = await payload.find({ collection: "media", where: { filename: { like: base } }, limit: 20, depth: 0, overrideAccess: true });

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { isLoggedIn, publishedOrLoggedIn } from "../access";
+import { isLoggedIn, livePostsOrLoggedIn } from "../access";
 import { revalidateHooks } from "../hooks/revalidate";
 import { slugField, textList } from "../fields/text-list";
 
@@ -15,7 +15,7 @@ export const Posts: CollectionConfig = {
     preview: (doc) => `/blog/${doc.slug}`,
   },
   versions: { drafts: true, maxPerDoc: 25 },
-  access: { read: publishedOrLoggedIn, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },
+  access: { read: livePostsOrLoggedIn, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },
   hooks: revalidateHooks,
   defaultSort: "-publishedDate",
   fields: [
