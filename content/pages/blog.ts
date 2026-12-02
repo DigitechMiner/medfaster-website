@@ -23,12 +23,6 @@ export const BLOG_DEFAULTS = {
     showingLabel: "Showing {shown} of {total} articles",
     noResults: "No articles match that search. Try another word or topic.",
   },
-  latest: {
-    show: true,
-    heading: "Latest writings",
-    body: "The latest news, technologies, and resources from our team.",
-    buttonLabel: "View all posts",
-  },
   // Each article page (Content → Blog Posts → any post)
   article: {
     backLabel: "All articles",

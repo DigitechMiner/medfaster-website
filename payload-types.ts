@@ -4075,15 +4075,6 @@ export interface PageBlog {
     showingLabel?: string | null;
     noResults?: string | null;
   };
-  latest?: {
-    show?: boolean | null;
-    /**
-     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
-     */
-    heading?: string | null;
-    body?: string | null;
-    buttonLabel?: string | null;
-  };
   article?: {
     backLabel?: string | null;
     /**
@@ -6503,14 +6494,6 @@ export interface PageBlogSelect<T extends boolean = true> {
         loadMoreLabel?: T;
         showingLabel?: T;
         noResults?: T;
-      };
-  latest?:
-    | T
-    | {
-        show?: T;
-        heading?: T;
-        body?: T;
-        buttonLabel?: T;
       };
   article?:
     | T

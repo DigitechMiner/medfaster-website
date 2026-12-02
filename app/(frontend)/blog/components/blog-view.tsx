@@ -1,12 +1,10 @@
 "use client";
 
-import { useMemo, useState, useRef } from "react";
+import { useMemo, useState } from "react";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Paragraph } from "@/components/ui/paragraph";
-import { CustomButton } from "@/components/ui/custom-button";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, Newspaper, Search, X } from "lucide-react";
+import { Newspaper, Search, X } from "lucide-react";
 import Header from "@/components/global/header";
 import Footer from "@/components/global/footer";
 import { Screen } from "@/components/global/screen";
@@ -20,8 +18,6 @@ import type { BLOG_DEFAULTS } from "@/content/pages/blog";
 const PAGE_SIZE = 9;
 
 export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; content: typeof BLOG_DEFAULTS }) {
-  const [latestWritingsIndex, setLatestWritingsIndex] = useState(0);
-  const latestWritingsContainerRef = useRef<HTMLDivElement>(null);
   const [topic, setTopic] = useState("");
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -52,38 +48,6 @@ export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; co
   const chooseTopic = (value: string) => {
     setTopic(value);
     setVisible(PAGE_SIZE);
-  };
-
-  // Latest Writings carousel - all cards in one row, move one at a time
-  const handlePreviousCard = () => {
-    if (latestWritingsIndex > 0) {
-      const newIndex = latestWritingsIndex - 1;
-      setLatestWritingsIndex(newIndex);
-      scrollToCard(newIndex);
-    }
-  };
-
-  const handleNextCard = () => {
-    if (latestWritingsIndex < BLOG_POSTS.length - 1) {
-      const newIndex = latestWritingsIndex + 1;
-      setLatestWritingsIndex(newIndex);
-      scrollToCard(newIndex);
-    }
-  };
-
-  const scrollToCard = (index: number) => {
-    if (latestWritingsContainerRef.current) {
-      const container = latestWritingsContainerRef.current;
-      const cardElement = container.children[index] as HTMLElement;
-      if (cardElement) {
-        // Scroll to align card to the left side of the container
-        const scrollPosition = cardElement.offsetLeft;
-        container.scrollTo({
-          left: Math.max(0, scrollPosition),
-          behavior: "smooth",
-        });
-      }
-    }
   };
 
   return (
@@ -181,67 +145,6 @@ export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; co
           )}
         </div>
       </Section>
-
-      {/* Latest Writings Section */}
-      {content.latest.show && (
-      <Section>
-        <div className="flex justify-between items-start mb-8">
-          <div>
-            <Heading as="h2" size="sm" className="text-[#252B37] mb-3">
-              <AccentText text={content.latest.heading} />
-            </Heading>
-            <Paragraph size="base" className="text-[#717680]">
-              {content.latest.body}
-            </Paragraph>
-          </div>
-          <CustomButton
-            onClick={() => document.getElementById("all-posts")?.scrollIntoView({ behavior: "smooth" })}
-          >
-            {content.latest.buttonLabel}
-          </CustomButton>
-        </div>
-
-        {/* Latest Posts - All cards in one row */}
-        <div className="relative">
-          <div
-            ref={latestWritingsContainerRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth"
-            style={{ 
-              scrollbarWidth: "none", 
-              msOverflowStyle: "none"
-            }}
-          >
-            {BLOG_POSTS.map((post) => (
-              <div key={post.id} className="flex-shrink-0 w-[280px] md:w-[300px] lg:w-[320px]">
-                <BlogCard post={post} readingLabel={readingLabel} />
-              </div>
-            ))}
-          </div>
-
-          {/* Navigation arrows */}
-          <div className="flex gap-3 mt-8">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handlePreviousCard}
-              disabled={latestWritingsIndex === 0}
-              className="w-10 h-10 rounded-full border border-gray-300 text-[#717680] hover:border-[#F3651B] hover:text-[#F3651B] bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleNextCard}
-              disabled={latestWritingsIndex === BLOG_POSTS.length - 1}
-              className="w-10 h-10 rounded-full border border-gray-300 text-[#717680] hover:border-[#F3651B] hover:text-[#F3651B] bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-          </div>
-        </div>
-      </Section>
-      )}
 
       {/* Footer */}
       </>
