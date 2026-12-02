@@ -1,102 +1,57 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useMemo, useState, useRef } from "react";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Paragraph } from "@/components/ui/paragraph";
 import { CustomButton } from "@/components/ui/custom-button";
 import { Button } from "@/components/ui/button";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Newspaper,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Newspaper, Search, X } from "lucide-react";
 import Header from "@/components/global/header";
 import Footer from "@/components/global/footer";
 import { Screen } from "@/components/global/screen";
 import type { BlogPost } from "../constants";
 import { IconChip } from "@/components/ui/icon-chip";
-import { BlogCard } from "./blog-card";
+import { BlogCard, FeaturedBlogCard } from "./blog-card";
 import { PageTitle } from "@/components/global/page-title";
 import { AccentText } from "@/components/ui/accent-text";
 import type { BLOG_DEFAULTS } from "@/content/pages/blog";
 
+const PAGE_SIZE = 9;
+
 export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; content: typeof BLOG_DEFAULTS }) {
-  const [currentPage, setCurrentPage] = useState(1);
   const [latestWritingsIndex, setLatestWritingsIndex] = useState(0);
   const latestWritingsContainerRef = useRef<HTMLDivElement>(null);
+  const [topic, setTopic] = useState("");
+  const [query, setQuery] = useState("");
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const list = content.list;
+  const readingLabel = content.article.readingTimeLabel;
 
-  const ITEMS_PER_PAGE = 6;
-  // Featured posts lead the list
-  const nonFeaturedPosts = [...BLOG_POSTS].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
-  const totalPages = Math.ceil(nonFeaturedPosts.length / ITEMS_PER_PAGE);
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const displayedPosts = nonFeaturedPosts.slice(
-    startIndex,
-    startIndex + ITEMS_PER_PAGE
-  );
+  // The most common topics, for the filter chips
+  const topics = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const post of BLOG_POSTS) for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8).map(([tag]) => tag);
+  }, [BLOG_POSTS]);
 
-  // Generate pagination array: first, current-1, current, current+1, last
-  const getPaginationPages = () => {
-    const pages: (number | string)[] = [];
-    
-    if (totalPages <= 5) {
-      // If 5 or fewer pages, show all
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
-    }
+  const filtering = Boolean(topic || query.trim());
+  // Featured post leads the page (the newest featured one, else the newest post)
+  const featured = filtering ? null : (BLOG_POSTS.find((post) => post.featured) ?? BLOG_POSTS[0] ?? null);
+  const matches = useMemo(() => {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return BLOG_POSTS.filter((post) => {
+      if (topic && !post.tags.includes(topic)) return false;
+      const haystack = `${post.title} ${post.excerpt} ${post.tags.join(" ")}`.toLowerCase();
+      return words.every((word) => haystack.includes(word));
+    });
+  }, [BLOG_POSTS, topic, query]);
+  const gridPosts = matches.filter((post) => post.slug !== featured?.slug);
+  const shown = gridPosts.slice(0, visible);
 
-    // Calculate range around current page (current-1, current, current+1)
-    const prevPage = currentPage - 1;
-    const nextPage = currentPage + 1;
-
-    // Determine which pages to show around current (current-1, current, current+1)
-    // Exclude pages that are already shown as first/last
-    const pagesToShow = new Set<number>();
-    
-    if (prevPage > 1 && prevPage !== totalPages) {
-      pagesToShow.add(prevPage);
-    }
-    if (currentPage !== 1 && currentPage !== totalPages) {
-      pagesToShow.add(currentPage);
-    }
-    if (nextPage < totalPages && nextPage !== 1) {
-      pagesToShow.add(nextPage);
-    }
-
-    // Always show first page
-    pages.push(1);
-
-    // Add ellipsis and middle pages only if there are pages to show
-    if (pagesToShow.size > 0) {
-      // Add ellipsis after first page if there's a gap
-      const minPageToShow = Math.min(...Array.from(pagesToShow));
-      if (minPageToShow > 2) {
-        pages.push("ellipsis-start");
-      }
-
-      // Add pages around current page (sorted)
-      Array.from(pagesToShow).sort((a, b) => a - b).forEach(page => {
-        pages.push(page);
-      });
-
-      // Add ellipsis before last page if there's a gap
-      const maxPageToShow = Math.max(...Array.from(pagesToShow));
-      if (maxPageToShow < totalPages - 1) {
-        pages.push("ellipsis-end");
-      }
-    } else {
-      // If no middle pages, check if we need ellipsis between first and last
-      if (totalPages > 2) {
-        pages.push("ellipsis-start");
-      }
-    }
-
-    // Always show last page (if it's not already shown)
-    if (totalPages > 1 && !pagesToShow.has(totalPages)) {
-      pages.push(totalPages);
-    }
-
-    return pages;
+  const chooseTopic = (value: string) => {
+    setTopic(value);
+    setVisible(PAGE_SIZE);
   };
 
   // Latest Writings carousel - all cards in one row, move one at a time
@@ -150,67 +105,80 @@ export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; co
         </Section>
       ) : (
       <>
-      {/* All Posts */}
+      {/* All posts: featured article, topics and search, then the grid */}
       <Section id="all-posts" className="scroll-mt-24">
-        <div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {displayedPosts.map((post) => (
-              <BlogCard key={post.id} post={post} />
-            ))}
-          </div>
+        <div className="space-y-10 md:space-y-12">
+          {featured && <FeaturedBlogCard post={featured} label={list.featuredLabel} readLabel={list.readLabel} readingLabel={readingLabel} />}
 
-          {/* Pagination */}
-          <div className="flex justify-between items-center gap-2">
-            <Button
-              variant="ghost"
-              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-              disabled={currentPage === 1}
-              className="text-[#717680] text-sm font-semibold hover:text-[#F3651B] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 min-w-10 h-10 px-2 sm:px-4"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">Previous</span>
-            </Button>
-
-            <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
-              {getPaginationPages().map((page, index) => {
-                if (typeof page === "string") {
-                  // Render ellipsis
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0">
+              <div className="flex gap-2" role="group" aria-label="Filter by topic">
+                {["", ...topics].map((value) => {
+                  const active = topic === value;
                   return (
-                    <span
-                      key={`${page}-${index}`}
-                      className="w-8 h-8 flex items-center justify-center text-[#252B37] font-semibold text-sm"
+                    <button
+                      key={value || "all"}
+                      type="button"
+                      onClick={() => chooseTopic(value)}
+                      aria-pressed={active}
+                      className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50 ${active ? "border-[#F3651B] bg-[#F3651B] text-white" : "border-[#E9EAEB] bg-white text-[#414651] hover:border-[#F3651B] hover:text-[#C44408]"}`}
                     >
-                      ...
-                    </span>
+                      {value || list.allTopicsLabel}
+                    </button>
                   );
-                }
-                return (
-                  <Button
-                    key={page}
-                    variant="ghost"
-                    onClick={() => setCurrentPage(page)}
-                    className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full font-semibold text-sm transition-colors ${
-                      currentPage === page
-                        ? "bg-[#F3651B] text-white hover:bg-[#F3651B]"
-                        : "text-[#252B37] hover:text-[#F3651B]"
-                    }`}
-                  >
-                    {page}
-                  </Button>
-                );
-              })}
+                })}
+              </div>
             </div>
-
-            <Button
-              variant="ghost"
-              onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-              disabled={currentPage === totalPages}
-              className="text-[#717680] text-sm font-semibold hover:text-[#F3651B] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 min-w-10 h-10 px-2 sm:px-4"
-            >
-              <span className="hidden sm:inline">Next</span>
-              <ArrowRight className="w-4 h-4" />
-            </Button>
+            <label className="relative block w-full lg:w-72 lg:shrink-0">
+              <span className="sr-only">{list.searchPlaceholder}</span>
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A4A7AE]" aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setVisible(PAGE_SIZE);
+                }}
+                placeholder={list.searchPlaceholder}
+                className="h-11 w-full rounded-full border border-[#E9EAEB] bg-white pl-11 pr-10 text-sm text-[#252B37] placeholder:text-[#A4A7AE] focus:border-[#F3651B] focus:outline-none focus:ring-2 focus:ring-[#F3651B]/20 [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
+                <button type="button" onClick={() => setQuery("")} className="absolute right-3 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#717680] hover:bg-[#F2F4F7]" aria-label="Clear search">
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </label>
           </div>
+
+          {gridPosts.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[#D5D7DA] px-6 py-14 text-center">
+              <Search className="mx-auto h-6 w-6 text-[#A4A7AE]" aria-hidden="true" />
+              <p className="mt-3 text-[#535862]">{list.noResults}</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-3">
+              {shown.map((post) => (
+                <BlogCard key={post.id} post={post} readingLabel={readingLabel} />
+              ))}
+            </div>
+          )}
+
+          {gridPosts.length > 0 && (
+            <div className="flex flex-col items-center gap-4">
+              <p className="text-sm text-[#717680]" aria-live="polite">
+                {list.showingLabel.replace("{shown}", String(shown.length)).replace("{total}", String(gridPosts.length))}
+              </p>
+              {shown.length < gridPosts.length && (
+                <button
+                  type="button"
+                  onClick={() => setVisible((count) => count + PAGE_SIZE)}
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E9EAEB] bg-white px-6 text-sm font-semibold text-[#252B37] transition-colors hover:border-[#F3651B] hover:text-[#C44408] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50"
+                >
+                  {list.loadMoreLabel}
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </Section>
 
@@ -245,7 +213,7 @@ export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; co
           >
             {BLOG_POSTS.map((post) => (
               <div key={post.id} className="flex-shrink-0 w-[280px] md:w-[300px] lg:w-[320px]">
-                <BlogCard post={post} />
+                <BlogCard post={post} readingLabel={readingLabel} />
               </div>
             ))}
           </div>

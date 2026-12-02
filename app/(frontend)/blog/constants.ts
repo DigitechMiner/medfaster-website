@@ -11,6 +11,8 @@ export interface BlogPost {
   image: string;
   tags: string[];
   featured?: boolean;
+  // Estimated reading time in minutes
+  minutes?: number;
 }
 
 // Articles are written in the admin panel (Content → Blog Posts); the blog shows a

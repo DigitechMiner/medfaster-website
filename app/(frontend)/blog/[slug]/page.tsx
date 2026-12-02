@@ -253,7 +253,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {keepReading.map((item) => (
-              <BlogCard key={item.slug} post={item} />
+              <BlogCard key={item.slug} post={item} readingLabel={text.readingTimeLabel} />
             ))}
           </div>
         </Section>

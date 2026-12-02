@@ -4060,6 +4060,21 @@ export interface PageBlog {
     heading?: string | null;
     body?: string | null;
   };
+  list?: {
+    featuredLabel?: string | null;
+    allTopicsLabel?: string | null;
+    /**
+     * Grey hint text shown inside the field until someone types.
+     */
+    searchPlaceholder?: string | null;
+    readLabel?: string | null;
+    loadMoreLabel?: string | null;
+    /**
+     * Words in {curly brackets} are filled in automatically. Keep them exactly as they are.
+     */
+    showingLabel?: string | null;
+    noResults?: string | null;
+  };
   latest?: {
     show?: boolean | null;
     /**
@@ -6477,6 +6492,17 @@ export interface PageBlogSelect<T extends boolean = true> {
     | {
         heading?: T;
         body?: T;
+      };
+  list?:
+    | T
+    | {
+        featuredLabel?: T;
+        allTopicsLabel?: T;
+        searchPlaceholder?: T;
+        readLabel?: T;
+        loadMoreLabel?: T;
+        showingLabel?: T;
+        noResults?: T;
       };
   latest?:
     | T

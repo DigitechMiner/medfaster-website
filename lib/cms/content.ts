@@ -18,6 +18,7 @@ import { PAGE_REGISTRY } from "@/content/pages";
 import type { Post } from "@/payload-types";
 import { fromCms, isPreview } from "./payload";
 import { mediaUrl, mergeContent } from "./merge";
+import { readingMinutes } from "@/lib/blog/article";
 
 type CollectionSlug = Parameters<Payload["count"]>[0]["collection"];
 
@@ -174,7 +175,7 @@ export const getBlogPosts = cache(
       });
       // The list does not need the article bodies
       return result.docs.map((doc) => {
-        const post: Partial<BlogArticle> = toBlogPost(doc);
+        const post: Partial<BlogArticle> = { ...toBlogPost(doc), minutes: readingMinutes(doc.content) };
         delete post.content;
         return post as BlogPost;
       });

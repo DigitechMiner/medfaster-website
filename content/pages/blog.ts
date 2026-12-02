@@ -13,6 +13,16 @@ export const BLOG_DEFAULTS = {
     heading: "Articles Are **On the Way**",
     body: "We're preparing practical guides on healthcare hiring, urgent staffing and building a career in Canadian healthcare. Subscribe below to hear when the first articles are published.",
   },
+  // Article list (search, topics, load more)
+  list: {
+    featuredLabel: "Featured",
+    allTopicsLabel: "All topics",
+    searchPlaceholder: "Search articles",
+    readLabel: "Read article",
+    loadMoreLabel: "Load more articles",
+    showingLabel: "Showing {shown} of {total} articles",
+    noResults: "No articles match that search. Try another word or topic.",
+  },
   latest: {
     show: true,
     heading: "Latest writings",
