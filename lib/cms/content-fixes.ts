@@ -149,6 +149,21 @@ const POST_SEO_TITLES: Record<string, string> = {
 // Sample quotes imported with the site, not real customers: hidden until real ones are added
 const SAMPLE_TESTIMONIALS = ["Sarah M.", "David L.", "Emily R.", "Michael K.", "Maria R.", "Dr. James Chen", "Sarah Mitchell"];
 
+/** Sets each post's SEO title while it is still empty */
+async function fillSeoTitles(payload: Payload, titlesBySlug: Record<string, string>, done: string[]) {
+  for (const [postSlug, seoTitle] of Object.entries(titlesBySlug)) {
+    try {
+      const result = await payload.find({ collection: "posts", where: { slug: { equals: postSlug } }, depth: 0, limit: 1, overrideAccess: true });
+      const post = result.docs[0];
+      if (!post || post.seoTitle) continue;
+      await payload.update({ collection: "posts", id: post.id, data: { seoTitle }, depth: 0, overrideAccess: true });
+      done.push(`seo title ${postSlug}`);
+    } catch (error) {
+      payload.logger.error({ err: error, msg: `Blog fixes: post ${postSlug} was not updated` });
+    }
+  }
+}
+
 const isPlain = (value: unknown): value is Plain => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const isEmpty = (value: unknown) => value === null || value === undefined || value === "" || (Array.isArray(value) && value.length === 0);
 
@@ -225,17 +240,7 @@ export async function applyReviewFixes(payload: Payload): Promise<string[]> {
   const done: string[] = [];
   await applyGlobalFixes(payload, GLOBAL_FIXES, done);
 
-  for (const [postSlug, seoTitle] of Object.entries(POST_SEO_TITLES)) {
-    try {
-      const result = await payload.find({ collection: "posts", where: { slug: { equals: postSlug } }, depth: 0, limit: 1, overrideAccess: true });
-      const post = result.docs[0];
-      if (!post || post.seoTitle) continue;
-      await payload.update({ collection: "posts", id: post.id, data: { seoTitle }, depth: 0, overrideAccess: true });
-      done.push(`post ${postSlug}`);
-    } catch (error) {
-      payload.logger.error({ err: error, msg: `Website review fixes: post ${postSlug} was not updated` });
-    }
-  }
+  await fillSeoTitles(payload, POST_SEO_TITLES, done);
 
   try {
     const hidden = await payload.update({
@@ -357,7 +362,13 @@ export async function applyFollowUpFixes(payload: Payload): Promise<string[]> {
   const done: string[] = [];
   await applyGlobalFixes(payload, FOLLOW_UP_FIXES, done);
 
-  for (const [postSlug, parts] of Object.entries(POST_LINKS)) {
+  await addPostLinks(payload, POST_LINKS, done);
+  return done;
+}
+
+/** Appends a "Learn more" paragraph to each post that doesn't link to those pages yet */
+async function addPostLinks(payload: Payload, linksBySlug: Record<string, LinkPart[]>, done: string[]) {
+  for (const [postSlug, parts] of Object.entries(linksBySlug)) {
     try {
       const result = await payload.find({ collection: "posts", where: { slug: { equals: postSlug } }, depth: 0, limit: 1, overrideAccess: true });
       const post = result.docs[0];
@@ -367,13 +378,11 @@ export async function applyFollowUpFixes(payload: Payload): Promise<string[]> {
       if (urls.some((url) => linksTo(root, url))) continue;
       const content = { ...post.content, root: { ...root, children: [...root.children, linksParagraph(parts)] } };
       await payload.update({ collection: "posts", id: post.id, data: { content: content as never }, depth: 0, overrideAccess: true });
-      done.push(`post links ${postSlug}`);
+      done.push(`links ${postSlug}`);
     } catch (error) {
-      payload.logger.error({ err: error, msg: `Website review follow-up: post ${postSlug} was not updated` });
+      payload.logger.error({ err: error, msg: `Blog fixes: post ${postSlug} was not updated` });
     }
   }
-
-  return done;
 }
 
 // Founding date (April 2025), filled only while the admin field is empty
@@ -384,5 +393,107 @@ export const FOUNDING_FIXES: Record<string, GlobalFixes> = {
 export async function applyFoundingDate(payload: Payload): Promise<string[]> {
   const done: string[] = [];
   await applyGlobalFixes(payload, FOUNDING_FIXES, done);
+  return done;
+}
+
+// ---------------------------------------------------------------------------
+// Scheduled blog series (content/blog/december-posts*.ts, one post a day to 1 Jan 2027):
+// short SEO titles and "Learn more" links, like the live posts got
+
+const SERIES_SEO_TITLES: Record<string, string> = {
+  "staffing-agency-vs-job-board-vs-in-house-pool": "Staffing Agency vs Job Board vs In-House Pool",
+  "keraeva-ai-interview-explained": "Inside the KeRaeva AI Interview",
+  "phone-tree-vs-group-chat-vs-instant-invites": "Covering Shifts: Calls, Group Chats or Invites",
+  "healthcare-job-posting-checklist": "How to Write a Healthcare Job Posting",
+  "how-to-read-an-ai-interview-scorecard": "How to Read an AI Interview Scorecard",
+  "job-boards-vs-ai-screened-applications": "Job Board Applicants vs AI-Screened Candidates",
+  "internationally-educated-nurses-job-ready-canada": "Internationally Educated Nurses: Job-Ready Tips",
+  "spreadsheets-vs-workforce-platform": "Spreadsheets vs a Healthcare Workforce Platform",
+  "why-healthcare-workers-leave": "Why Healthcare Workers Leave and What Keeps Them",
+  "getting-paid-with-the-keraeva-wallet": "Getting Paid on KeRaeva: Wallet and Withdrawals",
+  "phone-screen-vs-async-ai-interview": "Phone Screens vs On-Demand AI Interviews",
+  "document-checklist-for-healthcare-professionals": "Document Checklist for Healthcare Professionals",
+  "build-an-in-house-talent-pool": "How to Build an In-House Healthcare Talent Pool",
+  "in-app-chat-vs-personal-phone-numbers": "In-App Chat vs Personal Numbers for Shifts",
+  "onboarding-checklist-new-healthcare-hires": "First-Week Onboarding Checklist for New Hires",
+  "job-application-statuses-explained": "Job Application Statuses Explained",
+  "casual-part-time-or-full-time-healthcare": "Casual, Part-Time or Full-Time Healthcare Work",
+  "general-job-apps-vs-healthcare-platforms": "General Job Apps vs Healthcare Job Platforms",
+  "career-tips-for-personal-support-workers": "Career Tips for PSWs and Care Aides",
+  "normal-vs-instant-job-invites": "Normal vs Instant Job Invites: When to Use Each",
+  "self-interview-credits-explained": "Self Interviews on KeRaeva, Explained",
+  "early-checkout-leave-and-missed-shifts": "Early Checkout, Leave and Missed Shifts",
+  "getting-started-on-keraeva-for-professionals": "Getting Started on KeRaeva for Professionals",
+  "getting-started-on-keraeva-for-organizations": "Getting Started on KeRaeva for Organizations",
+  "healthcare-staffing-plan-checklist-2027": "2027 Healthcare Staffing Plan Checklist",
+};
+
+const PAGE_LINKS = {
+  org: { text: "healthcare staffing for organizations", url: "/medical-organizations" },
+  urgent: { text: "urgent shift staffing", url: "/medical-organizations" },
+  pro: { text: "the KeRaeva app for healthcare professionals", url: "/medical-professionals" },
+  jobs: { text: "healthcare jobs and shifts on KeRaeva", url: "/medical-professionals" },
+  ai: { text: "AI interviews and scorecards", url: "/keraeva-ai" },
+  pricing: { text: "KeRaeva pricing", url: "/pricing" },
+  support: { text: "the KeRaeva help centre", url: "/support" },
+};
+type PageLinkKey = keyof typeof PAGE_LINKS;
+
+const SERIES_LINK_KEYS: Record<string, [PageLinkKey, PageLinkKey]> = {
+  "staffing-agency-vs-job-board-vs-in-house-pool": ["org", "pricing"],
+  "reduce-burnout-with-fair-shift-distribution": ["urgent", "pro"],
+  "keraeva-ai-interview-explained": ["ai", "pro"],
+  "phone-tree-vs-group-chat-vs-instant-invites": ["urgent", "pricing"],
+  "healthcare-job-posting-checklist": ["org", "ai"],
+  "how-to-read-an-ai-interview-scorecard": ["ai", "org"],
+  "job-boards-vs-ai-screened-applications": ["ai", "org"],
+  "internationally-educated-nurses-job-ready-canada": ["jobs", "support"],
+  "shift-check-in-window-explained": ["pro", "support"],
+  "spreadsheets-vs-workforce-platform": ["org", "pricing"],
+  "why-healthcare-workers-leave": ["org", "pro"],
+  "getting-paid-with-the-keraeva-wallet": ["pro", "support"],
+  "phone-screen-vs-async-ai-interview": ["ai", "org"],
+  "document-checklist-for-healthcare-professionals": ["jobs", "support"],
+  "build-an-in-house-talent-pool": ["org", "pricing"],
+  "in-app-chat-vs-personal-phone-numbers": ["org", "pro"],
+  "onboarding-checklist-new-healthcare-hires": ["org", "ai"],
+  "job-application-statuses-explained": ["jobs", "support"],
+  "casual-part-time-or-full-time-healthcare": ["jobs", "support"],
+  "structured-interviews-fairer-healthcare-hiring": ["ai", "org"],
+  "profile-verification-face-and-fingerprint": ["pro", "support"],
+  "general-job-apps-vs-healthcare-platforms": ["jobs", "ai"],
+  "career-tips-for-personal-support-workers": ["jobs", "ai"],
+  "normal-vs-instant-job-invites": ["urgent", "pricing"],
+  "self-interview-credits-explained": ["ai", "pro"],
+  "early-checkout-leave-and-missed-shifts": ["pro", "support"],
+  "getting-started-on-keraeva-for-professionals": ["pro", "support"],
+  "getting-started-on-keraeva-for-organizations": ["org", "pricing"],
+  "healthcare-staffing-plan-checklist-2027": ["urgent", "pricing"],
+};
+
+const SERIES_LINKS: Record<string, LinkPart[]> = Object.fromEntries(
+  Object.entries(SERIES_LINK_KEYS).map(([slug, [a, b]]) => [slug, ["explore ", PAGE_LINKS[a], " and ", PAGE_LINKS[b], "."]])
+);
+
+/**
+ * Blog upkeep: adds any built-in article that is missing (the seed migrations can
+ * miss posts on a brand-new database, because they run before later post fields
+ * exist), then fills short SEO titles and "Learn more" links on every built-in
+ * article, live or scheduled. Safe to run again: nothing that exists is changed.
+ */
+export async function applyBlogFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  const { seedLaunchPosts } = await import("./blog-seed");
+  const { seedBlogSeries } = await import("./blog-series-seed");
+  for (const [label, seed] of [["launch posts", seedLaunchPosts], ["series posts", seedBlogSeries]] as const) {
+    try {
+      const created = await seed(payload);
+      if (created.length) done.push(`${label} added (${created.length})`);
+    } catch (error) {
+      payload.logger.error({ err: error, msg: `Blog fixes: ${label} were not added` });
+    }
+  }
+  await fillSeoTitles(payload, { ...POST_SEO_TITLES, ...SERIES_SEO_TITLES }, done);
+  await addPostLinks(payload, { ...POST_LINKS, ...SERIES_LINKS }, done);
   return done;
 }

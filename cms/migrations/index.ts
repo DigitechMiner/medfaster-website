@@ -32,6 +32,7 @@ import * as migration_20261203_201939_review_follow_up from './20261203_201939_r
 import * as migration_20261203_202500_review_follow_up_content from './20261203_202500_review_follow_up_content';
 import * as migration_20261203_202638_founding_date from './20261203_202638_founding_date';
 import * as migration_20261203_202700_founding_date_content from './20261203_202700_founding_date_content';
+import * as migration_20261203_203000_blog_fixes from './20261203_203000_blog_fixes';
 
 export const migrations = [
   {
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261203_202700_founding_date_content.up,
     down: migration_20261203_202700_founding_date_content.down,
     name: '20261203_202700_founding_date_content',
+  },
+  {
+    up: migration_20261203_203000_blog_fixes.up,
+    down: migration_20261203_203000_blog_fixes.down,
+    name: '20261203_203000_blog_fixes',
   },
 ];
