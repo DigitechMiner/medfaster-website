@@ -129,7 +129,7 @@ All motion is switched off for visitors who ask for reduced motion.
 | R8 | Named blog author | A founder or clinical advisor, with their role, a short bio and a LinkedIn link. | Admin: Blog Posts → Author and About the author. |
 | R9 | ~~Founding year~~ | ✅ Done: April 2025, in Site Settings → Company → Founding Date. | — |
 | R10 | Stock photo | Replace the Organizations "Smarter, Faster…" photo with a real Canadian care setting, or the product on a device in a clinic. | Design, then Admin: Pages → Healthcare Organizations → Hiring image. |
-| R14 | Monthly blog topics | One post a month, starting with the list in Section 4.3. Each topic needs facts checked by someone who knows Alberta licensing, so these are not drafted here. | Admin: Blog Posts. |
+| R14 | Blog after 1 Jan 2027 | ✅ Until then, a 30-article series publishes one post a day (3 Dec 2026 to 1 Jan 2027). All 35 built-in articles, live and scheduled, now have short SEO titles and "Learn more" links to the product pages. After that, keep to about one post a month; topics on Alberta licensing need fact-checking first. | Admin: Blog Posts. |
 
 ### 0.5 Live check of the open items (4 December 2026)
 
@@ -147,13 +147,13 @@ Read from the live site and its public admin data after the follow-up deploy. No
 | R8 | Blog author | All 6 posts by "KeRaeva Team"; no author role set | At least one named author with role and bio |
 | R9 | Founding date | ✅ April 2025 (`2025-04`) | Done |
 | R10 | Organizations photo | The original stock photo | A real or commissioned photo is uploaded |
-| R14 | Blog | 6 posts | One new post a month |
+| R14 | Blog | 6 live; 29 more scheduled, one a day until 1 Jan 2027 | ✅ Covered to 1 Jan 2027; plan the next batch after that |
 
 **Suggested order for the founders (most value first):**
 1. **R6, Search Console and Bing.** About 30 minutes. It shows which searches already reach the site, and gets the sitemap crawled.
 2. **R1 and R2, testimonials and logos.** These are the biggest trust gap on the customer pages.
 3. **R4, About stats.** A quick fact. (R9, the founding date, is done: April 2025.)
-4. **R8, a named author.** Then the next blog posts (R14) are written under that name.
+4. **R8, a named author.** Then the posts after the scheduled series (R14) are written under that name.
 5. **R5, R7 and R10.** Do these when convenient.
 
 ---
