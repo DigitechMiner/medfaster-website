@@ -25,6 +25,17 @@
 
 ## 0. Status: what was fixed and what is left (updated 4 December 2026)
 
+**At a glance (execution list in Section 8, 26 items):**
+
+| Status | Items | Count |
+|---|---|---|
+| ✅ Done and live | 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 19, 20, 22, 25 | 16 |
+| ✏️ Finding was wrong, nothing to change | 3 | 1 |
+| ✅ Website side done, ⏳ waiting on a founder input | 1, 2, 11, 18, 21, 23, 24 | 7 |
+| ⏳ Founder action only (admin fields ready) | 15, 26 | 2 |
+
+Website code and copy: **nothing left to build.** Every open item is now a fact, approval, account or photo, and each one has a place in the admin (Section 0.4).
+
 **Summary:**
 - All Dev items from this review are done and live on keraeva.com (commit `a127f47`, deployed 4 December 2026).
 - Everything listed under "Done" below was checked on the live site after the deploy.
@@ -38,6 +49,9 @@
   - Home 2, Organizations 7, Professionals 6, KeRaeva AI 10, Pricing 3, Careers 4;
   - Contact 2, Support 1, Blog 1, Pop-ups 1, Header & Footer 3;
   - SEO titles on 6 blog posts, and 7 sample testimonials hidden.
+- The follow-up pass used a second data migration, `cms/migrations/20261203_202500_review_follow_up_content.ts`, which logged:
+  - KeRaeva AI 4 and About 1;
+  - "Learn more" links added to all 6 blog posts.
 
 ### 0.1 Corrections to this review
 Some findings in Sections 2–8 turned out to be wrong when the code was checked. They are marked ✏️ in the tables.
@@ -116,6 +130,31 @@ All motion is switched off for visitors who ask for reduced motion.
 | R9 | Founding year | The year the company was founded. | Admin: Site Settings → Company → Founding Year. |
 | R10 | Stock photo | Replace the Organizations "Smarter, Faster…" photo with a real Canadian care setting, or the product on a device in a clinic. | Design, then Admin: Pages → Healthcare Organizations → Hiring image. |
 | R14 | Monthly blog topics | One post a month, starting with the list in Section 4.3. Each topic needs facts checked by someone who knows Alberta licensing, so these are not drafted here. | Admin: Blog Posts. |
+
+### 0.5 Live check of the open items (4 December 2026)
+
+Read from the live site and its public admin data after the follow-up deploy. Nothing on this list has been filled in yet.
+
+| # | Item | Live now | Done when |
+|---|---|---|---|
+| R1 | Testimonials | 0 visible; 7 samples hidden | At least 2 real quotes are switched on |
+| R2 | Partner logos | Row hidden, 0 logos | Logos uploaded in Pages → Healthcare Organizations → Partners |
+| R3 | Series A pop-up | On, shown on `/about` only | Founders approve the figures, or switch it off |
+| R4 | About stats | "1 Platform / AI / Canada" | Real numbers are entered |
+| R5 | Careers email | `support@keraeva.com` | It shows `careers@` (or `hr@`) |
+| R6 | Search Console + Bing | Both code fields empty; no verification tag on the page | Both codes saved and the sitemap submitted |
+| R7 | Google Business Profile | Not created | A profile is live |
+| R8 | Blog author | All 6 posts by "KeRaeva Team"; no author role set | At least one named author with role and bio |
+| R9 | Founding year | Empty | The year is saved |
+| R10 | Organizations photo | The original stock photo | A real or commissioned photo is uploaded |
+| R14 | Blog | 6 posts | One new post a month |
+
+**Suggested order for the founders (most value first):**
+1. **R6, Search Console and Bing.** About 30 minutes. It shows which searches already reach the site, and gets the sitemap crawled.
+2. **R1 and R2, testimonials and logos.** These are the biggest trust gap on the customer pages.
+3. **R4 and R9, stats and founding year.** These are quick facts.
+4. **R8, a named author.** Then the next blog posts (R14) are written under that name.
+5. **R5, R7 and R10.** Do these when convenient.
 
 ---
 
