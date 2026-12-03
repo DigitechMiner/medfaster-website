@@ -6,9 +6,18 @@ export const CONTACT_DEFAULTS = {
     title: "Contact Us | KeRaeva",
     description: "Talk to KeRaeva about hiring healthcare professionals, partnerships, media or general questions.",
   },
+  // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
     title: "Contact Us",
     breadcrumb: "Contact Us",
+    eyebrow: "Get in Touch",
+    intro: "Questions about KeRaeva, a demo for your organization or a partnership? Send us a message and our team will get back to you.",
+    linksHeading: "Quick links",
+    links: [
+      { label: "Request a Demo", link: "#request-demo" },
+      { label: "Get Support", link: "/support" },
+      { label: "Read the FAQs", link: "/support#faq" },
+    ],
   },
   intro: {
     heading: "Got a Question?\nLet's **Talk**",

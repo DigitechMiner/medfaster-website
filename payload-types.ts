@@ -3505,6 +3505,22 @@ export interface PageContact {
   pageHeader?: {
     title?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   intro?: {
     /**
@@ -3580,6 +3596,22 @@ export interface PageInvestor {
   pageHeader?: {
     title?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   hero?: {
     badge?: string | null;
@@ -3840,6 +3872,22 @@ export interface PageSupport {
   pageHeader?: {
     title?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   intro?: {
     /**
@@ -3977,6 +4025,22 @@ export interface PageCareer {
     title?: string | null;
     parentLabel?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   noOpenings?: {
     /**
@@ -4159,6 +4223,22 @@ export interface PageAbout {
   pageHeader?: {
     title?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   hero?: {
     /**
@@ -5100,6 +5180,22 @@ export interface PageOurTeam {
     parentLabel?: string | null;
     parentLink?: string | null;
     breadcrumb?: string | null;
+    eyebrow?: string | null;
+    intro?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   intro?: {
     eyebrow?: string | null;
@@ -6115,6 +6211,16 @@ export interface PageContactSelect<T extends boolean = true> {
     | {
         title?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
       };
   intro?:
     | T
@@ -6177,6 +6283,16 @@ export interface PageInvestorsSelect<T extends boolean = true> {
     | {
         title?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
       };
   hero?:
     | T
@@ -6321,6 +6437,16 @@ export interface PageSupportSelect<T extends boolean = true> {
     | {
         title?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
       };
   intro?:
     | T
@@ -6441,6 +6567,16 @@ export interface PageCareersSelect<T extends boolean = true> {
         title?: T;
         parentLabel?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
       };
   noOpenings?:
     | T
@@ -6578,6 +6714,16 @@ export interface PageAboutSelect<T extends boolean = true> {
     | {
         title?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
       };
   hero?:
     | T
@@ -6873,6 +7019,16 @@ export interface PageOurTeamSelect<T extends boolean = true> {
         parentLabel?: T;
         parentLink?: T;
         breadcrumb?: T;
+        eyebrow?: T;
+        intro?: T;
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              id?: T;
+            };
       };
   intro?:
     | T

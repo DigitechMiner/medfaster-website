@@ -5,11 +5,20 @@ export const OUR_TEAM_DEFAULTS = {
     title: "Our Team | KeRaeva",
     description: "Meet the team building KeRaeva, the AI-powered healthcare workforce platform for Canada.",
   },
+  // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
     title: "Our Team",
     parentLabel: "About KeRaeva",
     parentLink: "/about",
     breadcrumb: "Our Team",
+    eyebrow: "Meet the Team",
+    intro: "The people building KeRaeva's product, platform and partnerships.",
+    linksHeading: "Quick links",
+    links: [
+      { label: "About KeRaeva", link: "/about" },
+      { label: "Careers", link: "/careers" },
+      { label: "Contact Us", link: "/contact-us" },
+    ],
   },
   intro: {
     eyebrow: "Our Tech minds",

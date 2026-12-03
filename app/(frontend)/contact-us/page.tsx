@@ -22,7 +22,7 @@ export default async function ContactUsPage() {
   return (
     <Screen>
       <Header>
-        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} />
+        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} eyebrow={content.pageHeader.eyebrow} intro={content.pageHeader.intro} linksHeading={content.pageHeader.linksHeading} links={content.pageHeader.links} />
       </Header>
 
       <Section className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">

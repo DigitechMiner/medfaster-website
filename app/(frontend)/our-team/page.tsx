@@ -27,7 +27,7 @@ export default async function TeamPage() {
   return (
     <Screen>
       <Header>
-        <PageTitle title={pageHeader.title} crumbs={[{ label: pageHeader.parentLabel, href: pageHeader.parentLink || "/about" }, { label: pageHeader.breadcrumb }]} />
+        <PageTitle title={pageHeader.title} crumbs={[{ label: pageHeader.parentLabel, href: pageHeader.parentLink || "/about" }, { label: pageHeader.breadcrumb }]} eyebrow={pageHeader.eyebrow} intro={pageHeader.intro} linksHeading={pageHeader.linksHeading} links={pageHeader.links} />
       </Header>
 
       <Section className="pb-10 sm:pb-12 lg:pb-16">

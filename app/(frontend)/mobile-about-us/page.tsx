@@ -22,7 +22,7 @@ export default async function MobileAboutUsPage() {
 
   return (
     <Screen>
-      <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} />
+      <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} eyebrow={content.pageHeader.eyebrow} intro={content.pageHeader.intro} />
       <AboutSections content={content} team={team} />
     </Screen>
   );

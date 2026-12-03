@@ -18,14 +18,14 @@ export default async function ReportAnIssuePage() {
   return (
     <Screen>
       <Header>
-        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} />
+        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} eyebrow={content.pageHeader.eyebrow} intro={content.pageHeader.intro} linksHeading={content.pageHeader.linksHeading} links={content.pageHeader.links} />
       </Header>
       <Section>
         <ContactInfo content={content.intro} />
       </Section>
 
       {/* Form */}
-      <Section>
+      <Section id="report-issue" className="scroll-mt-24">
         <div className="space-y-4 mb-8">
           <Heading as="h2" size="md" className="text-[#252B37]">
             <AccentText text={content.form.heading} />

@@ -27,7 +27,7 @@ export default async function InvestorsPage() {
   return (
     <Screen>
       <Header>
-        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} />
+        <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} eyebrow={content.pageHeader.eyebrow} intro={content.pageHeader.intro} linksHeading={content.pageHeader.linksHeading} links={content.pageHeader.links} />
       </Header>
 
       <InvestorsHero hero={content.hero} round={content.round} hasDeck={hasDeck} />

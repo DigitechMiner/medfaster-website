@@ -6,10 +6,20 @@ export const CAREERS_DEFAULTS = {
     title: "Careers | KeRaeva",
     description: "Explore careers at KeRaeva and help build the AI-powered healthcare workforce platform for Canada.",
   },
+  // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
     title: "Careers",
     parentLabel: "About KeRaeva",
     breadcrumb: "Careers",
+    eyebrow: "Join the Team",
+    intro: "Help us build better healthcare staffing across Canada. See our open roles below.",
+    linksHeading: "Quick links",
+    links: [
+      { label: "About KeRaeva", link: "/about" },
+      { label: "Meet Our Team", link: "/our-team" },
+      { label: "Contact Us", link: "/contact-us" },
+      { label: "Read Our Blog", link: "/blog" },
+    ],
   },
   noOpenings: {
     heading: "No Open Roles **Right Now**",

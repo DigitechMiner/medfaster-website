@@ -7,9 +7,18 @@ export const SUPPORT_DEFAULTS = {
     description:
       "Get help with the KeRaeva app or recruiter platform: accounts, verification, jobs, shifts, check-in, payments and AI interviews.",
   },
+  // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
     title: "Support",
     breadcrumb: "Support",
+    eyebrow: "Help Centre",
+    intro: "Get help with your KeRaeva account, the app, jobs, shifts and payments.",
+    linksHeading: "Quick links",
+    links: [
+      { label: "Report an Issue", link: "#report-issue" },
+      { label: "Read the FAQs", link: "#faq" },
+      { label: "Contact Us", link: "/contact-us" },
+    ],
   },
   intro: {
     heading: "Get **Help** with the App, Shifts & Payments",

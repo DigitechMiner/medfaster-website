@@ -7,9 +7,19 @@ export const INVESTORS_DEFAULTS = {
     title: "Investors | KeRaeva",
     description: "KeRaeva is raising. Download our pitch deck or talk to our team about investing in the AI-powered healthcare workforce platform for Canada.",
   },
+  // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
     title: "Investors",
     breadcrumb: "Investors",
+    eyebrow: "Investor Relations",
+    intro: "Learn about KeRaeva's funding rounds and start a conversation with our team.",
+    linksHeading: "Quick links",
+    links: [
+      { label: "Contact Our Team", link: "#investor-contact" },
+      { label: "About KeRaeva", link: "/about" },
+      { label: "Meet Our Team", link: "/our-team" },
+      { label: "Read Our Blog", link: "/blog" },
+    ],
   },
   hero: {
     // Leave empty to hide the badge (e.g. when the round closes)

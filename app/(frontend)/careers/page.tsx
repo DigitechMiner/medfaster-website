@@ -21,6 +21,10 @@ export default async function CareersPage() {
       <Header>
         <PageTitle
           title={content.pageHeader.title}
+          eyebrow={content.pageHeader.eyebrow}
+          intro={content.pageHeader.intro}
+          linksHeading={content.pageHeader.linksHeading}
+          links={content.pageHeader.links}
           crumbs={[{ label: content.pageHeader.parentLabel, href: "/about" }, { label: content.pageHeader.breadcrumb }]}
         />
       </Header>

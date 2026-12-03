@@ -7,9 +7,19 @@ export const ABOUT_DEFAULTS = {
     description:
       "Learn about KeRaeva's mission to make healthcare staffing in Canada faster and more reliable with AI-powered matching and human-centred care.",
   },
+  // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
     title: "About KeRaeva",
     breadcrumb: "About Us",
+    eyebrow: "Our Story",
+    intro: "The people, mission and journey behind KeRaeva, the AI-powered healthcare workforce platform for Canada.",
+    linksHeading: "Quick links",
+    links: [
+      { label: "Meet Our Team", link: "/our-team" },
+      { label: "Careers", link: "/careers" },
+      { label: "Investors", link: "/investors" },
+      { label: "Contact Us", link: "/contact-us" },
+    ],
   },
   hero: {
     image: "/images/hero/hero-image-2.webp",
