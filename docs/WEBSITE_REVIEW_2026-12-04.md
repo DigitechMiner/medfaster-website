@@ -34,12 +34,13 @@
 | ✅ Website side done, ⏳ waiting on a founder input | 1, 2, 18, 21, 23, 24 | 6 |
 | ⏳ Founder action only (admin fields ready) | 15, 26 | 2 |
 
-Website code and copy: **nothing left to build.** Every open item is now a fact, approval, account or photo, and each one has a place in the admin (Section 0.4).
+Website code and copy: **nothing left to build.** Every open item is now a fact, approval, account, photo or app screenshot, and each one has a place in the admin or the repo (Section 0.4).
 
 **Summary:**
 - All Dev items from this review are done and live on keraeva.com (commit `a127f47`, deployed 4 December 2026).
 - Everything listed under "Done" below was checked on the live site after the deploy.
 - A follow-up pass (commit `78e29e2`) finished every remaining item that did not need founder input (Section 0.3).
+- The Professionals phone images now show the current app design with sample data (commit `d199f3d`, Section 0.6). It went live on 4 December 2026 and was checked on keraeva.com.
 - What remains needs facts, approvals, accounts or artwork from the founders (Section 0.4). Each one has a place in the admin, so no further code is needed.
 
 **How the content changes reached the live site:**
@@ -52,6 +53,7 @@ Website code and copy: **nothing left to build.** Every open item is now a fact,
 - The follow-up pass used a second data migration, `cms/migrations/20261203_202500_review_follow_up_content.ts`, which logged:
   - KeRaeva AI 4 and About 1;
   - "Learn more" links added to all 6 blog posts.
+- The app screenshot pass used `cms/migrations/20261203_210100_app_screenshots_content.ts`, which logged "page-professionals (3)": 2 alt texts and the new Shifts & Check-In card.
 
 ### 0.1 Corrections to this review
 Some findings in Sections 2–8 turned out to be wrong when the code was checked. They are marked ✏️ in the tables.
@@ -129,6 +131,7 @@ All motion is switched off for visitors who ask for reduced motion.
 | R8 | Named blog author | A founder or clinical advisor, with their role, a short bio and a LinkedIn link. | Admin: Blog Posts → Author and About the author. |
 | R9 | ~~Founding year~~ | ✅ Done: April 2025, in Site Settings → Company → Founding Date. | — |
 | R10 | Stock photo | Replace the Organizations "Smarter, Faster…" photo with a real Canadian care setting, or the product on a device in a clinic. | Design, then Admin: Pages → Healthcare Organizations → Hiring image. |
+| R21 | Remaining app screenshots | App screenshots of **Map View**, **Wallet** and **Document Verification** in the current design. The website images for these still show old placeholder data (Section 0.6). | Rebuilt in Figma with sample data, the same way as Section 0.6, then swapped on the Professionals page. |
 | R14 | Blog after 1 Jan 2027 | ✅ Until then, a 30-article series publishes one post a day (3 Dec 2026 to 1 Jan 2027). All 35 built-in articles, live and scheduled, now have short SEO titles and "Learn more" links to the product pages. After that, keep to about one post a month; topics on Alberta licensing need fact-checking first. | Admin: Blog Posts. |
 
 ### 0.5 Live check of the open items (4 December 2026)
@@ -147,6 +150,7 @@ Read from the live site and its public admin data after the follow-up deploy. No
 | R8 | Blog author | All 6 posts by "KeRaeva Team"; no author role set | At least one named author with role and bio |
 | R9 | Founding date | ✅ April 2025 (`2025-04`) | Done |
 | R10 | Organizations photo | The original stock photo | A real or commissioned photo is uploaded |
+| R21 | App screenshots | ✅ Hero, Job Marketplace, Shifts & Check-In and "career on the go" show the new design. ⏳ Map View, Wallet and Document Verification still show the old placeholder data. | The last 3 images are replaced |
 | R14 | Blog | 6 live; 29 more scheduled, one a day until 1 Jan 2027 | ✅ Covered to 1 Jan 2027; plan the next batch after that |
 
 **Suggested order for the founders (most value first):**
@@ -154,9 +158,10 @@ Read from the live site and its public admin data after the follow-up deploy. No
 2. **R1 and R2, testimonials and logos.** These are the biggest trust gap on the customer pages.
 3. **R4, About stats.** A quick fact. (R9, the founding date, is done: April 2025.)
 4. **R8, a named author.** Then the posts after the scheduled series (R14) are written under that name.
-5. **R5, R7 and R10.** Do these when convenient.
+5. **R21, app screenshots.** Send screenshots of the Map View, Wallet and Document Verification screens.
+6. **R5, R7 and R10.** Do these when convenient.
 
-### 0.6 New app screenshots on the Professionals page ✅ (4 December 2026)
+### 0.6 New app screenshots on the Professionals page ✅ (commit `d199f3d`, live 4 December 2026)
 
 The Figma file did not show the app's new design, so the current Candidate App screens were rebuilt in Figma from app screenshots. They are in the **"Website screenshots"** section on the Candidate App page; the original screens are unchanged. All data is clearly fictional:
 - Willowmere Hospital and Brightwater Rehab Clinic;
@@ -172,13 +177,24 @@ The Figma file did not show the app's new design, so the current Candidate App s
 
 - The alt text now says "Sample KeRaeva …", as `docs/PRODUCT_SCREENSHOT_SPEC.md` asks.
 - The data migration `20261203_210100_app_screenshots_content` updates the live alt text and adds the new card, but only where they still have their original values.
+- The phone images use the same iPhone frame as the earlier mockups. They are exported at 2x (52–69 KB each, smaller than before).
+- Figma also holds all six rebuilt screens as flat screens and phone mockups, ready for other pages:
+  - Home;
+  - MyWork;
+  - Job detail (overview and rotation schedule);
+  - Active shift (check in and in progress).
+
+**Checked on keraeva.com after the deploy:**
+- the four images are served at their new sizes;
+- both "Sample KeRaeva …" alt texts are in the page HTML;
+- the Shifts & Check-In card shows with its screenshot.
 
 **Still showing the old design:**
 - **Map View** still shows "Hospital Name" on a map of Sweden.
 - **Wallet** still shows CA$ 50,000 amounts.
 - **Document Verification** still shows government ID specimens.
 
-These need new app exports, or screens rebuilt the same way.
+These need new app exports, or screens rebuilt the same way (R21).
 
 ---
 
@@ -401,7 +417,7 @@ Rule of thumb: **no icon should repeat within one section.** Medical-specific ic
 - **Stock photo** on Organizations ("Smarter, Faster…"). Replace it with a real or commissioned photo in a Canadian care setting, or a device mockup in a clinic. *(Design)*
 - **Social proof:** add partner and organization logos as soon as 2–3 are approved. *(Founder + Design)*
 - **Share images:** a per-page share image with the page title on the brand orange background. This can be generated automatically, with no design work (S1).
-- **Product mockups** are strong and consistent. Keep them.
+- **Product mockups** are strong and consistent. Keep them. ✅ The Professionals phone images now show the current app with sample data (Section 0.6). Map View, Wallet and Document Verification are still to do (R21).
 
 ### Motion (subtle; respect "reduce motion")
 ✏️ Correction: the site already fades sections up on scroll (item 1 below is effectively done). Items 2, 3, 4 and 7 were added in the follow-up pass (R15, R16, R18, R19). Item 6 is not needed because the header is not sticky. Item 5 (hero float) was left out to keep the mockups still. Recommended, in order of impact:
