@@ -3858,6 +3858,14 @@ export interface PageInvestor {
       messageTooShort?: string | null;
     };
   };
+  legalNotice?: {
+    show?: boolean | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    body?: string | null;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -4206,6 +4214,7 @@ export interface PageBlog {
     topicsLabel?: string | null;
     aboutAuthorLabel?: string | null;
     authorBio?: string | null;
+    disclaimer?: string | null;
     previousLabel?: string | null;
     nextLabel?: string | null;
   };
@@ -6427,6 +6436,13 @@ export interface PageInvestorsSelect<T extends boolean = true> {
               messageTooShort?: T;
             };
       };
+  legalNotice?:
+    | T
+    | {
+        show?: T;
+        heading?: T;
+        body?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -6701,6 +6717,7 @@ export interface PageBlogSelect<T extends boolean = true> {
         topicsLabel?: T;
         aboutAuthorLabel?: T;
         authorBio?: T;
+        disclaimer?: T;
         previousLabel?: T;
         nextLabel?: T;
       };

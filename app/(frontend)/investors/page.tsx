@@ -38,6 +38,21 @@ export default async function InvestorsPage() {
         <InvestorContact contact={content.contact} deck={deck} form={content.form} hasDeck={hasDeck} />
       </Section>
 
+      {content.legalNotice.show && content.legalNotice.body.trim() && (
+        <Section>
+          <aside aria-labelledby="investor-legal-notice" className="max-w-4xl">
+            <h2 id="investor-legal-notice" className="text-sm font-semibold text-[#252B37]">
+              {content.legalNotice.heading}
+            </h2>
+            <div className="mt-3 space-y-3 text-xs md:text-sm leading-relaxed text-[#535862]">
+              {content.legalNotice.body.split(/\n\s*\n/).map((paragraph, i) => (
+                <p key={i}>{paragraph.trim()}</p>
+              ))}
+            </div>
+          </aside>
+        </Section>
+      )}
+
       <Footer />
     </Screen>
   );

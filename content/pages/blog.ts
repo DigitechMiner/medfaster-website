@@ -50,6 +50,8 @@ export const BLOG_DEFAULTS = {
     topicsLabel: "Topics",
     aboutAuthorLabel: "About the author",
     authorBio: "KeRaeva is an AI-powered healthcare workforce platform connecting healthcare organizations and professionals across Canada.",
+    // Shown at the end of every article. Leave empty to hide.
+    disclaimer: "This article is general information only. It is not legal, medical, financial or professional advice. For advice about your own situation, please speak to a qualified professional.",
     previousLabel: "Previous article",
     nextLabel: "Next article",
   },

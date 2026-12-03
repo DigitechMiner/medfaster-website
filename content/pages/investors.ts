@@ -129,6 +129,15 @@ export const INVESTORS_DEFAULTS = {
       messageTooShort: "Message must be at least 10 characters",
     },
   },
+  // Securities notice at the bottom of the page. Have your lawyer review this wording.
+  legalNotice: {
+    show: true,
+    heading: "Important Notice",
+    body:
+      "The information on this page and in our pitch deck is provided for general information only. It is not an offer to sell, or a solicitation of an offer to buy, any securities of KeRaeva (MedFaster Health Tech Inc.), and it is not investment, legal or tax advice.\n\n" +
+      "Any offering of securities will be made only to eligible investors under available exemptions from the prospectus requirements of applicable Canadian securities laws, and only through formal offering documents. Securities of a private company are subject to resale restrictions. Investing in an early-stage company is high risk, and you could lose all of your investment.\n\n" +
+      "Some statements on this page and in our pitch deck, such as our plans, market estimates and the timing of funding rounds, are forward-looking. They are based on our current expectations and are subject to risks and uncertainties, so actual results may differ materially. We are under no obligation to update them.",
+  },
 };
 
 export type InvestorsContent = typeof INVESTORS_DEFAULTS;

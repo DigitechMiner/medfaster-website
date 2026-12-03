@@ -158,6 +158,10 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               )}
 
+              {text.disclaimer?.trim() && (
+                <p className="mt-10 border-l-2 border-[#E9EAEB] pl-4 text-sm italic leading-relaxed text-[#717680]">{text.disclaimer}</p>
+              )}
+
               {/* About the author */}
               <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#E9EAEB] bg-[#F9FAFB] p-6 sm:flex-row sm:items-start">
                 <InitialsAvatar name={post.author} size="lg" />
