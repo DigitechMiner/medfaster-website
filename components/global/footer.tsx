@@ -176,7 +176,7 @@ export function Footer() {
                   </CustomButton>
                 )}
                 {socialLinks.length > 0 && (
-                  <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="flex items-center gap-2.5">
                     {socialLinks.map((social) => {
                       const Icon = social.icon;
                       return (
@@ -185,10 +185,10 @@ export function Footer() {
                           href={social.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#717680] hover:text-[#F3651B] hover:-translate-y-1 transition-all"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FEF0E7] text-[#F3651B] transition-all hover:-translate-y-0.5 hover:bg-[#F3651B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B] focus-visible:ring-offset-2"
                           aria-label={social.label}
                         >
-                          <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} />
+                          <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
                         </a>
                       );
                     })}
