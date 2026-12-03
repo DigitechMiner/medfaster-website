@@ -1598,7 +1598,7 @@ export interface SiteSetting {
   company?: {
     legalName?: string | null;
     /**
-     * The year the company was founded, for example 2021. Used only in the company details search engines read; leave empty to leave it out.
+     * When the company was founded: a year (2025) or year and month (2025-04). Used only in the company details search engines read; leave empty to leave it out.
      */
     foundingDate?: string | null;
   };

@@ -29,9 +29,9 @@
 
 | Status | Items | Count |
 |---|---|---|
-| ✅ Done and live | 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 19, 20, 22, 25 | 16 |
+| ✅ Done and live | 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 20, 22, 25 | 17 |
 | ✏️ Finding was wrong, nothing to change | 3 | 1 |
-| ✅ Website side done, ⏳ waiting on a founder input | 1, 2, 11, 18, 21, 23, 24 | 7 |
+| ✅ Website side done, ⏳ waiting on a founder input | 1, 2, 18, 21, 23, 24 | 6 |
 | ⏳ Founder action only (admin fields ready) | 15, 26 | 2 |
 
 Website code and copy: **nothing left to build.** Every open item is now a fact, approval, account or photo, and each one has a place in the admin (Section 0.4).
@@ -102,7 +102,7 @@ Everything from the remaining list that did not need founder facts or new artwor
 |---|---|---|---|
 | R2 | Partner logos | A logo row under the Organizations hero, in the site's style: grey logos that turn to colour on hover. **It stays hidden until a logo is uploaded.** | Pages → Healthcare Organizations → **Partners** *(new section)* |
 | R8 | Named blog author | Each post has optional **Author's role**, **Author bio** and **profile link** fields. The role and bio show in the "About the author" box. Search engines get a Person with job title and profile. | Blog Posts → **About the author** *(new fields)* |
-| R9 | Founding date | A **Founding Year** field. When filled, it is added to the Organization data Google reads. | Site Settings → Company → **Founding Year** *(new field)* |
+| R9 | Founding date | A **Founding Date** field (April 2025). It is added to the Organization data Google reads. | Site Settings → Company → **Founding Date** *(new field)*, set to April 2025 |
 | R11 | Closing CTA cards | ✏️ Correction: the two orange cards appear only on Home and KeRaeva AI, not on every page. Organizations already has its own "Start Smart Hiring Today" card. The KeRaeva AI cards now speak to AI: **"Interview Once, Get Matched"** and **"See AI Scorecards in Action"**. | Pages → KeRaeva AI → Closing CTAs |
 | R12 | Blog internal links | Each of the 6 posts ends with a **"Learn more:"** line linking to 1–2 product pages (Organizations, Professionals, KeRaeva AI, Pricing, Support), using keyword-rich link text. | Blog Posts → the article text |
 | R13 | Remaining alt text | About hero: "A KeRaeva team member working at a computer in a bright office". Careers banner: "A smiling professional waving hello" (new field). The three small floating avatars on the Shift-to-Payment card stay decorative (empty alt is correct for them). | Pages → About → Hero; Pages → Careers → Career CTA → **Image alt** *(new field)* |
@@ -127,7 +127,7 @@ All motion is switched off for visitors who ask for reduced motion.
 | R6 | Google Search Console + Bing | Verify the domain, paste the two codes, then submit `https://keraeva.com/sitemap.xml`. | Settings → Tracking & Analytics → Site Verification. |
 | R7 | Google Business Profile | Create a profile for KeRaeva / MedFaster Health Tech Inc. as a service-area business in Canada. | Founder (outside the website). |
 | R8 | Named blog author | A founder or clinical advisor, with their role, a short bio and a LinkedIn link. | Admin: Blog Posts → Author and About the author. |
-| R9 | Founding year | The year the company was founded. | Admin: Site Settings → Company → Founding Year. |
+| R9 | ~~Founding year~~ | ✅ Done: April 2025, in Site Settings → Company → Founding Date. | — |
 | R10 | Stock photo | Replace the Organizations "Smarter, Faster…" photo with a real Canadian care setting, or the product on a device in a clinic. | Design, then Admin: Pages → Healthcare Organizations → Hiring image. |
 | R14 | Monthly blog topics | One post a month, starting with the list in Section 4.3. Each topic needs facts checked by someone who knows Alberta licensing, so these are not drafted here. | Admin: Blog Posts. |
 
@@ -145,14 +145,14 @@ Read from the live site and its public admin data after the follow-up deploy. No
 | R6 | Search Console + Bing | Both code fields empty; no verification tag on the page | Both codes saved and the sitemap submitted |
 | R7 | Google Business Profile | Not created | A profile is live |
 | R8 | Blog author | All 6 posts by "KeRaeva Team"; no author role set | At least one named author with role and bio |
-| R9 | Founding year | Empty | The year is saved |
+| R9 | Founding date | ✅ April 2025 (`2025-04`) | Done |
 | R10 | Organizations photo | The original stock photo | A real or commissioned photo is uploaded |
 | R14 | Blog | 6 posts | One new post a month |
 
 **Suggested order for the founders (most value first):**
 1. **R6, Search Console and Bing.** About 30 minutes. It shows which searches already reach the site, and gets the sitemap crawled.
 2. **R1 and R2, testimonials and logos.** These are the biggest trust gap on the customer pages.
-3. **R4 and R9, stats and founding year.** These are quick facts.
+3. **R4, About stats.** A quick fact. (R9, the founding date, is done: April 2025.)
 4. **R8, a named author.** Then the next blog posts (R14) are written under that name.
 5. **R5, R7 and R10.** Do these when convenient.
 
@@ -309,7 +309,7 @@ Everything below lives in page metadata, structured data or server files. Visito
 | S4 | **Descriptions of 150–160 characters.** Trim KeRaeva AI and Organizations (196); widen Contact (96). Include the main keyword and "Canada". | Search snippets stay readable and keyword-matched. | Admin → SEO fields | No | Admin | ✅ |
 | S5 | **BreadcrumbList structured data** on inner pages (Home › Blog › Post, Home › Careers › Role). | Google shows the breadcrumb path instead of a raw URL. | Shared `json-ld` component | No | Dev | ✅ Jobs + blog |
 | S6 | **Service / Product schema** on Organizations and Professionals, with `areaServed: Canada`, `audience` (hospitals, clinics, nurses) and `provider` linked to the Organization. | Helps Google and AI assistants understand who the product is for. | Organizations and Professionals pages | No | Dev | ✅ |
-| S7 | **Richer Organization schema:** `logo`, `sameAs` (LinkedIn, Instagram, X, Facebook, YouTube), `contactPoint` (support email, area served CA), legal name "MedFaster Health Tech Inc.", founding date. | Feeds the Google knowledge panel and ties the social profiles to the brand. | `components/global/json-ld.tsx` | No | Dev + Founder (facts) | ✅ (founding date: R9) |
+| S7 | **Richer Organization schema:** `logo`, `sameAs` (LinkedIn, Instagram, X, Facebook, YouTube), `contactPoint` (support email, area served CA), legal name "MedFaster Health Tech Inc.", founding date. | Feeds the Google knowledge panel and ties the social profiles to the brand. | `components/global/json-ld.tsx` | No | Dev + Founder (facts) | ✅ |
 | S8 | **MobileApplication schema** for the Android app (with the Play Store URL, operating system and category `MedicalApplication`/`BusinessApplication`), and later iOS. | Lets the app show as an app result for brand searches. | Home and Professionals pages | No | Dev | ✅ Android + web |
 | S9 | **Blog author as a Person**, plus `dateModified` and an `image` in BlogPosting. | Health-related content is judged on expertise. Named authors help rankings. | `blog/[slug]/page.tsx` + Admin author field | No (or a tiny byline) | Dev + Admin | ✅ (named author: R8) |
 | S10 | **Fix run-together words** (`Career GoalsMeet`, `AboutKeRaeva`, `Question?Let's Talk`, `Investing?Let's Talk`, `Score.Get Hired`). Line breaks render without a space in the page text. | Google indexes "GoalsMeet" as one word. Screen readers misread it too. | Shared heading/line-break rendering | No | Dev | ✅ |
@@ -421,7 +421,7 @@ Every animation must switch off under `prefers-reduced-motion: reduce`. *(Dev; a
 | 8 | Share image on all pages (S1) | P1 | Dev | 1–2 h | No | ✅ |
 | 9 | JobPosting schema for careers (S2) | P1 | Dev | 2 h | No | ✅ |
 | 10 | Titles and descriptions rewrite (S3, S4) | P1 | Admin (Dev drafts) | 2 h | No | ✅ |
-| 11 | Organization, Breadcrumb, Service and MobileApplication schema (S5–S8) | P1 | Dev + Founder facts | 3 h | No | ✅ (founding date: R9) |
+| 11 | Organization, Breadcrumb, Service and MobileApplication schema (S5–S8) | P1 | Dev + Founder facts | 3 h | No | ✅ |
 | 12 | Fix run-together words and heading order (S10, S11) | P1 | Dev | 1 h | No | ✅ |
 | 13 | Alt text audit (S12) | P1 | Admin + Dev | 2 h | No | ✅ |
 | 14 | `en-CA` locale, sitemap `lastModified`, `llms.txt` (S13, S14, S16) | P1 | Dev | 1 h | No | ✅ |

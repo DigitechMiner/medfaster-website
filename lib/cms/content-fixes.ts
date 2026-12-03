@@ -375,3 +375,14 @@ export async function applyFollowUpFixes(payload: Payload): Promise<string[]> {
 
   return done;
 }
+
+// Founding date (April 2025), filled only while the admin field is empty
+export const FOUNDING_FIXES: Record<string, GlobalFixes> = {
+  "site-settings": { fill: [{ path: "company.foundingDate", value: "2025-04" }] },
+};
+
+export async function applyFoundingDate(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, FOUNDING_FIXES, done);
+  return done;
+}
