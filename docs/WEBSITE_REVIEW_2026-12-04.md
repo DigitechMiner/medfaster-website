@@ -177,6 +177,7 @@ The Figma file did not show the app's new design, so the current Candidate App s
 
 - The alt text now says "Sample KeRaeva …", as `docs/PRODUCT_SCREENSHOT_SPEC.md` asks.
 - The data migration `20261203_210100_app_screenshots_content` updates the live alt text and adds the new card, but only where they still have their original values.
+- Logo fix: in the first export the red cross of the KeRaeva logo was missing its bottom arm. It is now rebuilt as one shape with the brand red-to-orange gradient, and the Home and MyWork images were re-exported.
 - The phone images use the same iPhone frame as the earlier mockups. They are exported at 2x (52–69 KB each, smaller than before).
 - Figma also holds all six rebuilt screens as flat screens and phone mockups, ready for other pages:
   - Home;
