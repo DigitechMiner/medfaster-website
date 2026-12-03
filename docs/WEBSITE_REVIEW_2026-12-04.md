@@ -70,7 +70,7 @@ Some findings in Sections 2–8 turned out to be wrong when the code was checked
 |---|---|---|
 | Series A pop-up | Shows on `/about` only, not on customer pages. | Pages → Pop-ups → Series A → **Show On Pages** *(new field)* |
 | Testimonials | The 7 sample testimonials are hidden, not deleted. The testimonial sections disappear until a real quote is switched on. | Content → Testimonials → "Visible on the site" |
-| Mock-up data | The verified card on Home and Professionals shows `noah.liam@example.com` and `+1 555 010 0123`. | Image `public/images/ui/verified-card-sample.webp` |
+| Mock-up data | The verified card on Home and Professionals now shows the new Interview Details scorecard: a Licensed Practical Nurse at the fictional "Willowmere Hospital", 92/100, "Highly recommended". No name, photo, email or phone. | Image `public/images/ui/verified-card-sample.webp` |
 | Sitemap | The Calgary job URL that returned 404 is removed. Blog posts and CMS pages carry `lastModified`. | Automatic |
 | 404 page | Branded page with "Popular pages" links. Unknown nested addresses (e.g. `/a/b/c`) now return a real 404. | Pages → **Page Not Found (404)** *(new page)* |
 | KeRaeva AI | iPhone-only features (Siri, Spotlight, Live Activities, Control Center) are worded as "coming in the iOS app". Android features lead. | Pages → KeRaeva AI |
