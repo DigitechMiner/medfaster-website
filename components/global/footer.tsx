@@ -160,18 +160,41 @@ export function Footer() {
               )}
             </div>
 
-            {footer.appButton.label && (
-              <CustomButton
-                variant="secondary"
-                size="sm"
-                className="my-0"
-                onClick={() => runLink(footer.appButton.link)}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Smartphone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  {footer.appButton.label}
-                </span>
-              </CustomButton>
+            {(footer.appButton.label || socialLinks.length > 0) && (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                {footer.appButton.label && (
+                  <CustomButton
+                    variant="secondary"
+                    size="sm"
+                    className="my-0"
+                    onClick={() => runLink(footer.appButton.link)}
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Smartphone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                      {footer.appButton.label}
+                    </span>
+                  </CustomButton>
+                )}
+                {socialLinks.length > 0 && (
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    {socialLinks.map((social) => {
+                      const Icon = social.icon;
+                      return (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#717680] hover:text-[#F3651B] hover:-translate-y-1 transition-all"
+                          aria-label={social.label}
+                        >
+                          <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
@@ -215,29 +238,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t mt-10 pt-6 sm:mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-1 order-2 sm:order-1">
+        {/* Bottom bar: copyright on the left, credit on the right */}
+        <div className="border-t mt-10 pt-6 sm:mt-12 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <div className="flex flex-col gap-1">
             {footer.copyright && (
               <ResponsiveParagraph size="xs" className="text-muted-foreground">
                 {footer.copyright.replace(/\{year\}/g, year)}
-              </ResponsiveParagraph>
-            )}
-            {footer.creditLabel && (
-              <ResponsiveParagraph size="xs" className="text-muted-foreground">
-                {footer.creditPrefix}{footer.creditPrefix ? " " : ""}
-                {footer.creditUrl ? (
-                  <a
-                    href={footer.creditUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[#252B37] hover:text-[#F3651B] transition-colors"
-                  >
-                    {footer.creditLabel}
-                  </a>
-                ) : (
-                  <span className="font-medium text-[#252B37]">{footer.creditLabel}</span>
-                )}
               </ResponsiveParagraph>
             )}
             {hasTracking && cookieBanner.preferencesLabel && (
@@ -251,24 +257,22 @@ export function Footer() {
             )}
           </div>
 
-          {socialLinks.length > 0 && (
-            <div className="flex gap-3 sm:gap-4 order-1 sm:order-2">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#717680] hover:text-[#F3651B] hover:-translate-y-1 transition-all"
-                    aria-label={social.label}
-                  >
-                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.5} />
-                  </a>
-                );
-              })}
-            </div>
+          {footer.creditLabel && (
+            <ResponsiveParagraph size="xs" className="text-muted-foreground sm:text-right">
+              {footer.creditPrefix}{footer.creditPrefix ? " " : ""}
+              {footer.creditUrl ? (
+                <a
+                  href={footer.creditUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#252B37] hover:text-[#F3651B] transition-colors"
+                >
+                  {footer.creditLabel}
+                </a>
+              ) : (
+                <span className="font-medium text-[#252B37]">{footer.creditLabel}</span>
+              )}
+            </ResponsiveParagraph>
           )}
         </div>
       </div>
