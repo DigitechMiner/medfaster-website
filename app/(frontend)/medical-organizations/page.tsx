@@ -6,6 +6,7 @@ import { stripAccents } from "@/components/ui/accent-text";
 import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
 import {
   HeroSection,
+  PartnersSection,
   HiredSection,
   OneDashboard,
   StaffingCapabilities,
@@ -46,6 +47,7 @@ export default async function MedicalOrganizationsPage() {
       <Header>
         <HeroSection content={content.hero} />
       </Header>
+      {content.partners.show && <PartnersSection content={content.partners} />}
       {content.hiring.show && <HiredSection content={content.hiring} />}
       {content.urgentStaffing.show && <UrgentStaffingSection audience="organizations" content={content.urgentStaffing} />}
       {content.dashboard.show && <OneDashboard content={content.dashboard} />}

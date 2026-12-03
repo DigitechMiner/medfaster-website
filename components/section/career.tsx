@@ -43,7 +43,7 @@ export function CareerCTASection({ content }: { content: (typeof CAREERS_DEFAULT
           <div className="relative w-full h-96 lg:h-auto lg:col-span-1">
             <Image
               src={content.image}
-              alt=""
+              alt={content.imageAlt ?? ""}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-contain object-center overflow-hidden"

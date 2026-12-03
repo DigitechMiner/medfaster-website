@@ -182,7 +182,7 @@ export function UrgentStaffingSection({ audience = "everyone", content }: Urgent
           backgroundRepeat: "no-repeat",
         }}
       >
-        <ol className="space-y-6 text-white">
+        <ol className="space-y-6 text-white" data-kr-steps>
           {steps.map((step, index) => {
             const Icon = icons[index] ?? CalendarCheck;
             return (

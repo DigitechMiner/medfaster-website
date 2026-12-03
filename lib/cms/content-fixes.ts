@@ -204,10 +204,8 @@ export function applyFixes(doc: Plain, fixes: GlobalFixes): number {
   return changes;
 }
 
-export async function applyReviewFixes(payload: Payload): Promise<string[]> {
-  const done: string[] = [];
-
-  for (const [slug, fixes] of Object.entries(GLOBAL_FIXES)) {
+async function applyGlobalFixes(payload: Payload, fixesBySlug: Record<string, GlobalFixes>, done: string[]) {
+  for (const [slug, fixes] of Object.entries(fixesBySlug)) {
     try {
       const doc = (await payload.findGlobal({ slug: slug as GlobalSlug, depth: 0, overrideAccess: true })) as unknown as Plain;
       const changes = applyFixes(doc, fixes);
@@ -221,6 +219,11 @@ export async function applyReviewFixes(payload: Payload): Promise<string[]> {
       payload.logger.error({ err: error, msg: `Website review fixes: ${slug} was not updated` });
     }
   }
+}
+
+export async function applyReviewFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, GLOBAL_FIXES, done);
 
   for (const [postSlug, seoTitle] of Object.entries(POST_SEO_TITLES)) {
     try {
@@ -245,6 +248,129 @@ export async function applyReviewFixes(payload: Payload): Promise<string[]> {
     if (hidden.docs.length) done.push(`testimonials hidden (${hidden.docs.length})`);
   } catch (error) {
     payload.logger.error({ err: error, msg: "Website review fixes: sample testimonials were not hidden" });
+  }
+
+  return done;
+}
+
+// ---------------------------------------------------------------------------
+// Follow-up pass (4 December 2026): the items that were still open in the review
+
+export const FOLLOW_UP_FIXES: Record<string, GlobalFixes> = {
+  // The closing cards on KeRaeva AI repeated the home page; speak to the AI features instead
+  "page-keraeva-ai": {
+    texts: [
+      ["Find Your Next Healthcare Role", "Interview Once, Get Matched"],
+      [
+        "Create your free profile in the KeRaeva app to see jobs and urgent shifts matched to your role and availability.",
+        "Create your free profile in the KeRaeva app, complete your AI interview and see jobs and urgent shifts matched to your skills and availability.",
+      ],
+      ["Start Hiring Smarter Today", "See AI Scorecards in Action"],
+      [
+        "Reach verified healthcare professionals, fill urgent shifts and review AI-assessed candidates in one platform.",
+        "Book a demo to see AI-matched candidates, interview scorecards and urgent dispatch in the KeRaeva recruiter platform.",
+      ],
+    ],
+  },
+  // Describe the About hero photo for screen readers and image search
+  "page-about": { fill: [{ path: "hero.imageAlt", value: "A KeRaeva team member working at a computer in a bright office" }] },
+};
+
+// "Learn more" links from each blog article to the matching product pages (S17).
+// Added as the last paragraph, editable in Content → Blog Posts like any other text.
+type LinkPart = string | { text: string; url: string };
+const POST_LINKS: Record<string, LinkPart[]> = {
+  "how-instant-shift-invites-work": [
+    "See how organizations use ",
+    { text: "urgent shift staffing", url: "/medical-organizations" },
+    " on KeRaeva, or get ",
+    { text: "the KeRaeva app for healthcare professionals", url: "/medical-professionals" },
+    ".",
+  ],
+  "staffing-agency-job-board-or-workforce-platform": [
+    "See what a ",
+    { text: "healthcare workforce platform", url: "/medical-organizations" },
+    " looks like in practice, or compare ",
+    { text: "KeRaeva plans and pricing", url: "/pricing" },
+    ".",
+  ],
+  "what-healthcare-professionals-want-from-a-job-app": [
+    "Explore ",
+    { text: "the KeRaeva healthcare jobs app", url: "/medical-professionals" },
+    " and how ",
+    { text: "AI interviews and scorecards", url: "/keraeva-ai" },
+    " help you stand out.",
+  ],
+  "ai-interviews-and-scorecards-in-healthcare-hiring": [
+    "See ",
+    { text: "KeRaeva AI interviews and scorecards", url: "/keraeva-ai" },
+    " in detail, or how ",
+    { text: "healthcare organizations hire with KeRaeva", url: "/medical-organizations" },
+    ".",
+  ],
+  "fill-urgent-healthcare-shifts-faster": [
+    "See how ",
+    { text: "urgent shift staffing", url: "/medical-organizations" },
+    " works on KeRaeva, or read the ",
+    { text: "FAQs on our support page", url: "/support" },
+    ".",
+  ],
+  "why-healthcare-hiring-feels-broken-in-canada": [
+    "See how KeRaeva helps ",
+    { text: "healthcare organizations hire and staff shifts", url: "/medical-organizations" },
+    ", and how ",
+    { text: "healthcare professionals find jobs", url: "/medical-professionals" },
+    ".",
+  ],
+};
+
+const LEXICAL_BASE = { direction: "ltr", format: "", indent: 0 };
+const textNode = (text: string, format = 0) => ({ type: "text", text, format, detail: 0, mode: "normal", style: "", version: 1 });
+
+function linksParagraph(parts: LinkPart[]) {
+  return {
+    ...LEXICAL_BASE,
+    type: "paragraph",
+    version: 1,
+    textFormat: 0,
+    textStyle: "",
+    children: [
+      textNode("Learn more: ", 1),
+      ...parts.map((part) =>
+        typeof part === "string"
+          ? textNode(part)
+          : { ...LEXICAL_BASE, type: "link", version: 3, fields: { linkType: "custom", url: part.url, newTab: false }, children: [textNode(part.text)] }
+      ),
+    ],
+  };
+}
+
+// True when the article already links to this address anywhere
+function linksTo(node: unknown, url: string): boolean {
+  if (Array.isArray(node)) return node.some((child) => linksTo(child, url));
+  if (!isPlain(node)) return false;
+  if (node.type === "link" && isPlain(node.fields) && node.fields.url === url) return true;
+  return Object.values(node).some((child) => linksTo(child, url));
+}
+
+export async function applyFollowUpFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, FOLLOW_UP_FIXES, done);
+
+  for (const [postSlug, parts] of Object.entries(POST_LINKS)) {
+    try {
+      const result = await payload.find({ collection: "posts", where: { slug: { equals: postSlug } }, depth: 0, limit: 1, overrideAccess: true });
+      const post = result.docs[0];
+      const root = isPlain(post?.content) && isPlain(post.content.root) ? post.content.root : null;
+      if (!post || !root || !Array.isArray(root.children)) continue;
+      const urls = parts.filter((part): part is { text: string; url: string } => typeof part !== "string").map((part) => part.url);
+      if (urls.some((url) => linksTo(root, url))) continue;
+      const content = { ...post.content, root: { ...root, children: [...root.children, linksParagraph(parts)] } };
+      await payload.update({ collection: "posts", id: post.id, data: { content: content as never }, depth: 0, overrideAccess: true });
+      done.push(`post links ${postSlug}`);
+    } catch (error) {
+      payload.logger.error({ err: error, msg: `Website review follow-up: post ${postSlug} was not updated` });
+    }
   }
 
   return done;

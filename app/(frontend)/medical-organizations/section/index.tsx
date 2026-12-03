@@ -197,3 +197,43 @@ export function StartHiring({ content }: { content: Content["startHiring"] }) {
     </Section>
   );
 }
+
+// Partner logos: hidden until at least one logo is uploaded
+// (Pages → Healthcare Organizations → Partners)
+export function PartnersSection({ content }: { content: Content["partners"] }) {
+  const logos = content.logos.filter((item) => item.logoImage);
+  if (!logos.length) return null;
+  return (
+    <Section>
+      {content.heading && (
+        <Paragraph size="sm" className="text-center text-[#717680] font-medium mb-8">
+          {content.heading}
+        </Paragraph>
+      )}
+      <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14">
+        {logos.map((item, index) => {
+          const logo = (
+            <Image
+              src={item.logoImage}
+              alt={item.name || "Partner logo"}
+              width={160}
+              height={48}
+              className="h-8 md:h-10 w-auto object-contain grayscale opacity-70 transition hover:grayscale-0 hover:opacity-100"
+            />
+          );
+          return (
+            <li key={`${item.name}-${index}`}>
+              {item.link ? (
+                <a href={item.link} target="_blank" rel="noopener noreferrer" aria-label={item.name || undefined}>
+                  {logo}
+                </a>
+              ) : (
+                logo
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}

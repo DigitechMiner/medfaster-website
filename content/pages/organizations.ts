@@ -22,6 +22,13 @@ export const ORGANIZATIONS_DEFAULTS = {
     image: "/img/dashboard/dashboard-hero.webp",
     imageAlt: "KeRaeva recruiter dashboard showing open jobs and a candidate pipeline",
   },
+  // Row of partner and customer logos under the hero. Stays hidden until at
+  // least one logo is uploaded; only add logos you have permission to show.
+  partners: {
+    show: true,
+    heading: "Trusted by healthcare teams across Canada",
+    logos: [{ name: "", logoImage: "", link: "" }],
+  },
   hiring: {
     show: true,
     heading: "Smarter, Faster, and More Reliable Hiring",

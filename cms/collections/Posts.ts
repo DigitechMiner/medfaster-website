@@ -47,6 +47,24 @@ export const Posts: CollectionConfig = {
         description: "Shorter title for Google results and browser tabs, about 50 characters (\" | KeRaeva\" is added). Leave empty to use the article title.",
       },
     },
+    {
+      type: "collapsible",
+      label: "About the author",
+      admin: {
+        initCollapsed: true,
+        description: "Optional. A named author with their role builds trust with readers and search engines, especially for health topics.",
+      },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            { name: "authorTitle", label: "Author's role", type: "text", admin: { description: "For example \"Co-founder & CEO\" or \"Registered Nurse, Clinical Advisor\". Shown under the name." } },
+            { name: "authorProfileUrl", label: "Author's profile link", type: "text", admin: { description: "LinkedIn or another public profile (https://…). Used only by search engines." } },
+          ],
+        },
+        { name: "authorBio", label: "Author bio", type: "textarea", admin: { description: "One or two sentences shown in the box at the end of the article. Leave empty to use the general bio from Pages → Blog." } },
+      ],
+    },
     { name: "coverImage", label: "Cover image", type: "upload", relationTo: "media", required: true },
     textList("tags", { label: "Tags", itemLabel: "Tag" }),
     // Live / Scheduled / Draft, worked out from the status and publish date

@@ -4,6 +4,10 @@ export interface BlogPost {
   slug: string;
   title: string;
   author: string;
+  // Optional author details (Blog Posts → About the author)
+  authorTitle?: string;
+  authorBio?: string;
+  authorProfileUrl?: string;
   date: string;
   // ISO date, for structured data
   publishedDate?: string;

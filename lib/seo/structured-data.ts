@@ -15,6 +15,7 @@ export function organizationNode(site: SiteSettings) {
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     legalName: site.company.legalName || undefined,
+    foundingDate: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(site.company.foundingDate?.trim() ?? "") ? site.company.foundingDate.trim() : undefined,
     description: site.seo.organizationDescription || undefined,
     url: SITE_URL,
     logo: absoluteUrl(site.branding.logo, SITE_URL),

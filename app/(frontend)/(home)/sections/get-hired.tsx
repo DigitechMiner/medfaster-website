@@ -38,7 +38,7 @@ export default function GetHiredSection({ content }: { content: (typeof HOME_DEF
           {content.steps.map((step, index) => (
             <li
               key={`${index}-${step.title}`}
-              className="bg-white rounded-2xl p-6 flex flex-col flex-shrink-0 w-[75%] sm:w-[45%] md:w-auto snap-start"
+              className="kr-lift bg-white rounded-2xl p-6 flex flex-col flex-shrink-0 w-[75%] sm:w-[45%] md:w-auto snap-start"
             >
               <span className="text-sm font-semibold text-[#C44408] mb-2">
                 {String(index + 1).padStart(2, "0")}

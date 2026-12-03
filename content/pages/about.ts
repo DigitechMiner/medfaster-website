@@ -23,7 +23,7 @@ export const ABOUT_DEFAULTS = {
   },
   hero: {
     image: "/images/hero/hero-image-2.webp",
-    imageAlt: "",
+    imageAlt: "A KeRaeva team member working at a computer in a bright office",
     cardHeading: "The Future of Healthcare Staffing is Here.",
     cardBody:
       "Welcome to KeRaeva, an AI-powered platform built in Canada to connect hospitals, healthcare facilities and clinics with verified, hire-ready healthcare professionals. We're rebuilding the foundation of healthcare staffing—making it faster, smarter, and more reliable.",

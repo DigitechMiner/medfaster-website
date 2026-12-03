@@ -806,6 +806,18 @@ export interface Post {
    * Shorter title for Google results and browser tabs, about 50 characters (" | KeRaeva" is added). Leave empty to use the article title.
    */
   seoTitle?: string | null;
+  /**
+   * For example "Co-founder & CEO" or "Registered Nurse, Clinical Advisor". Shown under the name.
+   */
+  authorTitle?: string | null;
+  /**
+   * LinkedIn or another public profile (https://…). Used only by search engines.
+   */
+  authorProfileUrl?: string | null;
+  /**
+   * One or two sentences shown in the box at the end of the article. Leave empty to use the general bio from Pages → Blog.
+   */
+  authorBio?: string | null;
   coverImage: number | Media;
   tags?:
     | {
@@ -1387,6 +1399,9 @@ export interface PostsSelect<T extends boolean = true> {
   publishedDate?: T;
   excerpt?: T;
   seoTitle?: T;
+  authorTitle?: T;
+  authorProfileUrl?: T;
+  authorBio?: T;
   coverImage?: T;
   tags?:
     | T
@@ -1582,6 +1597,10 @@ export interface SiteSetting {
   };
   company?: {
     legalName?: string | null;
+    /**
+     * The year the company was founded, for example 2021. Used only in the company details search engines read; leave empty to leave it out.
+     */
+    foundingDate?: string | null;
   };
   seo?: {
     /**
@@ -3082,6 +3101,27 @@ export interface PageOrganization {
     image?: (number | null) | Media;
     imageAlt?: string | null;
   };
+  partners?: {
+    show?: boolean | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    logos?:
+      | {
+          name?: string | null;
+          /**
+           * Leave empty to keep the current image ().
+           */
+          logoImage?: (number | null) | Media;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   hiring?: {
     show?: boolean | null;
     /**
@@ -4152,6 +4192,7 @@ export interface PageCareer {
      * Leave empty to keep the current image (/images/team/girl-with-specs.webp).
      */
     image?: (number | null) | Media;
+    imageAlt?: string | null;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -5527,6 +5568,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         legalName?: T;
+        foundingDate?: T;
       };
   seo?:
     | T
@@ -6168,6 +6210,20 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
         image?: T;
         imageAlt?: T;
       };
+  partners?:
+    | T
+    | {
+        show?: T;
+        heading?: T;
+        logos?:
+          | T
+          | {
+              name?: T;
+              logoImage?: T;
+              link?: T;
+              id?: T;
+            };
+      };
   hiring?:
     | T
     | {
@@ -6755,6 +6811,7 @@ export interface PageCareersSelect<T extends boolean = true> {
               link?: T;
             };
         image?: T;
+        imageAlt?: T;
       };
   _status?: T;
   updatedAt?: T;

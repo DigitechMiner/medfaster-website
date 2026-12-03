@@ -83,7 +83,16 @@ export default async function BlogPostPage({ params }: Props) {
           datePublished: post.publishedDate,
           ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
           // A named writer is a person; "KeRaeva Team" stays the organization
-          author: /keraeva/i.test(post.author) ? { "@type": "Organization", name: post.author, url: SITE_URL } : { "@type": "Person", name: post.author },
+          author: /keraeva/i.test(post.author)
+            ? { "@type": "Organization", name: post.author, url: SITE_URL }
+            : {
+                "@type": "Person",
+                name: post.author,
+                ...(post.authorTitle ? { jobTitle: post.authorTitle } : {}),
+                ...(post.authorBio ? { description: post.authorBio } : {}),
+                ...(post.authorProfileUrl ? { url: post.authorProfileUrl, sameAs: [post.authorProfileUrl] } : {}),
+                worksFor: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+              },
           publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           mainEntityOfPage: url,
           ...(post.image ? { image: post.image } : {}),
@@ -173,7 +182,8 @@ export default async function BlogPostPage({ params }: Props) {
                 <div className="space-y-1.5">
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#717680]">{text.aboutAuthorLabel}</p>
                   <p className="text-lg font-semibold text-[#252B37]">{post.author}</p>
-                  {text.authorBio && <p className="text-[15px] leading-relaxed text-[#535862]">{text.authorBio}</p>}
+                  {post.authorTitle && <p className="text-sm text-[#717680]">{post.authorTitle}</p>}
+                  {(post.authorBio || text.authorBio) && <p className="text-[15px] leading-relaxed text-[#535862]">{post.authorBio || text.authorBio}</p>}
                 </div>
               </div>
 

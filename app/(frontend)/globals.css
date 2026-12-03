@@ -218,6 +218,39 @@
   }
 }
 
+/* Hover lift on cards: a 3px rise and a soft shadow, only with a mouse.
+   Uses the separate `translate` property so it doesn't fight the scroll-reveal transform. */
+.kr-lift,
+.kr-reveal .kr-reveal-item.kr-lift {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .kr-lift:hover {
+    translate: 0 -3px;
+    box-shadow: 0 10px 24px -12px rgba(37, 43, 55, 0.18);
+  }
+}
+
+/* Accordion answer that slides open and closed (FAQs) */
+.kr-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+}
+.kr-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.kr-collapse > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
 /* Formatted text from the admin panel (custom page Text sections) */
 .kr-richtext {
   color: #535862;

@@ -94,6 +94,10 @@ const TRACKING_IDS: Record<string, { label: string; pattern: RegExp; error: stri
 
 // Search engine and AI settings (Site Settings → SEO, Tracking & Analytics)
 const FIELD_HELP: Record<string, { label?: string; help: string }> = {
+  foundingDate: {
+    label: "Founding Year",
+    help: "The year the company was founded, for example 2021. Used only in the company details search engines read; leave empty to leave it out.",
+  },
   organizationDescription: {
     help: "One or two sentences about KeRaeva for search engines (Google's company details). Facts only: no ratings, prices or statistics.",
   },

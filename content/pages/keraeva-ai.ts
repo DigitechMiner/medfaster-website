@@ -116,7 +116,14 @@ export const KERAEVA_AI_DEFAULTS = {
     ],
   },
   // The two orange call-to-action cards at the bottom (same design as the home page)
-  closingCtas: { ...HOME_DEFAULTS.closingCtas },
+  closingCtas: {
+    ...HOME_DEFAULTS.closingCtas,
+    professionalsHeading: "Interview Once, Get Matched",
+    professionalsBody:
+      "Create your free profile in the KeRaeva app, complete your AI interview and see jobs and urgent shifts matched to your skills and availability.",
+    organizationsHeading: "See AI Scorecards in Action",
+    organizationsBody: "Book a demo to see AI-matched candidates, interview scorecards and urgent dispatch in the KeRaeva recruiter platform.",
+  },
 };
 
 export type KeRaevaAiContent = typeof KERAEVA_AI_DEFAULTS;

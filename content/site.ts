@@ -25,6 +25,8 @@ export const SITE_DEFAULTS = {
   },
   company: {
     legalName: "MedFaster Health Tech Inc.",
+    // Year the company was founded, for Google's company details (empty = left out)
+    foundingDate: "",
   },
   // What search engines and AI assistants read about KeRaeva (not shown on the pages)
   seo: {

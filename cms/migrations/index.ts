@@ -28,6 +28,8 @@ import * as migration_20261203_180712_announcement_show_on_pages from './2026120
 import * as migration_20261203_190206_legal_notices from './20261203_190206_legal_notices';
 import * as migration_20261203_194856_review_fixes from './20261203_194856_review_fixes';
 import * as migration_20261203_195500_review_content_fixes from './20261203_195500_review_content_fixes';
+import * as migration_20261203_201939_review_follow_up from './20261203_201939_review_follow_up';
+import * as migration_20261203_202500_review_follow_up_content from './20261203_202500_review_follow_up_content';
 
 export const migrations = [
   {
@@ -179,5 +181,15 @@ export const migrations = [
     up: migration_20261203_195500_review_content_fixes.up,
     down: migration_20261203_195500_review_content_fixes.down,
     name: '20261203_195500_review_content_fixes',
+  },
+  {
+    up: migration_20261203_201939_review_follow_up.up,
+    down: migration_20261203_201939_review_follow_up.down,
+    name: '20261203_201939_review_follow_up'
+  },
+  {
+    up: migration_20261203_202500_review_follow_up_content.up,
+    down: migration_20261203_202500_review_follow_up_content.down,
+    name: '20261203_202500_review_follow_up_content',
   },
 ];

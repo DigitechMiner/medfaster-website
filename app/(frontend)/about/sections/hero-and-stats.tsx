@@ -6,6 +6,7 @@ import { ResponsiveParagraph, Paragraph } from "@/components/ui/paragraph";
 import { AccentText, stripAccents } from "@/components/ui/accent-text";
 import { iconFor } from "@/lib/cms/icons";
 import type { AboutContent } from "@/content/pages/about";
+import { CountUp } from "@/components/ui/count-up";
 
 // Hero Section
 export function AboutHeroSection({ content }: { content: AboutContent["hero"] }) {
@@ -74,7 +75,7 @@ export function StatsSection({ content }: { content: AboutContent["story"] }) {
           )}
           <div>
             <Heading as="h3" size="md" className="text-[#252B37] mb-4">
-              {main.value}
+              <CountUp value={main.value} />
             </Heading>
             <div className="grid grid-cols-2">
               <Paragraph size="lg" className="text-[#252B37] mb-6">
@@ -94,7 +95,7 @@ export function StatsSection({ content }: { content: AboutContent["story"] }) {
           {content.sideStats.map((stat, index) => (
             <div key={index} className="border border-gray-200 rounded-lg p-6 lg:p-8 flex flex-col flex-1">
               <Heading as="h3" size="md" className="text-[#252B37] mb-2">
-                {stat.value}
+                <CountUp value={stat.value} />
               </Heading>
               <ResponsiveParagraph size="base" className="text-[#252B37]">
                 {stat.label}

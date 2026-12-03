@@ -206,7 +206,7 @@ export function ApplicationStatusSection({ content }: { content: Content["applic
         {content.statuses.map((status, index) => (
           <li
             key={`${index}-${status.title}`}
-            className="bg-[#FAFAFA] border border-[#E9EAEB] rounded-2xl p-6 flex flex-col gap-3 flex-shrink-0 w-[75%] sm:w-[45%] md:w-auto snap-start"
+            className="kr-lift bg-[#FAFAFA] border border-[#E9EAEB] rounded-2xl p-6 flex flex-col gap-3 flex-shrink-0 w-[75%] sm:w-[45%] md:w-auto snap-start"
           >
             <div className="flex items-center justify-between">
               <IconChip icon={iconFor(status.icon)} />

@@ -43,5 +43,6 @@ export const CAREERS_DEFAULTS = {
     body: "Whether you're an ambitious professional seeking your next role or a healthcare institution building your dream team, we connect you with unparalleled opportunities and talent.",
     cta: { label: "Get Started Now", link: "#get-started" },
     image: "/images/team/girl-with-specs.webp",
+    imageAlt: "A smiling professional waving hello",
   },
 };

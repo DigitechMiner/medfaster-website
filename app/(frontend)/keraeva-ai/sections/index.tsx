@@ -74,7 +74,7 @@ export function AIJourney({ content }: { content: Content["journey"] }) {
         {content.steps.map((step, index) => (
           <li
             key={`${step.title}-${index}`}
-            className="bg-white rounded-2xl p-6 flex flex-col flex-shrink-0 w-[75%] sm:w-[45%] md:w-auto snap-start"
+            className="kr-lift bg-white rounded-2xl p-6 flex flex-col flex-shrink-0 w-[75%] sm:w-[45%] md:w-auto snap-start"
           >
             <span className="text-sm font-semibold text-[#C44408] mb-2">
               {String(index + 1).padStart(2, "0")}
@@ -179,7 +179,7 @@ export function IntegritySection({ content }: { content: Content["integrity"] })
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         {content.checks.map((check, index) => (
-          <div key={`${check.title}-${index}`} className="bg-[#FAFAFA] border border-[#E9EAEB] rounded-2xl p-6 flex flex-col gap-3">
+          <div key={`${check.title}-${index}`} className="kr-lift bg-[#FAFAFA] border border-[#E9EAEB] rounded-2xl p-6 flex flex-col gap-3">
             <IconChip icon={iconFor(check.icon)} />
             <Heading as="h3" size="xs" weight="medium" className="text-[#252B37]">
               {check.title}
@@ -208,7 +208,7 @@ export function SmartFeaturesSection({ content }: { content: Content["smartFeatu
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
         {content.features.map((feature, index) => (
-          <div key={`${feature.title}-${index}`} className="bg-[#FAFAFA] border border-[#E9EAEB] rounded-2xl p-6 flex flex-col gap-3">
+          <div key={`${feature.title}-${index}`} className="kr-lift bg-[#FAFAFA] border border-[#E9EAEB] rounded-2xl p-6 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
               <IconChip icon={iconFor(feature.icon)} />
               {feature.status && (

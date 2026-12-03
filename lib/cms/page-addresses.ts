@@ -28,3 +28,24 @@ export async function pagePath(key: AddressableKey) {
   const builtIn = ADDRESSABLE_PAGES[key];
   return (await getAddressMoves())[builtIn] ?? builtIn;
 }
+
+/** When each built-in page's content was last saved, keyed by its built-in path (for the sitemap) */
+export const getPageUpdatedDates = cache(
+  async (): Promise<Record<string, string>> =>
+    fromCms({}, async (payload) => {
+      const dates: Record<string, string> = {};
+      await Promise.all(
+        Object.values(PAGE_REGISTRY)
+          .filter((page) => page.path.startsWith("/") && !("popup" in page && page.popup))
+          .map(async (page) => {
+            try {
+              const doc = (await payload.findGlobal({ slug: page.slug as GlobalSlug, depth: 0, select: { updatedAt: true } as never })) as { updatedAt?: string | null };
+              if (doc?.updatedAt && !dates[page.path]) dates[page.path] = doc.updatedAt;
+            } catch {
+              // a page that can't be read is listed without a date
+            }
+          })
+      );
+      return dates;
+    })
+);

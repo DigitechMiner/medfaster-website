@@ -49,21 +49,27 @@ export function FreqAskQuest({ faqs, content }: { faqs: FaqItem[]; content: { he
                 </span>
               </button>
 
-              {openIndex === i && (
-                <div
-                  id={`faq-answer-${i}`}
-                  role="region"
-                  aria-labelledby={`faq-question-${i}`}
-                  className="px-6 pb-4 pt-3 border-t border-gray-100"
-                >
-                  <Paragraph
-                    size="sm"
-                    className="text-[#717680] leading-relaxed"
-                  >
-                    {faq.answer}
-                  </Paragraph>
+              {/* Always rendered so it can slide open and closed; hidden from keyboard and screen readers while closed */}
+              <div
+                id={`faq-answer-${i}`}
+                role="region"
+                aria-labelledby={`faq-question-${i}`}
+                aria-hidden={openIndex !== i}
+                inert={openIndex !== i}
+                data-open={openIndex === i}
+                className="kr-collapse"
+              >
+                <div>
+                  <div className="px-6 pb-4 pt-3 border-t border-gray-100">
+                    <Paragraph
+                      size="sm"
+                      className="text-[#717680] leading-relaxed"
+                    >
+                      {faq.answer}
+                    </Paragraph>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>
