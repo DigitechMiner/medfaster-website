@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Megaphone, X } from "lucide-react";
 import { useHeaderFooter } from "@/components/providers/header-footer";
 import { useModalStore } from "@/stores/modalStore";
@@ -20,6 +21,16 @@ function fingerprint(texts: string[]) {
   let hash = 5381;
   for (const char of texts.join("|")) hash = ((hash << 5) + hash + char.charCodeAt(0)) >>> 0;
   return hash.toString(36);
+}
+
+// "Show on pages" for a message: comma-separated addresses; a page covers the pages under it.
+// Empty means every page.
+function showsOn(pages: string | null | undefined, pathname: string) {
+  const clean = (path: string) => path.trim().toLowerCase().replace(/\/+$/, "") || "/";
+  const list = (pages ?? "").split(",").map((page) => page.trim()).filter(Boolean).map(clean);
+  if (list.length === 0) return true;
+  const current = clean(pathname);
+  return list.some((page) => current === page || (page !== "/" && current.startsWith(`${page}/`)));
 }
 
 function readClosed() {
@@ -54,7 +65,8 @@ function useReducedMotion() {
 export function AnnouncementBar() {
   const { announcementBar: bar } = useHeaderFooter();
   const openModal = useModalStore((state) => state.openModal);
-  const messages = bar.messages.filter((message) => message.text.trim());
+  const pathname = usePathname() ?? "/";
+  const messages = bar.messages.filter((message) => message.text.trim() && showsOn(message.showOnPages, pathname));
   const id = fingerprint(messages.map((message) => `${message.text}${message.link}`));
   const closed = useSyncExternalStore(subscribe, readClosed, () => "") === id;
   const reducedMotion = useReducedMotion();

@@ -150,6 +150,19 @@ function stringField(key: string, value: string, path: string): Field {
       admin: { description: rule.help },
     } as Field;
   }
+  if (key === "showOnPages") {
+    return {
+      name: key,
+      label: "Show On Pages",
+      type: "text",
+      // New messages show everywhere unless pages are listed
+      defaultValue: "",
+      admin: {
+        description:
+          "Page addresses where this message appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.",
+      },
+    };
+  }
   if (key === "link" || /(Url|Href)$/.test(key)) {
     return {
       name: key,

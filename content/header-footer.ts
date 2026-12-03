@@ -8,7 +8,8 @@ export const HEADER_FOOTER_DEFAULTS = {
   announcementBar: {
     show: true,
     messages: [
-      { dot: "green", text: "We're raising our Series A. Investors, let's talk.", linkLabel: "Learn more", link: "/investors" },
+      // Fundraising news stays on the investors page (both of its addresses), not in front of hospitals and nurses
+      { dot: "green", text: "We're raising our Series A. Investors, let's talk.", linkLabel: "Learn more", link: "/investors", showOnPages: "/investors, /investors-deck" },
     ],
     secondsPerMessage: 6,
     closeLabel: "Close announcement",

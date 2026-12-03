@@ -1674,6 +1674,10 @@ export interface HeaderFooter {
            * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
            */
           link?: string | null;
+          /**
+           * Page addresses where this message appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.
+           */
+          showOnPages?: string | null;
           id?: string | null;
         }[]
       | null;
@@ -5485,6 +5489,7 @@ export interface HeaderFooterSelect<T extends boolean = true> {
               text?: T;
               linkLabel?: T;
               link?: T;
+              showOnPages?: T;
               id?: T;
             };
         secondsPerMessage?: T;
