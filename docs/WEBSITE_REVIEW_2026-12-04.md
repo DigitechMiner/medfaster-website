@@ -156,6 +156,30 @@ Read from the live site and its public admin data after the follow-up deploy. No
 4. **R8, a named author.** Then the posts after the scheduled series (R14) are written under that name.
 5. **R5, R7 and R10.** Do these when convenient.
 
+### 0.6 New app screenshots on the Professionals page ✅ (4 December 2026)
+
+The Figma file did not show the app's new design, so the current Candidate App screens were rebuilt in Figma from app screenshots. They are in the **"Website screenshots"** section on the Candidate App page; the original screens are unchanged. All data is clearly fictional:
+- Willowmere Hospital and Brightwater Rehab Clinic;
+- no real logos or street addresses;
+- consistent shifts and pay: 11h × $42 = $462.
+
+| Where | Image | Now shows |
+|---|---|---|
+| Professionals hero | `public/images/hero/mobile-address.webp` | Job detail for a Registered Nurse role |
+| App features → Job Marketplace | `public/images/features/job-marketplace.webp` | Home with the new recommended job card |
+| App features → **Shifts & Check-In** (new card, makes the grid 3×2) | `public/images/features/shift-check-in.webp` | Active shift with IN/OUT times and estimated earnings |
+| "Career on the go" | `public/images/ui/mobile-screen.webp` | MyWork → Active Jobs |
+
+- The alt text now says "Sample KeRaeva …", as `docs/PRODUCT_SCREENSHOT_SPEC.md` asks.
+- The data migration `20261203_210100_app_screenshots_content` updates the live alt text and adds the new card, but only where they still have their original values.
+
+**Still showing the old design:**
+- **Map View** still shows "Hospital Name" on a map of Sweden.
+- **Wallet** still shows CA$ 50,000 amounts.
+- **Document Verification** still shows government ID specimens.
+
+These need new app exports, or screens rebuilt the same way.
+
 ---
 
 ## 1. Overall opinion

@@ -102,6 +102,11 @@ export const APP_FEATURES: AppFeature[] = [
     screen: "/images/features/wallet-payment.webp",
     title: "Wallet & Payment History",
     description: "Track the earnings for every shift and withdraw to your linked bank account."
+  },
+  {
+    screen: "/images/features/shift-check-in.webp",
+    title: "Shifts & Check-In",
+    description: "See each shift's hours, break and pay, check in and out from the app, and watch your estimated earnings as you work."
   }
 ];
 

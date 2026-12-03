@@ -21,7 +21,7 @@ export const PROFESSIONALS_DEFAULTS = {
     body: "The AI-powered platform connecting you directly with verified healthcare service providers, such as hospitals, nursing home facilities, medical clinics, dental clinics, physiotherapy clinics and more across Canada. Discover full-time, part-time, and on-demand roles all on your terms.",
     cta: { label: "Browse Nearby Jobs", link: "#get-app" },
     appImage: "/images/hero/mobile-address.webp",
-    appImageAlt: "KeRaeva app interface",
+    appImageAlt: "Sample KeRaeva job detail screen for a Registered Nurse role",
     sideImage: "/images/hero/doctor.webp",
     flexibilityHeading: "Total Flexibility & Control",
     flexibilityBody:
@@ -133,6 +133,6 @@ export const PROFESSIONALS_DEFAULTS = {
     heading: "Your Career, Your Control **On the Go.**",
     body: "Get instant job alerts, apply with a single tap, and manage your entire job search — anytime, anywhere.",
     screenshot: "/images/ui/mobile-screen.webp",
-    screenshotAlt: "Mobile app showing job search interface",
+    screenshotAlt: "Sample KeRaeva MyWork screen listing active jobs",
   },
 };

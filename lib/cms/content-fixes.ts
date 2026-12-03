@@ -15,8 +15,10 @@ type ItemEdit = { match: Plain; set: Plain };
 type TextEdit = [from: string, to: string];
 // Fill a field (dotted path) only while it is empty
 type FillEdit = { path: string; value: unknown };
-// Add a list item (dotted path to the list) unless one with the same `key` value exists
-type AppendEdit = { path: string; key: string; item: Plain };
+// Add a list item (dotted path to the list) unless one with the same `key` value exists.
+// With `onlyIfFilled`, a list that was never saved (empty) is left alone, because
+// the page then shows the code defaults, which already include the item.
+type AppendEdit = { path: string; key: string; item: Plain; onlyIfFilled?: boolean };
 
 type GlobalFixes = { items?: ItemEdit[]; texts?: TextEdit[]; fill?: FillEdit[]; append?: AppendEdit[] };
 
@@ -211,6 +213,7 @@ export function applyFixes(doc: Plain, fixes: GlobalFixes): number {
   for (const append of fixes.append ?? []) {
     const target = parentOf(append.path);
     const list = target?.parent[target.last];
+    if (append.onlyIfFilled && (!Array.isArray(list) || list.length === 0)) continue;
     if (Array.isArray(list) && !list.some((item) => isPlain(item) && item[append.key] === append.item[append.key])) {
       list.push(append.item);
       changes++;
@@ -495,5 +498,36 @@ export async function applyBlogFixes(payload: Payload): Promise<string[]> {
   }
   await fillSeoTitles(payload, { ...POST_SEO_TITLES, ...SERIES_SEO_TITLES }, done);
   await addPostLinks(payload, { ...POST_LINKS, ...SERIES_LINKS }, done);
+  return done;
+}
+
+// ---------------------------------------------------------------------------
+// New app screenshots (4 December 2026): the Professionals phone images now show
+// the current app with sample data. Describe them as samples (docs/PRODUCT_SCREENSHOT_SPEC.md)
+// and add the "Shifts & Check-In" card to the app features. The card's image comes
+// from the code defaults until one is uploaded in the admin.
+export const APP_SCREENSHOT_FIXES: Record<string, GlobalFixes> = {
+  "page-professionals": {
+    texts: [
+      ["KeRaeva app interface", "Sample KeRaeva job detail screen for a Registered Nurse role"],
+      ["Mobile app showing job search interface", "Sample KeRaeva MyWork screen listing active jobs"],
+    ],
+    append: [
+      {
+        path: "appFeatures.features",
+        key: "title",
+        onlyIfFilled: true,
+        item: {
+          title: "Shifts & Check-In",
+          description: "See each shift's hours, break and pay, check in and out from the app, and watch your estimated earnings as you work.",
+        },
+      },
+    ],
+  },
+};
+
+export async function applyAppScreenshotFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, APP_SCREENSHOT_FIXES, done);
   return done;
 }

@@ -1,6 +1,6 @@
 # Product Screenshot Replacement Spec
 
-Status: **waiting on real exports.** The screenshots below must come from the
+Status: **partly done (4 December 2026).** The hero, Job Marketplace and "career on the go" phone images were replaced with the current app design and sample data (see `docs/WEBSITE_REVIEW_2026-12-04.md` §0.6). The rest are still **waiting on real exports.** The screenshots below must come from the
 current KeRaeva Candidate App and Recruiter Platform. Do not mock them up, edit
 text into them or generate them; re-export them from a demo account.
 
@@ -26,13 +26,13 @@ Spell-check every visible string (the current map screen says "Totronto, ON").
 
 | Site file | Used on | Problem today | Replace with (source) |
 | --- | --- | --- | --- |
-| `public/images/ui/mobile-screen.webp` | Professionals ("career on the go") | "Job Title" placeholders, "Totronto, ON", third-party logo, $12k to $15k/month | Candidate App job list, Applied tab (Candidate App) |
+| ✅ `public/images/ui/mobile-screen.webp` | Professionals ("career on the go") | "Job Title" placeholders, "Totronto, ON", third-party logo, $12k to $15k/month | Candidate App job list, Applied tab (Candidate App) |
 | `public/images/features/resume-upload.webp` | Professionals (app features) | Placeholder data | Profile and document upload screen (Candidate App) |
 | `public/images/features/document-verification.webp` | Professionals | Placeholder data | Documents with verification status (Candidate App) |
 | `public/images/features/map-view.webp` | Professionals | "Totronto" typo, "Hospital Name" | Map view centred on Calgary (Candidate App) |
-| `public/images/features/job-marketplace.webp` | Professionals | "Job Title" placeholders | Job marketplace with urgent shift and invite (Candidate App) |
+| ✅ `public/images/features/job-marketplace.webp` | Professionals | "Job Title" placeholders | Job marketplace with urgent shift and invite (Candidate App) |
 | `public/images/features/wallet-payment.webp` | Professionals | Placeholder data | Wallet with a $480 completed RN shift (Candidate App) |
-| `public/images/hero/mobile-address.webp` | Professionals hero | "Hospital Name" placeholders on a map of Herräng, Sweden | Home or job detail screen (Candidate App) |
+| ✅ `public/images/hero/mobile-address.webp` | Professionals hero | "Hospital Name" placeholders on a map of Herräng, Sweden | Home or job detail screen (Candidate App) |
 | `public/images/ui/verified-card.webp` | Home, Professionals | "Noah Liam, RN" with a placeholder phone ("+1 123 123 1213") and a personal-looking Gmail address | Profile with verified badge and AI interview scorecard, fictional RN (Candidate App) |
 | `public/img/dashboard/dashboard-hero.webp` | Organizations hero | "Hello, Toronto Hospital", "Narayana Hospital", invented metrics, MedFaster footer | Recruiter dashboard for "Sample Healthcare Organization" (Recruiter Platform) |
 | `public/img/dashboard/*` (pipeline, calendar) | Organizations | "© copyright reserved by MedFasterrrr" | Candidate pipeline and shift calendar (Recruiter Platform) |
