@@ -19,6 +19,7 @@ import { FormSubmissions } from "./cms/collections/FormSubmissions";
 import { Pages } from "./cms/collections/Pages";
 import { HeaderFooterGlobal, PageGlobals, SiteSettings, TrackingGlobal } from "./cms/globals";
 import { migrations } from "./cms/migrations";
+import { withMigrationLock } from "./cms/migration-lock";
 import { livePreview, PREVIEW_COLLECTIONS, PREVIEW_GLOBALS } from "./cms/live-preview";
 
 const filename = fileURLToPath(import.meta.url);
@@ -76,8 +77,9 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URI || process.env.DATABASE_URL || process.env.POSTGRES_URL || "" },
     migrationDir: path.resolve(dirname, "cms/migrations"),
-    // Production applies committed migrations on start-up; local development syncs the schema automatically
-    prodMigrations: migrations,
+    // Production applies committed migrations on start-up; local development syncs the schema automatically.
+    // The lock stops parallel build workers from running the same migration at once.
+    prodMigrations: migrations.map(withMigrationLock),
   }),
   sharp,
   csrf: trustedOrigins,
