@@ -40,6 +40,11 @@ export function Footer() {
     else if (resolved.kind === "external" || resolved.kind === "internal") window.location.href = resolved.href;
   };
   const year = String(new Date().getFullYear());
+  // "Cookie preferences" sits with the legal links (the column holding the privacy policy, else the last column)
+  const columns = footer.columns.filter((column) => column.title || column.links.length);
+  const showCookieLink = hasTracking && Boolean(cookieBanner.preferencesLabel);
+  const privacyColumn = columns.findIndex((column) => column.links.some((link) => /privacy/i.test(link.link)));
+  const cookieColumn = privacyColumn >= 0 ? privacyColumn : columns.length - 1;
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
@@ -198,7 +203,7 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 lg:gap-12">
-            {footer.columns.filter((column) => column.title || column.links.length).map((column) => (
+            {columns.map((column, columnIndex) => (
               <nav key={column.title} aria-label={column.title} className="space-y-4">
                 <ResponsiveParagraph
                   size="sm"
@@ -231,6 +236,13 @@ export function Footer() {
                       </li>
                     );
                   })}
+                  {showCookieLink && columnIndex === cookieColumn && (
+                    <li>
+                      <button type="button" className={linkClass} onClick={openCookiePreferences}>
+                        {cookieBanner.preferencesLabel}
+                      </button>
+                    </li>
+                  )}
                 </ul>
               </nav>
             ))}
@@ -239,22 +251,11 @@ export function Footer() {
 
         {/* Bottom bar: copyright on the left, credit on the right */}
         <div className="border-t mt-10 pt-6 sm:mt-12 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-          <div className="flex flex-col gap-1">
-            {footer.copyright && (
-              <ResponsiveParagraph size="xs" className="text-muted-foreground">
-                {footer.copyright.replace(/\{year\}/g, year)}
-              </ResponsiveParagraph>
-            )}
-            {hasTracking && cookieBanner.preferencesLabel && (
-              <button
-                type="button"
-                onClick={openCookiePreferences}
-                className="self-start text-xs text-muted-foreground underline underline-offset-2 hover:text-[#F3651B] transition-colors"
-              >
-                {cookieBanner.preferencesLabel}
-              </button>
-            )}
-          </div>
+          {footer.copyright && (
+            <ResponsiveParagraph size="xs" className="text-muted-foreground">
+              {footer.copyright.replace(/\{year\}/g, year)}
+            </ResponsiveParagraph>
+          )}
 
           {footer.creditLabel && (
             <ResponsiveParagraph size="xs" className="text-muted-foreground sm:text-right">
