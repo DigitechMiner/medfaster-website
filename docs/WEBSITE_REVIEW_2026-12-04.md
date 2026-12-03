@@ -28,7 +28,8 @@
 **Summary:**
 - All Dev items from this review are done and live on keraeva.com (commit `a127f47`, deployed 4 December 2026).
 - Everything listed under "Done" below was checked on the live site after the deploy.
-- What remains needs facts, approvals or artwork from the founders. A small amount of optional motion polish is also left.
+- A follow-up pass (commit `78e29e2`) finished every remaining item that did not need founder input (Section 0.3).
+- What remains needs facts, approvals, accounts or artwork from the founders (Section 0.4). Each one has a place in the admin, so no further code is needed.
 
 **How the content changes reached the live site:**
 - They were applied by the data migration `cms/migrations/20261203_195500_review_content_fixes.ts`.
@@ -79,38 +80,42 @@ Some findings in Sections 2–8 turned out to be wrong when the code was checked
 | Icons | Every swap from Section 5 is done (see the table there). | Each page's icon pickers |
 | Copy | "Healthcare **Career** App" is capitalised consistently. | Pages → Home |
 
-### 0.3 Still remaining ⏳
+### 0.3 Follow-up pass ✅ (commit `78e29e2`, 4 December 2026)
 
-**Needs the founders (facts, approvals or accounts):**
+Everything from the remaining list that did not need founder facts or new artwork is now done. Where a founder input is still needed, it now has a field in the admin, so no further code is required.
 
-| # | Item | What is needed | Then who does it |
+| # | Item | What was done | Where to edit it |
+|---|---|---|---|
+| R2 | Partner logos | A logo row under the Organizations hero, in the site's style: grey logos that turn to colour on hover. **It stays hidden until a logo is uploaded.** | Pages → Healthcare Organizations → **Partners** *(new section)* |
+| R8 | Named blog author | Each post has optional **Author's role**, **Author bio** and **profile link** fields. The role and bio show in the "About the author" box. Search engines get a Person with job title and profile. | Blog Posts → **About the author** *(new fields)* |
+| R9 | Founding date | A **Founding Year** field. When filled, it is added to the Organization data Google reads. | Site Settings → Company → **Founding Year** *(new field)* |
+| R11 | Closing CTA cards | ✏️ Correction: the two orange cards appear only on Home and KeRaeva AI, not on every page. Organizations already has its own "Start Smart Hiring Today" card. The KeRaeva AI cards now speak to AI: **"Interview Once, Get Matched"** and **"See AI Scorecards in Action"**. | Pages → KeRaeva AI → Closing CTAs |
+| R12 | Blog internal links | Each of the 6 posts ends with a **"Learn more:"** line linking to 1–2 product pages (Organizations, Professionals, KeRaeva AI, Pricing, Support), using keyword-rich link text. | Blog Posts → the article text |
+| R13 | Remaining alt text | About hero: "A KeRaeva team member working at a computer in a bright office". Careers banner: "A smiling professional waving hello" (new field). The three small floating avatars on the Shift-to-Payment card stay decorative (empty alt is correct for them). | Pages → About → Hero; Pages → Careers → Career CTA → **Image alt** *(new field)* |
+| R15 | Hover lift | Cards on Home, Professionals and KeRaeva AI rise 3 px with a soft shadow under the mouse. | — |
+| R16 | Step-by-step reveal | The 5 Urgent Staffing steps light up one after another (180 ms apart) as they scroll in. | — |
+| R17 | Header shadow on scroll | ✏️ Not needed: the header is not sticky, so it never sits over content. | — |
+| R18 | Smooth FAQ | Support and custom-page FAQ answers slide open and closed. Closed answers are hidden from keyboard and screen readers. | — |
+| R19 | Count-up stats | About stats count up from zero when they scroll into view. It switches on by itself once a stat is a number of 10 or more, for example "1,200+" or "98%". Today's "1 Platform / AI / Canada" stay as they are. | Pages → About (enter real numbers) |
+| R20 | Sitemap dates | Every built-in page in the sitemap now carries the date it was last saved in the admin. | Automatic |
+
+All motion is switched off for visitors who ask for reduced motion.
+
+### 0.4 Still remaining ⏳ (needs the founders or design)
+
+| # | Item | What is needed | Then |
 |---|---|---|---|
 | R1 | Real testimonials | 2–3 real quotes with written permission (name, role, organization). | Admin: add them in Testimonials and tick "Visible on the site". The sections reappear automatically. |
-| R2 | Partner logos | 2–3 approved partner or early-customer logos. | Design + Dev (a small logo row; no slot exists yet). |
+| R2 | Partner logos | 2–3 logos you have permission to show. | Admin: upload them in Pages → Healthcare Organizations → Partners. The row appears automatically. |
 | R3 | Series A figures | Confirm "CAD 500k / CAD 5M" may be shown publicly on `/about`. Otherwise turn the pop-up off. | Admin: Pages → Pop-ups. |
-| R4 | About stats | Real numbers (professionals signed up, organizations onboarded, shifts posted), or a decision to turn the row into values. | Admin: Pages → About. |
-| R5 | Careers mailbox | Create `careers@keraeva.com` (or `hr@`). | Admin: change the address shown on the Careers page (Pages → Careers). |
-| R6 | Google Search Console + Bing | Verify the domain, paste the two codes, then submit `https://keraeva.com/sitemap.xml`. | Founder/Dev: Settings → Tracking & Analytics → Site Verification. |
+| R4 | About stats | Real numbers (professionals signed up, organizations onboarded, shifts posted). | Admin: Pages → About. They count up automatically (R19). |
+| R5 | Careers mailbox | Create `careers@keraeva.com` (or `hr@`). | Admin: Pages → Careers → the email link label and address. |
+| R6 | Google Search Console + Bing | Verify the domain, paste the two codes, then submit `https://keraeva.com/sitemap.xml`. | Settings → Tracking & Analytics → Site Verification. |
 | R7 | Google Business Profile | Create a profile for KeRaeva / MedFaster Health Tech Inc. as a service-area business in Canada. | Founder (outside the website). |
-| R8 | Named blog author | A founder or clinical advisor with a short bio. Posts then get a Person author automatically. | Admin: Blog Posts → Author. |
-| R9 | Founding date | The year the company was founded, if it should appear in Organization data. | Dev (one line). |
-
-**Needs design:**
-- **R10. Stock photo.** Replace the Organizations "Smarter, Faster…" photo with a real Canadian care setting, or the product on a device in a clinic. Admin: Pages → Organizations → Hiring image.
-
-**Admin content (no code needed):**
-- **R11. Closing CTA cards.** Tailor the two orange cards for each page, for example Pricing → "Talk to Sales"; Blog → "Get the App"; Careers → "See open roles". Each page → Closing CTAs.
-- **R12. Blog internal links.** Link each post to 1–2 product pages with keyword-rich link text (S17).
-- **R13. Remaining alt text.** Blog images are done. Check the images with empty alt text on Home, Organizations, About and Careers. Leave them empty only if they are purely decorative.
-- **R14. Monthly blog topics.** One post a month from the list in Section 4.3.
-
-**Optional dev polish (P2, motion only; the site already fades sections in):**
-- **R15.** Hover lift on feature cards.
-- **R16.** Step-by-step reveal of the 5 Urgent Staffing steps.
-- **R17.** Header shadow on scroll.
-- **R18.** Smooth FAQ open and close.
-- **R19.** Count-up on the About stats, once real numbers exist (R4).
-- **R20.** `lastModified` for the fixed (non-CMS) pages in the sitemap.
+| R8 | Named blog author | A founder or clinical advisor, with their role, a short bio and a LinkedIn link. | Admin: Blog Posts → Author and About the author. |
+| R9 | Founding year | The year the company was founded. | Admin: Site Settings → Company → Founding Year. |
+| R10 | Stock photo | Replace the Organizations "Smarter, Faster…" photo with a real Canadian care setting, or the product on a device in a clinic. | Design, then Admin: Pages → Healthcare Organizations → Hiring image. |
+| R14 | Monthly blog topics | One post a month, starting with the list in Section 4.3. Each topic needs facts checked by someone who knows Alberta licensing, so these are not drafted here. | Admin: Blog Posts. |
 
 ---
 
@@ -157,7 +162,7 @@ Motion: sections already fade up on scroll (see the corrections in Section 0).
 
 ## 3. Page-by-page findings
 
-Status marks: ✅ done · ⏳ remaining (see Section 0.3) · ✏️ finding was wrong (see Section 0.1).
+Status marks: ✅ done · ⏳ remaining (see Section 0.4) · ✏️ finding was wrong (see Section 0.1).
 
 ### Home
 - **Copy:**
@@ -181,7 +186,7 @@ Status marks: ✅ done · ⏳ remaining (see Section 0.3) · ✏️ finding was 
   - "Rotation Schedules" uses a generic repeat icon.
   - See Section 5.
 - ✏️ **Unverified claims.** Analytics, "data-driven hiring" and rotation schedules need confirming (P0 #3). Verified as real.
-- ⏳ **Social proof.** There are no partner logos or organization quotes. Even "Trusted by early partners in Alberta" with 2–3 approved logos would raise trust a lot. *(Founder)*
+- ⏳ **Social proof.** There are no partner logos or organization quotes. Even "Trusted by early partners in Alberta" with 2–3 approved logos would raise trust a lot. *(Founder)* The logo row is built and waits for logos (R2).
 
 ### Medical Professionals
 - ✅ **Heading order.** An h3 appears before the first h2. Fix the hierarchy (invisible change).
@@ -226,8 +231,8 @@ Status marks: ✅ done · ⏳ remaining (see Section 0.3) · ✏️ finding was 
 ### Blog
 - ✅ **Long titles.** Post titles are 72–105 characters, so Google truncates them. Keep the on-page H1, and set a shorter SEO title of 60 characters or fewer for each post.
 - ✅ **Missing alt text.** 6 of the 10 images on `/blog` have empty alt text. Give cover images descriptive alt text.
-- ⏳ **Author.** Posts are authored by "KeRaeva" (an organization). A named author with a short bio, such as a founder or a nurse advisor, is a strong trust signal for health-related content.
-- ⏳ **Internal links.** Each post should link to the matching product page (for example the urgent-shifts post → Organizations "Urgent Staffing").
+- ⏳ **Author.** (Fields ready, R8.) Posts are authored by "KeRaeva" (an organization). A named author with a short bio, such as a founder or a nurse advisor, is a strong trust signal for health-related content.
+- ✅ **Internal links.** Each post should link to the matching product page (for example the urgent-shifts post → Organizations "Urgent Staffing").
 
 ### Investors (`/investors-deck`)
 - **Legal notice.** The Important Notice is live ✅.
@@ -241,7 +246,7 @@ Status marks: ✅ done · ⏳ remaining (see Section 0.3) · ✏️ finding was 
 - **Footer.** The recent rearrangement (social icons, credit line, cookie link) is done ✅.
 
 ### Site-wide
-- ⏳ **Repeated CTA cards.** The same two large orange CTA cards appear at the bottom of every page. Tailor the copy per page (for example Pricing: "Talk to sales"; Blog: "Get the app"), or keep only one card on content pages.
+- ✏️ **Repeated CTA cards.** The same two large orange CTA cards appear at the bottom of every page. They are only on Home and KeRaeva AI; the KeRaeva AI copy is now AI-specific (R11). Tailor the copy per page (for example Pricing: "Talk to sales"; Blog: "Get the app"), or keep only one card on content pages.
 
 ---
 
@@ -270,12 +275,12 @@ Everything below lives in page metadata, structured data or server files. Visito
 | S9 | **Blog author as a Person**, plus `dateModified` and an `image` in BlogPosting. | Health-related content is judged on expertise. Named authors help rankings. | `blog/[slug]/page.tsx` + Admin author field | No (or a tiny byline) | Dev + Admin | ✅ (named author: R8) |
 | S10 | **Fix run-together words** (`Career GoalsMeet`, `AboutKeRaeva`, `Question?Let's Talk`, `Investing?Let's Talk`, `Score.Get Hired`). Line breaks render without a space in the page text. | Google indexes "GoalsMeet" as one word. Screen readers misread it too. | Shared heading/line-break rendering | No | Dev | ✅ |
 | S11 | **Heading hierarchy:** no h3 before an h2 (Professionals). Keep exactly one h1 per page (already true). | Clean outline for search engines and accessibility. | Professionals page section | No (same styles, different tag) | Dev | ✅ |
-| S12 | **Alt text for every meaningful image.** Empty alt counts: Blog 6/10, Home 3/12, Organizations 3/16, About 1/7, Careers 1/5. Decorative images can stay empty; product screenshots and cover images need descriptions such as "KeRaeva recruiter dashboard showing candidate pipeline". | Image search traffic and accessibility. | Admin media alt fields + mockup components | No | Admin + Dev | ✅ Blog; ⏳ others (R13) |
+| S12 | **Alt text for every meaningful image.** Empty alt counts: Blog 6/10, Home 3/12, Organizations 3/16, About 1/7, Careers 1/5. Decorative images can stay empty; product screenshots and cover images need descriptions such as "KeRaeva recruiter dashboard showing candidate pipeline". | Image search traffic and accessibility. | Admin media alt fields + mockup components | No | Admin + Dev | ✅ |
 | S13 | **`lang="en-CA"`** instead of `en`, plus `og:locale = en_CA`. | Signals that the site targets Canadian searchers. | Root layout | No | Dev | ✅ |
-| S14 | **Sitemap hygiene:** remove the 404 job URL (P0 #6); add `lastModified` from CMS `updatedAt` for pages and posts. | Google re-crawls changed pages sooner. | `app/sitemap.ts`, `lib/seo/site.ts` | No | Dev | ✅ (static pages: R20) |
+| S14 | **Sitemap hygiene:** remove the 404 job URL (P0 #6); add `lastModified` from CMS `updatedAt` for pages and posts. | Google re-crawls changed pages sooner. | `app/sitemap.ts`, `lib/seo/site.ts` | No | Dev | ✅ |
 | S15 | **Pricing URL alias:** set the page address to `/pricing`; the old `/subscriptions` redirects with a 308. | "keraeva pricing" matches the URL; no broken links. | Admin → Pricing → page address | No (URL only) | Admin | ✅ |
 | S16 | **`llms.txt`** (currently 404): a short plain-text summary of KeRaeva, its audiences and key page links. | AI assistants (ChatGPT, Perplexity, Claude) increasingly read it when answering "best healthcare staffing app in Canada". | `public/llms.txt` or a route | No | Dev | ✅ |
-| S17 | **Internal linking** from every blog post to 1–2 product pages and the Support FAQ, with keyword-rich link text ("urgent shift staffing", "AI interview scorecards"). | Passes authority to the money pages. | Blog content | Text links only | Admin | ⏳ R12 |
+| S17 | **Internal linking** from every blog post to 1–2 product pages and the Support FAQ, with keyword-rich link text ("urgent shift staffing", "AI interview scorecards"). | Passes authority to the money pages. | Blog content | Text links only | Admin | ✅ |
 | S18 | **Google Search Console + Bing Webmaster Tools:** verify the domain, submit the sitemap, then watch coverage and queries. | Shows which searches already bring visitors and catches indexing errors. | DNS/meta verification | No | Founder/Dev | ⏳ Fields ready (R6) |
 | S19 | **Google Business Profile** for KeRaeva / MedFaster Health Tech Inc. (service-area business, Canada). | Brand searches show a profile card with reviews. | Outside the website | No | Founder | ⏳ R7 |
 
@@ -336,7 +341,7 @@ Rule of thumb: **no icon should repeat within one section.** Medical-specific ic
 - **Product mockups** are strong and consistent. Keep them.
 
 ### Motion (subtle; respect "reduce motion")
-✏️ Correction: the site already fades sections up on scroll (item 1 below is effectively done). The rest are optional polish (R15–R19). Recommended, in order of impact:
+✏️ Correction: the site already fades sections up on scroll (item 1 below is effectively done). Items 2, 3, 4 and 7 were added in the follow-up pass (R15, R16, R18, R19). Item 6 is not needed because the header is not sticky. Item 5 (hero float) was left out to keep the mockups still. Recommended, in order of impact:
 1. **Fade-up on scroll** for section headings and cards: 300–400 ms, 16 px rise, once only. Use CSS `animation-timeline: view()` or a small IntersectionObserver; no new library needed.
 2. **Sequential reveal of the 5 Urgent Staffing steps** (Organizations): each step lights up in order, with a progress line drawing down the orange card. This tells the "fill a shift fast" story visually.
 3. **Hover lift on feature cards and dashboard tiles:** `translateY(-2px)` plus a soft shadow.
@@ -355,7 +360,7 @@ Every animation must switch off under `prefers-reduced-motion: reduce`. *(Dev; a
 |---|---|---|---|
 | Header has only "Login as Recruiter" | Make it a "Log in" dropdown with **Recruiter** → recruiter login and **Professional** → candidate.keraeva.com. "Get the App" stays the primary button. | Dev | ✅ Log In menu |
 | "Login as Recruiter" may go to registration | Point it to the recruiter **login** URL; registration belongs under "Request Demo" / "Post a Job". | Dev (confirm URL with Founder) | ✏️ Already the login |
-| Identical orange CTA cards on every page | Tailor per page: Pricing → "Talk to Sales"; Blog → "Get the App"; Careers → "See open roles". | Admin | ⏳ R11 |
+| Identical orange CTA cards on every page | Tailor per page: Pricing → "Talk to Sales"; Blog → "Get the App"; Careers → "See open roles". | Admin | ✏️ Only on Home and KeRaeva AI; KeRaeva AI tailored ✅ |
 | iOS users | The "Use it on the web" link sits beside each App Store badge ✅. Also add it to the KeRaeva AI page and the Get Started modal copy. | Admin | ✅ iOS wording on KeRaeva AI |
 | Contact form only | Add a visible email address and a response-time promise. | Admin | ✅ Email shown |
 | Investors bar on the investors page links to itself | Hide the link when the visitor is already on its target page. | Dev | ✅ |
@@ -379,18 +384,18 @@ Every animation must switch off under `prefers-reduced-motion: reduce`. *(Dev; a
 | 10 | Titles and descriptions rewrite (S3, S4) | P1 | Admin (Dev drafts) | 2 h | No | ✅ |
 | 11 | Organization, Breadcrumb, Service and MobileApplication schema (S5–S8) | P1 | Dev + Founder facts | 3 h | No | ✅ (founding date: R9) |
 | 12 | Fix run-together words and heading order (S10, S11) | P1 | Dev | 1 h | No | ✅ |
-| 13 | Alt text audit (S12) | P1 | Admin + Dev | 2 h | No | ✅ Blog; ⏳ others (R13) |
+| 13 | Alt text audit (S12) | P1 | Admin + Dev | 2 h | No | ✅ |
 | 14 | `en-CA` locale, sitemap `lastModified`, `llms.txt` (S13, S14, S16) | P1 | Dev | 1 h | No | ✅ |
 | 15 | Search Console + Bing verification and sitemap submission (S18) | P1 | Founder/Dev | 30 min | No | ⏳ Fields ready (R6) |
 | 16 | Header "Log in" dropdown with professional login | P1 | Dev | 2 h | Small header change | ✅ |
 | 17 | Pricing page heading and `/pricing` address | P1 | Admin | 15 min | Heading text | ✅ |
 | 18 | Contact email and response time; careers mailbox | P1 | Admin + Founder | 30 min | Small content | ✅ Email; ⏳ careers mailbox (R5) |
 | 19 | Icon swaps (Section 5) | P2 | Dev | 1–2 h | Icons only | ✅ |
-| 20 | Scroll and hover motion (Section 6) | P2 | Dev | 1.5 days | Motion only | ✏️ Fade-up exists; ⏳ optional polish (R15–R18) |
-| 21 | Replace the stock photo; add partner logos | P2 | Design + Founder | Depends | Images | ⏳ R2, R10 |
-| 22 | Per-page CTA card copy | P2 | Admin | 1 h | Copy only | ⏳ R11 |
-| 23 | About stats → real numbers or values | P2 | Founder → Admin | 30 min | Content | ⏳ R4 |
-| 24 | Blog: named author, short SEO titles, internal links, monthly topic plan (S9, S17) | P2 | Admin + Dev | Ongoing | Small byline | ✅ SEO titles; ⏳ author, links, topics (R8, R12, R14) |
+| 20 | Scroll and hover motion (Section 6) | P2 | Dev | 1.5 days | Motion only | ✅ Fade-up existed; hover lift, step reveal, FAQ and count-up added |
+| 21 | Replace the stock photo; add partner logos | P2 | Design + Founder | Depends | Logo row ✅ built; ⏳ logos (R2) and photo (R10) |
+| 22 | Per-page CTA card copy | P2 | Admin | 1 h | Copy only | ✅ |
+| 23 | About stats → real numbers or values | P2 | Founder → Admin | 30 min | Content | ⏳ R4 (count-up ready) |
+| 24 | Blog: named author, short SEO titles, internal links, monthly topic plan (S9, S17) | P2 | Admin + Dev | Ongoing | Small byline | ✅ SEO titles, links, author fields; ⏳ author name and topics (R8, R14) |
 | 25 | Hide the investor-bar self-link on its own page | P2 | Dev | 20 min | No | ✅ |
 | 26 | Google Business Profile (S19) | P2 | Founder | 30 min | No | ⏳ R7 |
 
