@@ -11,6 +11,7 @@ import Header from "@/components/global/header";
 import { Footer } from "@/components/global/footer";
 import { Screen } from "@/components/global/screen";
 import { CareerCTASection } from "@/components/section/career";
+import { IosAppBadge } from "@/components/ui/ios-app-badge";
 import { getSiteSettings } from "@/lib/cms/site";
 import { getJob, getJobs, getPageContent } from "@/lib/cms/content";
 
@@ -205,35 +206,7 @@ export default async function JobPage({
                 />
               </a>
 
-              {/* App Store - link once the iOS app is published */}
-              {apps.appStoreUrl ? (
-                <a
-                  href={apps.appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-[130px] md:w-[150px] self-end"
-                  aria-label="Download KeRaeva on the App Store"
-                >
-                  <Image
-                    src="/images/ui/badge-app-store.png"
-                    alt="Download on the App Store"
-                    width={169}
-                    height={55}
-                    className="object-contain w-full h-auto"
-                  />
-                </a>
-              ) : (
-                <div className="w-[130px] md:w-[150px] self-end flex flex-col items-center gap-1">
-                  <Image
-                    src="/images/ui/badge-app-store.png"
-                    alt="App Store (coming soon)"
-                    width={169}
-                    height={55}
-                    className="object-contain w-full h-auto opacity-40"
-                  />
-                  <span className="text-xs text-[#717680]">{apps.iosComingSoonLabel}</span>
-                </div>
-              )}
+              <IosAppBadge apps={apps} className="w-[130px] md:w-[150px] self-end" />
             </div>
           </div>
         </div>

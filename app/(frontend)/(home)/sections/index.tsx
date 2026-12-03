@@ -10,6 +10,7 @@ import { AccentText, stripAccents } from "@/components/ui/accent-text";
 import { ArrowRight, Calendar, CheckCircle2 } from "lucide-react";
 import { IconChip } from "@/components/ui/icon-chip";
 import { iconFor } from "@/lib/cms/icons";
+import { IosAppBadge } from "@/components/ui/ios-app-badge";
 import { useSiteSettings } from "@/components/providers/site-settings";
 import { HOME_DEFAULTS } from "@/content/pages/home";
 
@@ -123,16 +124,7 @@ export function AllInOneSection({ content }: { content: Home["ecosystem"] }) {
               className="object-contain w-full h-auto"
             />
           </a>
-          <div className="w-28 md:w-32 lg:w-36 flex-shrink-0 flex flex-col items-center gap-1">
-            <Image
-              src="/images/ui/badge-app-store.png"
-              alt="App Store (coming soon)"
-              width={169}
-              height={55}
-              className="object-contain w-full h-auto opacity-40"
-            />
-            <span className="text-xs text-[#717680]">Coming soon on iOS</span>
-          </div>
+          <IosAppBadge apps={apps} className="w-28 md:w-32 lg:w-36 flex-shrink-0" />
         </div>
       </div>
     </Section>

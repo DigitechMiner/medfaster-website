@@ -10,6 +10,9 @@ export const SITE_DEFAULTS = {
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.keraeva",
     appStoreUrl: "",
     iosComingSoonLabel: "Coming soon on iOS",
+    // Candidate web app, linked under the App Store badge until the iOS app is published
+    candidateWebUrl: "https://candidate.keraeva.com",
+    candidateWebLabel: "Use it on the web",
     recruiterRegistrationUrl: "https://recruiter.keraeva.com/registration",
   },
   social: {

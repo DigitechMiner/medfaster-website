@@ -1549,6 +1549,11 @@ export interface SiteSetting {
     /**
      * Full URL including https://. Leave empty to hide.
      */
+    candidateWebUrl?: string | null;
+    candidateWebLabel?: string | null;
+    /**
+     * Full URL including https://. Leave empty to hide.
+     */
     recruiterRegistrationUrl?: string | null;
   };
   social?: {
@@ -5393,6 +5398,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         googlePlayUrl?: T;
         appStoreUrl?: T;
         iosComingSoonLabel?: T;
+        candidateWebUrl?: T;
+        candidateWebLabel?: T;
         recruiterRegistrationUrl?: T;
       };
   social?:

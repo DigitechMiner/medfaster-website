@@ -9,6 +9,7 @@ import { ModalShell } from "./modal-shell";
 import { IconChip } from "@/components/ui/icon-chip";
 import { useModalStore } from "@/stores/modalStore";
 import { AccentText } from "@/components/ui/accent-text";
+import { IosAppBadge } from "@/components/ui/ios-app-badge";
 import { useSiteSettings } from "@/components/providers/site-settings";
 import type { PopupsContent } from "@/content/pages/popups";
 
@@ -114,27 +115,7 @@ export function GetStartedModal({ content }: { content: PopupsContent }) {
               />
             </a>
 
-            {/* App Store: shown as coming soon until the iOS app is published */}
-            <div className="flex flex-col items-center gap-2">
-              {apps.appStoreUrl ? (
-                <a href={apps.appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label="Download KeRaeva on the App Store">
-                  <Image src="/images/ui/badge-app-store.png" alt="Download on the App Store" width={169} height={55} className="w-36 h-auto" />
-                </a>
-              ) : (
-                <>
-                  <Image
-                    src="/images/ui/badge-app-store.png"
-                    alt="App Store (coming soon)"
-                    width={169}
-                    height={55}
-                    className="w-36 h-auto opacity-40"
-                  />
-                  <Paragraph size="xs" className="text-[#717680]">
-                    {apps.iosComingSoonLabel}
-                  </Paragraph>
-                </>
-              )}
-            </div>
+            <IosAppBadge apps={apps} imageClassName="w-36" />
           </div>
         </div>
       )}
