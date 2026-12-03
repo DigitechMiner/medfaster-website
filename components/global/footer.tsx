@@ -166,13 +166,12 @@ export function Footer() {
                   <CustomButton
                     variant="secondary"
                     size="sm"
-                    className="my-0"
+                    rightIcon={Smartphone}
+                    iconClassName="w-3.5 h-3.5"
+                    className="my-0 min-h-10 pl-4"
                     onClick={() => runLink(footer.appButton.link)}
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <Smartphone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                      {footer.appButton.label}
-                    </span>
+                    {footer.appButton.label}
                   </CustomButton>
                 )}
                 {socialLinks.length > 0 && (
