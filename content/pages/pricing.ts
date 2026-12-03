@@ -3,12 +3,12 @@
 // Only publish prices that are real: organizations are routed to the team.
 export const PRICING_DEFAULTS = {
   seo: {
-    title: "Pricing | KeRaeva",
+    title: "Pricing for Healthcare Hiring & Staffing | KeRaeva",
     description:
       "KeRaeva is free for healthcare professionals. Healthcare organizations get pricing tailored to their hiring and staffing needs. Talk to our team.",
   },
   hero: {
-    heading: "Simple, Transparent **Pricing**",
+    heading: "Simple, Flexible **Pricing**",
     body: "Free for healthcare professionals. Healthcare organizations get pricing tailored to how they hire and staff. Talk to our team to find the right fit.",
   },
   plans: {

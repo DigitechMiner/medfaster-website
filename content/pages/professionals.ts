@@ -3,11 +3,11 @@
 import { AI_FEATURES, APP_FEATURES, GET_HIRED_STEPS } from "../../lib/constants";
 import { URGENT_STAFFING_STEPS, WORKFORCE_STEPS } from "../../utils/constant";
 
-const URGENT_ICONS = ["CalendarClock", "BellRing", "ClipboardList", "CircleCheck", "Briefcase"];
+const URGENT_ICONS = ["CalendarClock", "BellRing", "ClipboardList", "CircleCheck", "Stethoscope"];
 
 export const PROFESSIONALS_DEFAULTS = {
   seo: {
-    title: "Healthcare Professionals | Jobs, Urgent Shifts & AI Interviews | KeRaeva",
+    title: "Healthcare Jobs & Urgent Shifts App in Canada | KeRaeva",
     description:
       "Find healthcare jobs and urgent shifts near you, complete a reusable AI interview, track every application and get paid through the KeRaeva app.",
     shareTitle: "KeRaeva for Healthcare Professionals",
@@ -60,7 +60,7 @@ export const PROFESSIONALS_DEFAULTS = {
     heading: "How **AI Helps You** Get the Right Job Faster",
     body: "Our intelligent platform works behind the scenes to help you get the right job, faster. Here's how:",
     features: AI_FEATURES.map((feature, index) => ({
-      icon: ["FileText", "Target", "CalendarCheck", "MessageSquareText", "ShieldCheck"][index] ?? "CheckCircle2",
+      icon: ["FileText", "Target", "CalendarClock", "MessageSquareText", "ShieldCheck"][index] ?? "CheckCircle2",
       title: feature.title,
       description: feature.description,
     })),
@@ -69,12 +69,12 @@ export const PROFESSIONALS_DEFAULTS = {
     show: true,
     heading: "Earn a **Verified** Score.\nGet Hired Faster.",
     body: "Once you complete onboarding and pre-screening, you'll receive an AI-generated scorecard. A verified profile with a completed AI interview helps you stand out to recruiters.",
-    image: "/images/ui/verified-card.webp",
+    image: "/images/ui/verified-card-sample.webp",
     imageAlt: "Sample verified AI interview scorecard on a KeRaeva professional profile",
   },
   appFeatures: {
     show: true,
-    heading: "Your **All-in-One** Healthcare career App",
+    heading: "Your **All-in-One** Healthcare Career App",
     body: "From building a verified profile to managing your payments, everything you need is right here",
     features: APP_FEATURES.map((feature) => ({ screenshot: feature.screen, title: feature.title, description: feature.description })),
   },
@@ -107,11 +107,11 @@ export const PROFESSIONALS_DEFAULTS = {
     features: [
       { icon: "Bookmark", title: "Saved Jobs", description: "Save roles you like and come back to them when you're ready to apply." },
       { icon: "Send", title: "Job Invites", description: "Organizations can invite you directly to apply for their open roles." },
-      { icon: "Building2", title: "Hiring Organizations", description: "Browse the organizations hiring on KeRaeva and see their open roles." },
+      { icon: "Hospital", title: "Hiring Organizations", description: "Browse the organizations hiring on KeRaeva and see their open roles." },
       { icon: "Users", title: "In-House Requests", description: "Accept an organization's request to join its in-house staff pool." },
       { icon: "MessageSquare", title: "Chat with Hiring Teams", description: "Message recruiters directly in the app about roles and shifts." },
       { icon: "Gift", title: "Referral Rewards", description: "Invite other professionals with your code and earn rewards in your wallet." },
-      { icon: "CalendarCheck", title: "Shift Check-In", description: "Check in and out of shifts from the app so your attendance is recorded." },
+      { icon: "MapPin", title: "Shift Check-In", description: "Check in and out of shifts from the app so your attendance is recorded." },
       { icon: "Bell", title: "Instant Notifications", description: "Get alerts for urgent shifts, interview requests and application updates." },
     ],
   },

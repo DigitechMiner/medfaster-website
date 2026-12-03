@@ -45,7 +45,7 @@ export function BlogCard({ post, readingLabel }: { post: BlogPost; readingLabel?
         {post.image && (
           <Image
             src={post.image}
-            alt=""
+            alt={post.imageAlt ?? ""}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -80,7 +80,7 @@ export function FeaturedBlogCard({ post, label, readLabel, readingLabel }: { pos
         {post.image && (
           <Image
             src={post.image}
-            alt=""
+            alt={post.imageAlt ?? ""}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 640px"

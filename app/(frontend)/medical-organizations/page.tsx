@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/global/json-ld";
+import { serviceNode } from "@/lib/seo/structured-data";
 import { getPageContent, getTestimonials } from "@/lib/cms/content";
 import { stripAccents } from "@/components/ui/accent-text";
 import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
@@ -37,9 +39,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MedicalOrganizationsPage() {
-  const [content, testimonials] = await Promise.all([getPageContent("organizations"), getTestimonials("organizations")]);
+  const [content, testimonials, path] = await Promise.all([getPageContent("organizations"), getTestimonials("organizations"), pagePath("organizations")]);
   return (
     <Screen>
+      <JsonLd data={serviceNode({ name: "KeRaeva for Healthcare Organizations", description: content.seo.description, audience: "Healthcare organizations, hospitals and clinics", path })} />
       <Header>
         <HeroSection content={content.hero} />
       </Header>

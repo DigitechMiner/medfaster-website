@@ -4,9 +4,9 @@ import { HOME_DEFAULTS } from "./home";
 
 export const KERAEVA_AI_DEFAULTS = {
   seo: {
-    title: "KeRaeva AI | AI Interviews, Matching & Smart Features for Healthcare Hiring",
+    title: "AI Interviews & Matching for Healthcare Hiring | KeRaeva",
     description:
-      "See every AI and smart feature in KeRaeva: AI resume parsing, AI voice interviews and scorecards, AI-matched candidates, urgent shift matching, interview integrity checks and smart phone features.",
+      "AI resume parsing, AI voice interviews and scorecards, AI-matched candidates, urgent shift matching and interview integrity checks for healthcare hiring.",
     shareTitle: "KeRaeva AI: Intelligence Built Into Every Step",
     shareDescription: "AI resume parsing, interviews, scorecards, matching, urgent dispatch and smart features for Canadian healthcare hiring.",
   },
@@ -44,7 +44,7 @@ export const KERAEVA_AI_DEFAULTS = {
       { icon: "ClipboardList", title: "Job-Specific Interviews", description: "When an organization requests one, complete an AI interview tailored to their role." },
       { icon: "Gauge", title: "Your Personal Scorecard", description: "See your overall score, strengths and areas to improve, so you know how to stand out." },
       { icon: "Target", title: "Recommended Jobs", description: "A personalized list of roles matched to your skills, experience and preferences." },
-      { icon: "Siren", title: "Urgent Shift Matching", description: "Set your availability and receive urgent shifts nearby that match your role." },
+      { icon: "Zap", title: "Urgent Shift Matching", description: "Set your availability and receive urgent shifts nearby that match your role." },
       { icon: "MapPin", title: "Location-Aware Discovery", description: "Find opportunities around you on a map and within the distance you choose." },
     ],
   },
@@ -56,7 +56,7 @@ export const KERAEVA_AI_DEFAULTS = {
       { icon: "Sparkles", title: "AI-Matched Candidates", description: "See new AI-matched candidates for your roles, ranked by overall score." },
       { icon: "Gauge", title: "AI Score on Every Candidate", description: "Each candidate card in your pipeline shows their AI interview score at a glance." },
       { icon: "ListChecks", title: "Structured Interview Rounds", description: "Review conversational and behavioural rounds, communication analysis and accuracy of answers." },
-      { icon: "ThumbsUp", title: "Strengths & Areas to Improve", description: "AI-written summaries highlight each candidate's strengths and where they can grow." },
+      { icon: "TrendingUp", title: "Strengths & Areas to Improve", description: "AI-written summaries highlight each candidate's strengths and where they can grow." },
       { icon: "ShieldAlert", title: "Risk Flags", description: "Flags for communication concerns, critical safety violations and unsafe decisions." },
       { icon: "ScanFace", title: "Interview Integrity Checks", description: "Identity matching, liveness checks and multiple-face detection during AI interviews." },
       { icon: "BellRing", title: "Urgent Dispatch", description: "Send urgent shifts to eligible, available professionals and see who accepts." },
@@ -85,7 +85,7 @@ export const KERAEVA_AI_DEFAULTS = {
     body: "AI interviews include integrity checks, so organizations can rely on the results and professionals know the process is fair for everyone.",
     checks: [
       { icon: "ScanFace", title: "Identity Match", description: "The person interviewing is matched to the professional's profile." },
-      { icon: "Activity", title: "Liveness Check", description: "Confirms a real, live person is taking the interview." },
+      { icon: "HeartPulse", title: "Liveness Check", description: "Confirms a real, live person is taking the interview." },
       { icon: "Users", title: "Multiple-Face Detection", description: "Flags when more than one person appears during the interview." },
       { icon: "ShieldAlert", title: "Proctoring Rules", description: "Interviews that break proctoring rules are stopped and recorded." },
     ],
@@ -95,11 +95,11 @@ export const KERAEVA_AI_DEFAULTS = {
     heading: "Smart Features **on Your Phone**",
     body: "The KeRaeva app works with your phone's built-in assistant and system features, shown in Settings as “Siri & Apple Intelligence” on iOS and “AI Assistant & Smart Features” on Android.",
     features: [
-      { icon: "Sparkles", title: "Siri, Spotlight & App Actions", description: "Ask Siri or use Android App Actions to open urgent jobs, your work, saved jobs or start an AI interview.", status: "" },
+      { icon: "Sparkles", title: "App Actions, Siri & Spotlight", description: "Use Android App Actions to open urgent jobs, your work, saved jobs or start an AI interview. Siri and Spotlight come with the iOS app.", status: "" },
       { icon: "Smartphone", title: "App Shortcuts", description: "Long-press the app icon for quick shortcuts to the screens you use most.", status: "" },
       { icon: "LayoutGrid", title: "Home & Lock Screen Widgets", description: "Nearby jobs, today's shift, your next interview and availability, without opening the app.", status: "Rolling out" },
-      { icon: "Activity", title: "Live Shift & Interview Status", description: "Live Activities, Dynamic Island and Android live updates for active shifts and interview countdowns.", status: "Rolling out" },
-      { icon: "ToggleRight", title: "Quick Controls", description: "Control Center and Quick Settings tiles for Urgent Jobs, My Work and availability setup.", status: "Rolling out" },
+      { icon: "Timer", title: "Live Shift & Interview Status", description: "Android live updates for active shifts and interview countdowns, with Live Activities and Dynamic Island coming in the iOS app.", status: "Rolling out" },
+      { icon: "ToggleRight", title: "Quick Controls", description: "Android Quick Settings tiles for Urgent Jobs, My Work and availability setup, with Control Center controls coming in the iOS app.", status: "Rolling out" },
       { icon: "BellRing", title: "Actionable Notifications", description: "Rich notifications that take you straight to the shift, interview or job they're about.", status: "" },
     ],
     footnote: "Device features depend on your phone and operating system version.",

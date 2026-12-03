@@ -38,7 +38,15 @@ export const Posts: CollectionConfig = {
         },
       ],
     },
-    { name: "excerpt", type: "textarea", required: true, admin: { description: "One or two sentences shown on the blog list." } },
+    { name: "excerpt", type: "textarea", required: true, admin: { description: "One or two sentences shown on the blog list. Also used as the description in Google results (best at 150–160 characters)." } },
+    {
+      name: "seoTitle",
+      label: "SEO title",
+      type: "text",
+      admin: {
+        description: "Shorter title for Google results and browser tabs, about 50 characters (\" | KeRaeva\" is added). Leave empty to use the article title.",
+      },
+    },
     { name: "coverImage", label: "Cover image", type: "upload", relationTo: "media", required: true },
     textList("tags", { label: "Tags", itemLabel: "Tag" }),
     // Live / Scheduled / Draft, worked out from the status and publish date

@@ -8,16 +8,13 @@ import type { Job } from "@/app/(frontend)/careers/components/job-card";
 import { JOBS } from "@/app/(frontend)/careers/components/constants";
 import type { BlogPost } from "@/app/(frontend)/blog/constants";
 import { SUPPORT_FAQS } from "@/utils/constant/faqs";
-import { TESTIMONIALS as HOME_TESTIMONIALS } from "@/utils/constant";
-import { TESTIMONIALS as PRO_TESTIMONIALS } from "@/lib/constants";
-import { testimonials as ORG_TESTIMONIALS } from "@/utils/constant/landingPage";
 import { PRIVACY_POLICY } from "@/lib/legal/privacy-policy";
 import { TERMS_AND_CONDITIONS } from "@/lib/legal/terms";
 import type { LegalDocumentData } from "@/lib/legal/types";
 import { PAGE_REGISTRY } from "@/content/pages";
 import type { Post } from "@/payload-types";
 import { fromCms, isPreview } from "./payload";
-import { mediaUrl, mergeContent } from "./merge";
+import { mediaAlt, mediaUrl, mergeContent } from "./merge";
 import { readingMinutes } from "@/lib/blog/article";
 
 type CollectionSlug = Parameters<Payload["count"]>[0]["collection"];
@@ -97,11 +94,9 @@ export const getFaqs = cache(
 export type TestimonialItem = { id: number | string; name: string; role: string; review: string; rating: number };
 export type TestimonialPage = "home" | "professionals" | "organizations";
 
-const TESTIMONIAL_DEFAULTS: Record<TestimonialPage, TestimonialItem[]> = {
-  home: HOME_TESTIMONIALS.map(({ id, name, role, review, rating }) => ({ id, name, role, review, rating })),
-  professionals: PRO_TESTIMONIALS.map(({ id, name, role, review, rating }) => ({ id, name, role, review, rating })),
-  organizations: ORG_TESTIMONIALS.map(({ name, role, quote, rating }, index) => ({ id: index + 1, name, role, review: quote, rating })),
-};
+// No built-in quotes: the section stays hidden until real testimonials are added
+// and switched on in the admin panel (Content → Testimonials)
+const TESTIMONIAL_DEFAULTS: Record<TestimonialPage, TestimonialItem[]> = { home: [], professionals: [], organizations: [] };
 
 export const getTestimonials = cache(
   async (page: TestimonialPage): Promise<TestimonialItem[]> =>
@@ -156,6 +151,9 @@ function toBlogPost(doc: Post): BlogArticle {
     publishedDate: doc.publishedDate,
     excerpt: doc.excerpt,
     image: mediaUrl(doc.coverImage) ?? "",
+    imageAlt: mediaAlt(doc.coverImage),
+    seoTitle: doc.seoTitle || undefined,
+    updatedAt: doc.updatedAt,
     tags: lines(doc.tags),
     featured: Boolean(doc.featured),
     content: doc.content,

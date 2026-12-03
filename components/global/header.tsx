@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useState, ReactNode, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -41,6 +41,8 @@ function toNavLinks(menu: HeaderFooter["header"]["menu"]): NavLink[] {
 
 // Shared motion: smooth, and disabled for people who prefer reduced motion
 const motion = "transition-all duration-200 ease-out motion-reduce:transition-none";
+// Key for the log-in menu in the shared open-menu state
+const LOGIN_MENU = "__login";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -80,6 +82,7 @@ export default function Header({ children }: HeaderProps) {
   const { header } = useHeaderFooter();
   const { contact, apps, branding } = useSiteSettings();
   const navLinks = toNavLinks(header.menu);
+  const loginLinks = (header.loginLinks ?? []).filter((item) => item.label && item.link);
   // Header buttons and menu links: popups open in place, other links open in this tab
   const runLink = (link: string) => {
     const resolved = resolveLink(link);
@@ -91,6 +94,8 @@ export default function Header({ children }: HeaderProps) {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const loginRef = useRef<HTMLDivElement>(null);
+  const loginOpen = openSubmenu === LOGIN_MENU;
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -112,7 +117,9 @@ export default function Header({ children }: HeaderProps) {
       }
     };
     const handleClick = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenSubmenu(null);
+      const target = e.target as Node;
+      if (navRef.current?.contains(target) || loginRef.current?.contains(target)) return;
+      setOpenSubmenu(null);
     };
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("click", handleClick);
@@ -299,13 +306,59 @@ export default function Header({ children }: HeaderProps) {
                 {header.secondaryButton.label}
               </CustomButton>
             )}
-            {header.primaryButton.label && (
+            {header.primaryButton.label && loginLinks.length === 0 && (
               <CustomButton
                 className="hidden md:flex my-0"
                 onClick={() => runLink(header.primaryButton.link)}
               >
                 {header.primaryButton.label}
               </CustomButton>
+            )}
+            {/* Log in menu (Header & Footer → Header → Login Links) */}
+            {header.primaryButton.label && loginLinks.length > 0 && (
+              <div
+                ref={loginRef}
+                className="relative hidden md:block"
+                onMouseEnter={() => openOnHover(LOGIN_MENU)}
+                onMouseLeave={closeOnLeave}
+              >
+                <CustomButton
+                  className="my-0"
+                  aria-expanded={loginOpen}
+                  aria-haspopup="true"
+                  onClick={(e) => setOpenSubmenu(e.detail === 0 && loginOpen ? null : LOGIN_MENU)}
+                >
+                  <span className="inline-flex items-center gap-1">
+                    {header.primaryButton.label}
+                    <ChevronDown size={18} className={cn(motion, loginOpen && "rotate-180")} aria-hidden="true" />
+                  </span>
+                </CustomButton>
+                <div
+                  className={cn(
+                    "absolute right-0 top-[calc(100%+10px)] w-[300px] z-50 bg-white rounded-2xl shadow-xl border border-gray-200 p-2 origin-top-right",
+                    motion,
+                    loginOpen ? "opacity-100 translate-y-0 scale-100 visible" : "opacity-0 -translate-y-1 scale-95 invisible pointer-events-none"
+                  )}
+                >
+                  {loginLinks.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.link}
+                      className={cn(
+                        "group block rounded-xl px-4 py-3 hover:bg-gray-50",
+                        motion,
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50"
+                      )}
+                    >
+                      <span className={cn("flex items-center justify-between gap-2 text-sm font-medium text-[#252B37] group-hover:text-[#F3651B]", motion)}>
+                        {item.label}
+                        <ArrowUpRight className="size-4 shrink-0 text-[#F3651B]" aria-hidden="true" />
+                      </span>
+                      {item.description && <span className="block text-xs text-[#717680] mt-0.5">{item.description}</span>}
+                    </a>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
 
@@ -460,7 +513,7 @@ export default function Header({ children }: HeaderProps) {
               {header.secondaryButton.label}
             </CustomButton>
           )}
-          {header.primaryButton.label && (
+          {header.primaryButton.label && loginLinks.length === 0 && (
             <CustomButton
               className="w-full justify-center my-0"
               onClick={() => runLink(header.primaryButton.link)}
@@ -468,6 +521,20 @@ export default function Header({ children }: HeaderProps) {
               {header.primaryButton.label}
             </CustomButton>
           )}
+          {/* One button per login link on small screens */}
+          {loginLinks.map((item, index) => (
+            <CustomButton
+              key={item.label}
+              variant={index === 0 ? "primary" : "muted"}
+              className="w-full justify-center my-0"
+              onClick={() => {
+                setMobileOpen(false);
+                runLink(item.link);
+              }}
+            >
+              {item.label}
+            </CustomButton>
+          ))}
           <a
             href={`mailto:${contact.email}`}
             className="text-center text-sm text-[#717680] hover:text-[#F3651B] py-1.5"

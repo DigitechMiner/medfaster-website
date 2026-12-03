@@ -14,9 +14,10 @@ import { UrgentStaffingSection } from "@/components/section/urgent-staffing";
 import { ShiftToPaymentSection } from "@/components/section/shift-to-payment";
 import { Screen } from "@/components/global/screen";
 import { JsonLd } from "@/components/global/json-ld";
+import { ORGANIZATION_ID, organizationNode } from "@/lib/seo/structured-data";
 import { BASE_OPEN_GRAPH, SITE_NAME, SITE_URL } from "@/lib/seo/site";
-import { getSiteSettings, telHref } from "@/lib/cms/site";
-import { absoluteUrl, type SiteSettings } from "@/content/site";
+import { getSiteSettings } from "@/lib/cms/site";
+import type { SiteSettings } from "@/content/site";
 import { getPageContent, getTestimonials } from "@/lib/cms/content";
 import { stripAccents } from "@/components/ui/accent-text";
 
@@ -25,34 +26,27 @@ function structuredData(site: SiteSettings) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: SITE_NAME,
-        legalName: site.company.legalName,
-        url: SITE_URL,
-        logo: absoluteUrl(site.branding.logo, SITE_URL),
-        email: site.contact.email,
-        telephone: telHref(site.contact.phone).replace(/^tel:/, ""),
-        areaServed: { "@type": "Country", name: "Canada" },
-      },
+      organizationNode(site),
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         name: SITE_NAME,
         url: SITE_URL,
         inLanguage: "en-CA",
-        publisher: { "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": ORGANIZATION_ID },
       },
       {
-        "@type": "SoftwareApplication",
+        "@type": "MobileApplication",
         name: "KeRaeva",
         description:
           "The KeRaeva app for healthcare professionals: profile and document verification, AI interviews, jobs and urgent shifts, check-in and earnings.",
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Android",
+        // iOS is listed once its App Store link is set in Site Settings
+        operatingSystem: site.apps.appStoreUrl ? "Android, iOS" : "Android",
         installUrl: site.apps.googlePlayUrl,
-        publisher: { "@id": `${SITE_URL}/#organization` },
+        downloadUrl: [site.apps.googlePlayUrl, site.apps.appStoreUrl].filter(Boolean),
+        offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
+        publisher: { "@id": ORGANIZATION_ID },
       },
     ],
   };

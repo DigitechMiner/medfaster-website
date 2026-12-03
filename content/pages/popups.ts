@@ -48,6 +48,8 @@ export const POPUPS_DEFAULTS = {
   seriesA: {
     show: true,
     delaySeconds: 4,
+    // Fundraising stays off the pages hospitals and nurses use. Admin: Pages → Pop-ups → Series A → Show On Pages
+    showOnPages: "/about",
     badge: "Now raising",
     heading: "Our Series A Is **Open**",
     body: "KeRaeva is raising its Series A to grow our team, our reach and our product across Canada. If you're interested in investing, we'd love to hear from you.",

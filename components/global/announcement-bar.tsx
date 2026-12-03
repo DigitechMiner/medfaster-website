@@ -7,6 +7,8 @@ import { ArrowRight, Megaphone, X } from "lucide-react";
 import { useHeaderFooter } from "@/components/providers/header-footer";
 import { useModalStore } from "@/stores/modalStore";
 import { resolveLink } from "@/lib/links";
+import { isCurrentPage, showsOn } from "@/lib/page-match";
+import { usePageMoves } from "@/components/providers/page-moves";
 import { cn } from "@/lib/utils";
 
 // Announcement bar above the header (Pages → Header & Footer → Announcement bar).
@@ -25,14 +27,6 @@ function fingerprint(texts: string[]) {
 
 // "Show on pages" for a message: comma-separated addresses; a page covers the pages under it.
 // Empty means every page.
-function showsOn(pages: string | null | undefined, pathname: string) {
-  const clean = (path: string) => path.trim().toLowerCase().replace(/\/+$/, "") || "/";
-  const list = (pages ?? "").split(",").map((page) => page.trim()).filter(Boolean).map(clean);
-  if (list.length === 0) return true;
-  const current = clean(pathname);
-  return list.some((page) => current === page || (page !== "/" && current.startsWith(`${page}/`)));
-}
-
 function readClosed() {
   try {
     return window.localStorage.getItem(STORAGE_KEY) ?? "";
@@ -66,6 +60,7 @@ export function AnnouncementBar() {
   const { announcementBar: bar } = useHeaderFooter();
   const openModal = useModalStore((state) => state.openModal);
   const pathname = usePathname() ?? "/";
+  const moves = usePageMoves();
   const messages = bar.messages.filter((message) => message.text.trim() && showsOn(message.showOnPages, pathname));
   const id = fingerprint(messages.map((message) => `${message.text}${message.link}`));
   const closed = useSyncExternalStore(subscribe, readClosed, () => "") === id;
@@ -120,7 +115,7 @@ export function AnnouncementBar() {
               >
                 {message.dot === "green" || message.dot === "orange" ? <StatusDot color={message.dot} /> : null}
                 <span>{message.text}</span>
-                {message.linkLabel && resolved.kind !== "none" && (
+                {message.linkLabel && resolved.kind !== "none" && !(resolved.kind === "internal" && isCurrentPage(resolved.href, pathname, moves)) && (
                   <>
                     {" "}
                     {resolved.kind === "modal" ? (

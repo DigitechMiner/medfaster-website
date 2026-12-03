@@ -5,6 +5,7 @@ import { KERAEVA_AI_DEFAULTS } from "./keraeva-ai";
 import { OUR_TEAM_DEFAULTS } from "./our-team";
 import { COMING_SOON_DEFAULTS } from "./coming-soon";
 import { POPUPS_DEFAULTS } from "./popups";
+import { NOT_FOUND_DEFAULTS } from "./not-found";
 
 export const MORE_PAGES = {
   about: {
@@ -34,6 +35,13 @@ export const MORE_PAGES = {
     path: "/coming-soon",
     description: "Image, text and sign-up button on the Coming Soon page.",
     defaults: COMING_SOON_DEFAULTS,
+  },
+  notFound: {
+    slug: "page-not-found",
+    label: "Page Not Found (404)",
+    path: "/page-not-found",
+    description: "Heading, text, buttons and suggested links shown when a page doesn't exist.",
+    defaults: NOT_FOUND_DEFAULTS,
   },
   popups: {
     slug: "page-popups",

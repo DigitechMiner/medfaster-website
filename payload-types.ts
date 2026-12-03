@@ -122,6 +122,7 @@ export interface Config {
     'page-keraeva-ai': PageKeraevaAi;
     'page-our-team': PageOurTeam;
     'page-coming-soon': PageComingSoon;
+    'page-not-found': PageNotFound;
     'page-popups': PagePopup;
   };
   globalsSelect: {
@@ -141,6 +142,7 @@ export interface Config {
     'page-keraeva-ai': PageKeraevaAiSelect<false> | PageKeraevaAiSelect<true>;
     'page-our-team': PageOurTeamSelect<false> | PageOurTeamSelect<true>;
     'page-coming-soon': PageComingSoonSelect<false> | PageComingSoonSelect<true>;
+    'page-not-found': PageNotFoundSelect<false> | PageNotFoundSelect<true>;
     'page-popups': PagePopupsSelect<false> | PagePopupsSelect<true>;
   };
   locale: null;
@@ -797,9 +799,13 @@ export interface Post {
    */
   publishedDate: string;
   /**
-   * One or two sentences shown on the blog list.
+   * One or two sentences shown on the blog list. Also used as the description in Google results (best at 150–160 characters).
    */
   excerpt: string;
+  /**
+   * Shorter title for Google results and browser tabs, about 50 characters (" | KeRaeva" is added). Leave empty to use the article title.
+   */
+  seoTitle?: string | null;
   coverImage: number | Media;
   tags?:
     | {
@@ -1380,6 +1386,7 @@ export interface PostsSelect<T extends boolean = true> {
   author?: T;
   publishedDate?: T;
   excerpt?: T;
+  seoTitle?: T;
   coverImage?: T;
   tags?:
     | T
@@ -1576,6 +1583,16 @@ export interface SiteSetting {
   company?: {
     legalName?: string | null;
   };
+  seo?: {
+    /**
+     * One or two sentences about KeRaeva for search engines (Google's company details). Facts only: no ratings, prices or statistics.
+     */
+    organizationDescription?: string | null;
+    /**
+     * Plain-text summary served at keraeva.com/llms.txt, read by AI assistants such as ChatGPT, Perplexity and Claude. Use # for headings and "- [Page](https://keraeva.com/page): note" for links. Facts only.
+     */
+    aiSummary?: string | null;
+  };
   forms?: {
     invalidEmailMessage?: string | null;
     /**
@@ -1641,6 +1658,16 @@ export interface Tracking {
      */
     metaPixelId?: string | null;
   };
+  siteVerification?: {
+    /**
+     * Google Search Console → Add property → URL prefix → HTML tag. Paste only the code inside content="...". Leave empty if the domain is verified another way.
+     */
+    googleSiteVerification?: string | null;
+    /**
+     * Bing Webmaster Tools → Add site → HTML meta tag. Paste only the code inside content="...".
+     */
+    bingSiteVerification?: string | null;
+  };
   cookieBanner?: {
     message?: string | null;
     acceptLabel?: string | null;
@@ -1675,7 +1702,7 @@ export interface HeaderFooter {
            */
           link?: string | null;
           /**
-           * Page addresses where this message appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.
+           * Page addresses where this appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.
            */
           showOnPages?: string | null;
           id?: string | null;
@@ -1720,6 +1747,17 @@ export interface HeaderFooter {
        */
       link?: string | null;
     };
+    loginLinks?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   footer?: {
     newsletter?: {
@@ -2096,7 +2134,7 @@ export interface PageHome {
         }[]
       | null;
     /**
-     * Leave empty to keep the current image (/images/ui/verified-card.webp).
+     * Leave empty to keep the current image (/images/ui/verified-card-sample.webp).
      */
     image?: (number | null) | Media;
     imageAlt?: string | null;
@@ -2701,7 +2739,7 @@ export interface PageProfessional {
     heading?: string | null;
     body?: string | null;
     /**
-     * Leave empty to keep the current image (/images/ui/verified-card.webp).
+     * Leave empty to keep the current image (/images/ui/verified-card-sample.webp).
      */
     image?: (number | null) | Media;
     imageAlt?: string | null;
@@ -3541,6 +3579,7 @@ export interface PageContact {
     supportLinkLabel?: string | null;
     locationLabel?: string | null;
     phoneLabel?: string | null;
+    emailLabel?: string | null;
     followLabel?: string | null;
   };
   form?: {
@@ -5281,6 +5320,59 @@ export interface PageComingSoon {
   createdAt?: string | null;
 }
 /**
+ * Heading, text, buttons and suggested links shown when a page doesn't exist.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-not-found".
+ */
+export interface PageNotFound {
+  id: number;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  content?: {
+    eyebrow?: string | null;
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    heading?: string | null;
+    body?: string | null;
+    primaryButton?: {
+      label?: string | null;
+      /**
+       * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+       */
+      link?: string | null;
+    };
+    secondaryButton?: {
+      label?: string | null;
+      /**
+       * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+       */
+      link?: string | null;
+    };
+    /**
+     * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
+     */
+    linksHeading?: string | null;
+    links?:
+      | {
+          label?: string | null;
+          /**
+           * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
+           */
+          link?: string | null;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Text in the Get Started, Get the App and Request a Demo pop-ups. App store links are in Site Settings.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -5373,6 +5465,10 @@ export interface PagePopup {
   seriesA?: {
     show?: boolean | null;
     delaySeconds?: number | null;
+    /**
+     * Page addresses where this appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.
+     */
+    showOnPages?: string | null;
     badge?: string | null;
     /**
      * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
@@ -5432,6 +5528,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         legalName?: T;
       };
+  seo?:
+    | T
+    | {
+        organizationDescription?: T;
+        aiSummary?: T;
+      };
   forms?:
     | T
     | {
@@ -5467,6 +5569,12 @@ export interface TrackingSelect<T extends boolean = true> {
         googleAnalyticsId?: T;
         googleAnalyticsPropertyId?: T;
         metaPixelId?: T;
+      };
+  siteVerification?:
+    | T
+    | {
+        googleSiteVerification?: T;
+        bingSiteVerification?: T;
       };
   cookieBanner?:
     | T
@@ -5533,6 +5641,14 @@ export interface HeaderFooterSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+            };
+        loginLinks?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              description?: T;
+              id?: T;
             };
       };
   footer?:
@@ -6252,6 +6368,7 @@ export interface PageContactSelect<T extends boolean = true> {
         supportLinkLabel?: T;
         locationLabel?: T;
         phoneLabel?: T;
+        emailLabel?: T;
         followLabel?: T;
       };
   form?:
@@ -7117,6 +7234,50 @@ export interface PageComingSoonSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-not-found_select".
+ */
+export interface PageNotFoundSelect<T extends boolean = true> {
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  content?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        body?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+            };
+        linksHeading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "page-popups_select".
  */
 export interface PagePopupsSelect<T extends boolean = true> {
@@ -7177,6 +7338,7 @@ export interface PagePopupsSelect<T extends boolean = true> {
     | {
         show?: T;
         delaySeconds?: T;
+        showOnPages?: T;
         badge?: T;
         heading?: T;
         body?: T;

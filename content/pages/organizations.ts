@@ -3,14 +3,14 @@
 import { dashboardFeatures, hiringSteps } from "../../utils/constant/landingPage";
 import { URGENT_STAFFING_STEPS, WORKFORCE_STEPS } from "../../utils/constant";
 
-const HIRING_ICONS = ["Wand2", "Sparkles", "Mic", "ClipboardList", "ShieldCheck"];
-const URGENT_ICONS = ["Siren", "BrainCircuit", "BellRing", "Inbox", "CalendarCheck"];
+const HIRING_ICONS = ["ListChecks", "Target", "Mic", "ClipboardList", "ShieldCheck"];
+const URGENT_ICONS = ["Zap", "BrainCircuit", "BellRing", "Inbox", "CalendarCheck"];
 
 export const ORGANIZATIONS_DEFAULTS = {
   seo: {
-    title: "Healthcare Organizations | AI Hiring & Urgent Staffing | KeRaeva",
+    title: "Healthcare Staffing & AI Hiring Platform | KeRaeva",
     description:
-      "Hire verified healthcare professionals, review AI interview scorecards, fill urgent shifts and track shifts to payment with KeRaeva, built for Canadian hospitals, clinics and care organizations.",
+      "Hire verified healthcare professionals, review AI interview scorecards and fill urgent shifts with KeRaeva, built for Canadian hospitals, clinics and care teams.",
     shareTitle: "KeRaeva for Healthcare Organizations",
     shareDescription: "AI-powered hiring, urgent staffing and shift management for Canadian healthcare organizations.",
   },
@@ -56,10 +56,10 @@ export const ORGANIZATIONS_DEFAULTS = {
     features: [
       { icon: "Send", title: "Job Invites", description: "Invite professionals directly to apply for your open roles." },
       { icon: "Users", title: "In-House Staff Pool", description: "Invite your existing staff to your organization's in-house pool on KeRaeva." },
-      { icon: "Repeat", title: "Rotation Schedules", description: "Post roles with rotation schedules so professionals see the pattern before they apply." },
+      { icon: "CalendarClock", title: "Rotation Schedules", description: "Post roles with rotation schedules so professionals see the pattern before they apply." },
       { icon: "MessageSquare", title: "Direct Messaging", description: "Chat with candidates and professionals directly from the platform." },
       { icon: "ClipboardCheck", title: "Shift Tracking", description: "Follow shifts from scheduled to completed, with check-in and attendance built in." },
-      { icon: "FileCheck2", title: "Credentials on Every Profile", description: "Review uploaded licences, certifications and documents alongside each candidate." },
+      { icon: "BadgeCheck", title: "Credentials on Every Profile", description: "Review uploaded licences, certifications and documents alongside each candidate." },
     ],
   },
   confidence: {

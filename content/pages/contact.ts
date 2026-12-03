@@ -3,8 +3,8 @@
 // and social links come from Settings → Site Settings.
 export const CONTACT_DEFAULTS = {
   seo: {
-    title: "Contact Us | KeRaeva",
-    description: "Talk to KeRaeva about hiring healthcare professionals, partnerships, media or general questions.",
+    title: "Contact KeRaeva | Healthcare Hiring Platform Canada",
+    description: "Talk to KeRaeva about hiring healthcare professionals, filling urgent shifts, a demo, partnerships, media or general questions. We reply by email.",
   },
   // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
@@ -26,6 +26,8 @@ export const CONTACT_DEFAULTS = {
     supportLinkLabel: "Get help on the Support page",
     locationLabel: "Location",
     phoneLabel: "Phone Number",
+    // Shown with the email address from Settings → Site Settings. Leave empty to hide the row.
+    emailLabel: "Email",
     followLabel: "Follow Us",
   },
   // Labels, hint text, buttons and messages in the contact form

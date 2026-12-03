@@ -30,7 +30,12 @@ export const HEADER_FOOTER_DEFAULTS = {
       { label: "Contact Us", link: "/contact-us", dropdownLinks: [] as { label: string; link: string; description: string }[] },
     ],
     secondaryButton: { label: "Get the App", link: "#get-app" },
-    primaryButton: { label: "Login as Recruiter", link: "https://recruiter.keraeva.com" },
+    primaryButton: { label: "Log In", link: "https://recruiter.keraeva.com" },
+    // With links here, the primary button opens a small menu instead of going straight to its link
+    loginLinks: [
+      { label: "Recruiter Login", link: "https://recruiter.keraeva.com", description: "For healthcare organizations and hiring teams" },
+      { label: "Professional Login", link: "https://candidate.keraeva.com", description: "For healthcare professionals on the web" },
+    ],
   },
   footer: {
     newsletter: {

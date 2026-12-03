@@ -14,6 +14,8 @@ import { CareerCTASection } from "@/components/section/career";
 import { IosAppBadge } from "@/components/ui/ios-app-badge";
 import { getSiteSettings } from "@/lib/cms/site";
 import { getJob, getJobs, getPageContent } from "@/lib/cms/content";
+import { JsonLd } from "@/components/global/json-ld";
+import { breadcrumbList, jobPosting } from "@/lib/seo/structured-data";
 
 // Openings come from the admin panel (Content → Job Openings). New ones render on
 // first visit and refresh whenever a job is saved.
@@ -68,8 +70,13 @@ export default async function JobPage({
     { icon: Users, label: job.experience },
   ];
 
+  const path = `/careers/${job.slug}`;
+
   return (
     <Screen>
+      {/* Google for Jobs listing and breadcrumb trail */}
+      <JsonLd data={jobPosting({ ...job, details }, path)} />
+      <JsonLd data={breadcrumbList([{ name: "Home", path: "/" }, { name: content.pageHeader.breadcrumb, path: "/careers" }, { name: job.title, path }])} />
       <Header>
         <Section className="pt-2 md:pt-4 lg:pt-6 xl:pt-8">
           <div className="space-y-4">

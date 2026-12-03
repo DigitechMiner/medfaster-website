@@ -26,6 +26,32 @@ export const SITE_DEFAULTS = {
   company: {
     legalName: "MedFaster Health Tech Inc.",
   },
+  // What search engines and AI assistants read about KeRaeva (not shown on the pages)
+  seo: {
+    organizationDescription:
+      "KeRaeva is an AI-powered healthcare workforce platform in Canada that connects healthcare organizations and professionals for hiring, urgent shift staffing, AI interviews and shift management.",
+    aiSummary: `# KeRaeva
+
+> KeRaeva is an AI-powered healthcare workforce platform in Canada. Healthcare organizations (hospitals, clinics and care organizations) use it to hire and fill urgent shifts; healthcare professionals (such as nurses and allied health workers) use the KeRaeva app to find jobs and shifts, get verified and get paid. KeRaeva is operated by MedFaster Health Tech Inc.
+
+## For healthcare organizations
+- [Healthcare Organizations](https://keraeva.com/medical-organizations): job and shift posting, urgent staffing, AI-ranked candidates, AI interview scorecards, candidate pipeline, calendar and hiring dashboard
+- [Pricing](https://keraeva.com/pricing): pricing tailored to each organization's hiring and staffing needs
+
+## For healthcare professionals
+- [Healthcare Professionals](https://keraeva.com/medical-professionals): free app for verified profiles, AI interviews, recommended jobs, urgent shifts, shift check-in and wallet payouts
+- The app is on Google Play; iPhone users can use https://candidate.keraeva.com until the iOS app is published
+
+## AI
+- [KeRaeva AI](https://keraeva.com/keraeva-ai): AI resume parsing, structured AI voice interviews with identity and liveness checks, scorecards and matching. AI assists; hiring decisions are made by people.
+
+## Company
+- [About](https://keraeva.com/about)
+- [Blog](https://keraeva.com/blog)
+- [Support and FAQs](https://keraeva.com/support)
+- [Contact](https://keraeva.com/contact-us): support@keraeva.com
+`,
+  },
   // Messages shared by every form on the website (shown when a form can't be sent)
   forms: {
     invalidEmailMessage: "Please enter a valid email address.",

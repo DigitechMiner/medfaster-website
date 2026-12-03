@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Heading } from "@/components/ui/heading";
 import { ResponsiveParagraph, Paragraph } from "@/components/ui/paragraph";
-import { Facebook, Instagram, Linkedin, MapPin, Phone, Share2, type LucideIcon } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Share2, type LucideIcon } from "lucide-react";
 import { IconChip } from "@/components/ui/icon-chip";
 import { AccentText } from "@/components/ui/accent-text";
 import { useSiteSettings } from "@/components/providers/site-settings";
@@ -85,6 +85,23 @@ export function ContactInfoSection({ content }: { content: (typeof CONTACT_DEFAU
               <Paragraph size="base" weight="medium" className="text-[#252B37]">
                 <a href={telHref(contact.phone)} className="hover:text-[#F3651B] transition-colors">
                   {contact.phone}
+                </a>
+              </Paragraph>
+            }
+          />
+        </div>
+      )}
+
+      {/* Email Card - address from Site Settings, label from Pages → Contact Us */}
+      {contact.email && content.emailLabel && (
+        <div className="py-8 border-b border-[#E9EAEB]">
+          <ContactInfoCard
+            icon={Mail}
+            label={content.emailLabel}
+            content={
+              <Paragraph size="base" weight="medium" className="text-[#252B37]">
+                <a href={`mailto:${contact.email}`} className="hover:text-[#F3651B] transition-colors break-all">
+                  {contact.email}
                 </a>
               </Paragraph>
             }

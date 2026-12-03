@@ -12,10 +12,11 @@ import { useTracking } from "@/components/providers/tracking";
 import { hasTrackingCodes, readConsent, subscribeConsent } from "@/lib/tracking";
 import type { PopupsContent } from "@/content/pages/popups";
 import { ModalShell } from "./modal-shell";
+import { showsOn } from "@/lib/page-match";
 
 // Series A pop-up (Pages → Pop-ups → Series A). Opens by itself once per visit,
-// a few seconds after someone arrives, and never over the cookie banner or on
-// the Investors page.
+// a few seconds after someone arrives, only on the pages listed in "Show On Pages",
+// and never over the cookie banner or on the Investors page.
 
 export type CurrentRound = { name: string; items: { label: string; value: string }[] } | null;
 
@@ -46,6 +47,7 @@ export function InvestorModal({ content, round, investorsPath }: { content: Popu
   useEffect(() => {
     if (!content.show || !consentReady) return;
     if (pathname === investorsPath || pathname?.startsWith("/website")) return;
+    if (!showsOn(content.showOnPages, pathname ?? "/")) return;
     // The site's own preview (Pages → Pop-ups) opens it from the switcher instead
     if (new URLSearchParams(window.location.search).has("kr-popup")) return;
     try {
@@ -63,7 +65,7 @@ export function InvestorModal({ content, round, investorsPath }: { content: Popu
       }
     }, Math.max(0, Number(content.delaySeconds) || 0) * 1000);
     return () => clearTimeout(timer);
-  }, [content.show, content.delaySeconds, consentReady, pathname, investorsPath, id, openModal]);
+  }, [content.show, content.showOnPages, content.delaySeconds, consentReady, pathname, investorsPath, id, openModal]);
 
   const close = useCallback(() => closeModal(), [closeModal]);
   const cta = { ...content.primaryButton, link: content.primaryButton.link === "/investors" ? investorsPath : content.primaryButton.link };

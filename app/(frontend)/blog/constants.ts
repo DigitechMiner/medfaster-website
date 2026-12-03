@@ -9,6 +9,12 @@ export interface BlogPost {
   publishedDate?: string;
   excerpt: string;
   image: string;
+  // Cover image description from the media library
+  imageAlt?: string;
+  // Shorter title for search results (Blog Posts → SEO title)
+  seoTitle?: string;
+  // ISO date of the last edit, for structured data
+  updatedAt?: string;
   tags: string[];
   featured?: boolean;
   // Estimated reading time in minutes

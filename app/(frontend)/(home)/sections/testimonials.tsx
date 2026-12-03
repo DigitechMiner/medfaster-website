@@ -81,7 +81,7 @@ export default function TestimonialsSection({
                 <div className="flex items-center gap-4">
                   <InitialsAvatar name={testimonial.name} size="md" />
                   <div>
-                    <Heading as="h4" size="xs" className="text-[#252B37]">
+                    <Heading as="h3" size="xs" className="text-[#252B37]">
                       {testimonial.name}
                     </Heading>
                     <Paragraph size="sm" className="text-[#717680]">{testimonial.role}</Paragraph>

@@ -26,6 +26,8 @@ import * as migration_20261202_162652_page_headers from './20261202_162652_page_
 import * as migration_20261203_155314_candidate_web_link from './20261203_155314_candidate_web_link';
 import * as migration_20261203_180712_announcement_show_on_pages from './20261203_180712_announcement_show_on_pages';
 import * as migration_20261203_190206_legal_notices from './20261203_190206_legal_notices';
+import * as migration_20261203_194856_review_fixes from './20261203_194856_review_fixes';
+import * as migration_20261203_195500_review_content_fixes from './20261203_195500_review_content_fixes';
 
 export const migrations = [
   {
@@ -166,6 +168,16 @@ export const migrations = [
   {
     up: migration_20261203_190206_legal_notices.up,
     down: migration_20261203_190206_legal_notices.down,
-    name: '20261203_190206_legal_notices'
+    name: '20261203_190206_legal_notices',
+  },
+  {
+    up: migration_20261203_194856_review_fixes.up,
+    down: migration_20261203_194856_review_fixes.down,
+    name: '20261203_194856_review_fixes',
+  },
+  {
+    up: migration_20261203_195500_review_content_fixes.up,
+    down: migration_20261203_195500_review_content_fixes.down,
+    name: '20261203_195500_review_content_fixes',
   },
 ];

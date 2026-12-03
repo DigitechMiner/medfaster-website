@@ -6,6 +6,7 @@ import Header from "@/components/global/header";
 import { Footer } from "@/components/global/footer";
 import { Screen } from "@/components/global/screen";
 import { JsonLd } from "@/components/global/json-ld";
+import { breadcrumbList } from "@/lib/seo/structured-data";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Paragraph } from "@/components/ui/paragraph";
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlogPost(slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Blog | KeRaeva`,
+    // A short SEO title (Blog Posts → SEO title) keeps Google from cutting it off
+    title: post.seoTitle ? `${post.seoTitle} | KeRaeva` : `${post.title} | Blog | KeRaeva`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -79,12 +81,15 @@ export default async function BlogPostPage({ params }: Props) {
           headline: post.title,
           description: post.excerpt,
           datePublished: post.publishedDate,
-          author: { "@type": "Organization", name: post.author },
+          ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+          // A named writer is a person; "KeRaeva Team" stays the organization
+          author: /keraeva/i.test(post.author) ? { "@type": "Organization", name: post.author, url: SITE_URL } : { "@type": "Person", name: post.author },
           publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           mainEntityOfPage: url,
           ...(post.image ? { image: post.image } : {}),
         }}
       />
+      <JsonLd data={breadcrumbList([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
       <ReadingProgress targetId="article-body" />
 
       <Header>
@@ -128,7 +133,7 @@ export default async function BlogPostPage({ params }: Props) {
         <article>
           {post.image && (
             <div className="relative mx-auto max-w-6xl aspect-[1200/630] overflow-hidden rounded-2xl lg:rounded-3xl bg-[#F9FAFB]">
-              <Image src={post.image} alt="" fill priority sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover" />
+              <Image src={post.image} alt={post.imageAlt ?? ""} fill priority sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover" />
             </div>
           )}
 

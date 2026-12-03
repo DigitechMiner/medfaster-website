@@ -3,8 +3,8 @@
 // The openings themselves are under Content → Job Openings.
 export const CAREERS_DEFAULTS = {
   seo: {
-    title: "Careers | KeRaeva",
-    description: "Explore careers at KeRaeva and help build the AI-powered healthcare workforce platform for Canada.",
+    title: "Careers at KeRaeva | Healthcare Tech Jobs in Canada",
+    description: "Explore careers at KeRaeva and help build the AI-powered healthcare workforce platform for Canada. See open roles and how to apply.",
   },
   // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
@@ -12,13 +12,14 @@ export const CAREERS_DEFAULTS = {
     parentLabel: "About KeRaeva",
     breadcrumb: "Careers",
     eyebrow: "Join the Team",
-    intro: "Help us build better healthcare staffing across Canada. See our open roles below.",
+    intro: "Jobs at KeRaeva: help us build better healthcare staffing across Canada. Looking for nursing or healthcare shifts instead? Find them in the KeRaeva app.",
     linksHeading: "Quick links",
     links: [
       { label: "About KeRaeva", link: "/about" },
       { label: "Meet Our Team", link: "/our-team" },
       { label: "Contact Us", link: "/contact-us" },
       { label: "Read Our Blog", link: "/blog" },
+      { label: "Find Healthcare Jobs", link: "/medical-professionals" },
     ],
   },
   noOpenings: {

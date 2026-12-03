@@ -2,7 +2,7 @@
 // edited in the admin panel (Pages → Blog). Articles are under Content → Blog Posts.
 export const BLOG_DEFAULTS = {
   seo: {
-    title: "Blog | KeRaeva",
+    title: "Healthcare Hiring & Career Insights Blog | KeRaeva",
     description: "News and insights from KeRaeva on healthcare hiring, staffing and the healthcare workforce in Canada.",
   },
   // Title area at the top of the page. {count} and {date} are filled in automatically.

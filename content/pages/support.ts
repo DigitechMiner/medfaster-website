@@ -3,7 +3,7 @@
 // Content → FAQs; the phone number, email and location are in Site Settings.
 export const SUPPORT_DEFAULTS = {
   seo: {
-    title: "Support | KeRaeva",
+    title: "Help & Support: App & Recruiter Platform | KeRaeva",
     description:
       "Get help with the KeRaeva app or recruiter platform: accounts, verification, jobs, shifts, check-in, payments and AI interviews.",
   },

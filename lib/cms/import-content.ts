@@ -192,7 +192,8 @@ export async function importWebsiteContent(payload: Payload, { force = false, or
     ORG_TESTIMONIALS.forEach((t) => add("organizations", t));
     let order = 0;
     for (const entry of byQuote.values()) {
-      await payload.create({ collection: "testimonials", overrideAccess: true, data: { ...entry, active: true, order: order++ } });
+      // Sample quotes: imported hidden, so only real, permission-backed quotes are switched on
+      await payload.create({ collection: "testimonials", overrideAccess: true, data: { ...entry, active: false, order: order++ } });
     }
     result.imported.push(`testimonials (${byQuote.size})`);
   } else result.skipped.push("testimonials");

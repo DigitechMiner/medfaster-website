@@ -8,6 +8,11 @@ function isPlain(value: unknown): value is Plain {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
+export function mediaAlt(value: unknown): string | undefined {
+  if (isPlain(value) && typeof value.alt === "string" && value.alt.trim()) return value.alt.trim();
+  return undefined;
+}
+
 export function mediaUrl(value: unknown): string | undefined {
   if (isPlain(value) && typeof value.url === "string" && value.url) return value.url;
   return undefined;

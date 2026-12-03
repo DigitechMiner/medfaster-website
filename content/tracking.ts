@@ -8,6 +8,12 @@ export const TRACKING_DEFAULTS = {
     googleAnalyticsPropertyId: "",
     metaPixelId: "",
   },
+  // Proves to Google and Bing that the site is yours, so it can be added to
+  // Search Console / Webmaster Tools (search traffic, indexing errors, sitemap)
+  siteVerification: {
+    googleSiteVerification: "",
+    bingSiteVerification: "",
+  },
   // Shown when any tracking code is turned on
   cookieBanner: {
     message:

@@ -111,7 +111,7 @@ export default function HeroSection({ content }: { content: (typeof PROFESSIONAL
 
             {/* Total Flexibility & Control Box */}
             <div className="md:flex-[1] bg-[#F3651B] rounded-lg p-4 text-white flex flex-col justify-center">
-              <Heading as="h3" size="xs" className="text-white mb-2">
+              <Heading as="h2" size="xs" className="text-white mb-2">
                 {content.flexibilityHeading}
               </Heading>
               <Paragraph className="text-white leading-relaxed">{content.flexibilityBody}</Paragraph>
@@ -133,7 +133,7 @@ export default function HeroSection({ content }: { content: (typeof PROFESSIONAL
 
             {/* Direct & Verified Opportunities Box - Second on mobile, First on desktop */}
             <div className="order-2 md:order-1 md:flex-[1] bg-[#F3651B] rounded-lg p-4 text-white flex flex-col justify-center">
-              <Heading as="h3" size="xs" className="text-white mb-2">
+              <Heading as="h2" size="xs" className="text-white mb-2">
                 {content.opportunitiesHeading}
               </Heading>
               <Paragraph className="text-white leading-relaxed">{content.opportunitiesBody}</Paragraph>

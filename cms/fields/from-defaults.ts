@@ -72,11 +72,34 @@ const TRACKING_IDS: Record<string, { label: string; pattern: RegExp; error: stri
     error: "Enter only the Property ID number.",
     help: "From Google Analytics → Admin → Property details (a number such as 412345678). Used to show Google numbers on the admin Analytics page.",
   },
+  googleSiteVerification: {
+    label: "Google Search Console Verification Code",
+    pattern: /^[A-Za-z0-9_-]{10,100}$/,
+    error: "Enter only the code from the content=\"...\" part of Google's meta tag.",
+    help: "Google Search Console → Add property → URL prefix → HTML tag. Paste only the code inside content=\"...\". Leave empty if the domain is verified another way.",
+  },
+  bingSiteVerification: {
+    label: "Bing Webmaster Tools Verification Code",
+    pattern: /^[A-Za-z0-9_-]{10,100}$/,
+    error: "Enter only the code from the content=\"...\" part of Bing's meta tag.",
+    help: "Bing Webmaster Tools → Add site → HTML meta tag. Paste only the code inside content=\"...\".",
+  },
   metaPixelId: {
     label: "Meta Pixel ID",
     pattern: /^\d{10,20}$/,
     error: "Enter only the Pixel ID number (digits), not the whole code snippet.",
     help: "From Meta Events Manager → Data sources → your Pixel (the 15–16 digit number). Records page views and form sign-ups. Leave empty to turn the Pixel off.",
+  },
+};
+
+// Search engine and AI settings (Site Settings → SEO, Tracking & Analytics)
+const FIELD_HELP: Record<string, { label?: string; help: string }> = {
+  organizationDescription: {
+    help: "One or two sentences about KeRaeva for search engines (Google's company details). Facts only: no ratings, prices or statistics.",
+  },
+  aiSummary: {
+    label: "AI Assistant Summary (llms.txt)",
+    help: "Plain-text summary served at keraeva.com/llms.txt, read by AI assistants such as ChatGPT, Perplexity and Claude. Use # for headings and \"- [Page](https://keraeva.com/page): note\" for links. Facts only.",
   },
 };
 
@@ -159,7 +182,7 @@ function stringField(key: string, value: string, path: string): Field {
       defaultValue: "",
       admin: {
         description:
-          "Page addresses where this message appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.",
+          "Page addresses where this appears, separated by commas, e.g. /investors, /investors-deck. A page also covers the pages under it (/careers covers every job). Leave empty to show it on every page.",
       },
     };
   }
@@ -171,6 +194,15 @@ function stringField(key: string, value: string, path: string): Field {
       defaultValue: value,
       admin: { description: key === "link" ? CTA_LINK_HELP : "Full URL including https://. Leave empty to hide." },
     };
+  }
+  if (FIELD_HELP[key]) {
+    return {
+      name: key,
+      label: FIELD_HELP[key].label ?? humanize(key),
+      type: value.length > 90 || value.includes("\n") ? "textarea" : "text",
+      defaultValue: value,
+      admin: { description: FIELD_HELP[key].help },
+    } as Field;
   }
   const long = value.length > 90 || value.includes("\n");
   const description = /Placeholder$/.test(key)

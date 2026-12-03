@@ -8,7 +8,8 @@ export function AccentText({ text, accentClassName }: { text: string; accentClas
     <>
       {lines.map((line, lineIndex) => (
         <Fragment key={lineIndex}>
-          {lineIndex > 0 && <br />}
+          {/* The space keeps words apart for search engines and screen readers; it doesn't show */}
+          {lineIndex > 0 && <>{" "}<br /></>}
           {line.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
             part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
               <span key={partIndex} className={cn("text-[#F3651B]", accentClassName)}>

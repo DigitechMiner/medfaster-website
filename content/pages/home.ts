@@ -41,7 +41,7 @@ export const HOME_DEFAULTS = {
       "When a facility needs cover fast, KeRaeva matches the shift to verified professionals who are available nearby, and they respond from their phone.",
     ],
     steps: [
-      { icon: "Siren", title: "Urgent Need", description: "A facility needs cover for a shift that starts soon." },
+      { icon: "Zap", title: "Urgent Need", description: "A facility needs cover for a shift that starts soon." },
       { icon: "BrainCircuit", title: "KeRaeva Matching", description: "The shift is matched to professionals by role, availability and location." },
       { icon: "UserCheck", title: "Available Professional", description: "Matched professionals see the details and respond from their phone." },
       { icon: "CalendarCheck", title: "Shift Filled", description: "Once a professional accepts, the facility knows the shift is covered." },
@@ -75,7 +75,7 @@ export const HOME_DEFAULTS = {
         description: "Every completed interview produces a scorecard with category scores, a summary and a full transcript recruiters can review.",
       },
       {
-        icon: "CalendarCheck",
+        icon: "CalendarClock",
         title: "Availability-Aware Staffing",
         description: "Professionals choose when they're available, so urgent shifts reach people nearby who can actually work.",
       },
@@ -110,7 +110,7 @@ export const HOME_DEFAULTS = {
         ],
       },
     ],
-    image: "/images/ui/verified-card.webp",
+    image: "/images/ui/verified-card-sample.webp",
     imageAlt: "Sample verified AI interview scorecard on a KeRaeva professional profile",
   },
   ecosystem: {
