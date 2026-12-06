@@ -51,7 +51,7 @@ export function HeroSection({ content }: { content: Content["hero"] }) {
 
 // Hired Section
 export function HiredSection({ content }: { content: Content["hiring"] }) {
-  return <GetHiredSection content={content} imageHeight="h-[300px] lg:h-[700px]" />;
+  return <GetHiredSection content={content} imageHeight="lg:h-[700px]" />;
 }
 
 // One Dashboard Section

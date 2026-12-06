@@ -19,7 +19,7 @@ export type StepsBandContent = {
   cta: { label: string; link: string };
 };
 
-export default function GetHiredSection({ content, imageHeight = "h-[400px] lg:h-[500px]" }: { content: StepsBandContent; imageHeight?: string }) {
+export default function GetHiredSection({ content, imageHeight = "lg:h-[500px]" }: { content: StepsBandContent; imageHeight?: string }) {
   return (
     <Section
       backgroundColor="bg-[#F3651B]"
@@ -44,18 +44,17 @@ export default function GetHiredSection({ content, imageHeight = "h-[400px] lg:h
           </ResponsiveParagraph>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-left">
-          {/* Left Side - Image */}
-          <div className="order-2 lg:order-1">
-            <div className={`relative ${imageHeight}`}>
-              <Image
-                src={content.image}
-                alt={stripAccents(content.imageAlt)}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain"
-              />
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[auto_minmax(0,1fr)] gap-8 xl:gap-16 items-center">
+          {/* Left Side - Image: sized by the photo itself, lined up with the heading */}
+          <div className="order-2 lg:order-1 flex justify-center lg:justify-start">
+            <Image
+              src={content.image}
+              alt={stripAccents(content.imageAlt)}
+              width={1200}
+              height={1000}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className={`w-full h-auto lg:w-auto lg:max-w-full ${imageHeight} object-contain`}
+            />
           </div>
 
           {/* Right Side - Steps */}
