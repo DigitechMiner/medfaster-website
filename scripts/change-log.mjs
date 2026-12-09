@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const FILE = "docs/CHANGE_LOG.md";
 const SINCE = "2026-10-07";
+// git reads a bare date as that day at the current time of day, so start at midnight
+const SINCE_ARG = `${SINCE} 00:00:00`;
 const REPO = "https://github.com/DigitechMiner/medfaster-website/commit/";
 const START = "<!-- change-history:start -->";
 const END = "<!-- change-history:end -->";
@@ -40,7 +42,7 @@ function pageOf(path) {
   return null;
 }
 
-const log = git("log", `--since=${SINCE}`, "--no-merges", "--date=format:%d %b %Y", "--format=@@%H|%h|%ad|%s", "--name-only");
+const log = git("log", `--since=${SINCE_ARG}`, "--no-merges", "--date=format:%d %b %Y", "--format=@@%H|%h|%ad|%s", "--name-only");
 const rows = log.split("@@").filter(Boolean).map((block) => {
   const [head, ...files] = block.trim().split("\n").filter(Boolean);
   const [hash, short, date, subject] = head.split("|");
