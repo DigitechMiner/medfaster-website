@@ -8,7 +8,8 @@ import { CustomButton } from "@/components/ui/custom-button";
 import { CtaButton } from "@/components/ui/cta-button";
 import { AccentText } from "@/components/ui/accent-text";
 import type { Cta } from "@/components/ui/cta-button";
-import { ArrowRight } from "lucide-react";
+import { Activity, ArrowRight, CalendarCheck, Check, CircleCheck, MapPin, Wallet, type LucideIcon } from "lucide-react";
+import { IconChip } from "@/components/ui/icon-chip";
 import { useModalStore } from "@/stores/modalStore";
 import { useSiteSettings } from "@/components/providers/site-settings";
 import { WORKFORCE_STEPS } from "@/utils/constant";
@@ -52,12 +53,14 @@ const COPY: Record<Audience, { heading: React.ReactNode; body: string }> = {
   },
 };
 
-// Decorative portraits around the sample payment card
-const PEOPLE = [
-  { src: "/images/hero/doctor.webp", position: "-right-6 sm:-right-10 md:-right-14 lg:-right-16 -top-6 sm:-top-10 md:-top-14 lg:-top-16" },
-  { src: "/images/hero/nurse.webp", position: "-right-6 sm:-right-10 md:-right-14 lg:-right-16 -bottom-6 sm:-bottom-10 md:-bottom-14 lg:-bottom-16" },
-  { src: "/images/team/girl-with-specs.webp", position: "-left-6 sm:-left-10 md:-left-14 lg:-left-16 -bottom-6 sm:-bottom-10 md:-bottom-14 lg:-bottom-16" },
-];
+// Step icons: the last step is the payment, the one before it the completed shift, and the
+// earlier ones run scheduled → check-in → in progress (works for any number of steps).
+const EARLY_STEP_ICONS: LucideIcon[] = [CalendarCheck, MapPin, Activity];
+function stepIcon(index: number, count: number): LucideIcon {
+  if (index === count - 1) return Wallet;
+  if (index === count - 2) return CircleCheck;
+  return EARLY_STEP_ICONS[Math.min(index, EARLY_STEP_ICONS.length - 1)];
+}
 
 export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftToPaymentSectionProps) {
   const openModal = useModalStore((state) => state.openModal);
@@ -80,21 +83,13 @@ export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftT
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-        {/* Left Content */}
-        <div className="p-4 md:p-8 lg:p-16 py-8 space-y-8">
-          {/* Logo */}
-          <div className="flex-shrink-0 w-56 md:w-64 lg:w-80 flex items-center">
-            <Image
-              src={branding.whiteLogo}
-              height={50}
-              width={300}
-              alt="KeRaeva"
-              objectFit="contain"
-            />
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center p-6 md:p-10 lg:p-16">
+        {/* Left: heading, text and button */}
+        <div className="space-y-6 md:space-y-8">
+          <div className="w-36 md:w-44">
+            <Image src={branding.whiteLogo} height={30} width={180} alt="KeRaeva" objectFit="contain" />
           </div>
 
-          {/* Heading */}
           <div className="space-y-4">
             <Heading as="h2" size="md" className="text-white">
               {copy.heading}
@@ -104,22 +99,6 @@ export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftT
             </ResponsiveParagraph>
           </div>
 
-          {/* Shift-to-payment steps */}
-          <ol className="space-y-3 max-w-md">
-            {steps.map((step, index) => (
-              <li
-                key={`${index}-${step}`}
-                className="flex items-center gap-3 border-b border-white/20 pb-3 last:border-b-0 text-white"
-              >
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-white text-[#C44408] text-sm font-semibold flex items-center justify-center">
-                  {index + 1}
-                </span>
-                <Paragraph className="text-white">{step}</Paragraph>
-              </li>
-            ))}
-          </ol>
-
-          {/* CTA Button */}
           {content ? (
             <CtaButton cta={content.cta} variant="inverse" size="lg" rightIcon={ArrowRight} />
           ) : audience === "professionals" ? (
@@ -127,54 +106,52 @@ export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftT
               Get the App
             </CustomButton>
           ) : (
-            <CustomButton
-              variant="inverse"
-              size="lg"
-              rightIcon={ArrowRight}
-              onClick={() => openModal("request-demo")}
-            >
+            <CustomButton variant="inverse" size="lg" rightIcon={ArrowRight} onClick={() => openModal("request-demo")}>
               Request a Demo
             </CustomButton>
           )}
         </div>
 
-        {/* Right Content - Sample payment card with professionals */}
-        <div className="relative flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-lg aspect-square overflow-visible flex items-center justify-center">
-            {/* Central White Circle */}
-            <div className="relative w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] md:w-[280px] md:h-[280px] lg:w-[300px] lg:h-[300px] bg-white rounded-full shadow-xl flex flex-col items-center justify-center">
+        {/* Right: one sample shift, followed from accepted to paid */}
+        <div className="w-full max-w-lg lg:ml-auto rounded-3xl bg-white p-5 md:p-7 shadow-2xl shadow-black/10">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-2">
               {/* Sample label: illustrative figures, not a real payment */}
-              <span className="mb-3 rounded-full bg-[#FEF0E7] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C44408]">
+              <span className="inline-block rounded-full bg-[#FEF0E7] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C44408]">
                 Sample
               </span>
-
-              {/* Amount */}
-              <ResponsiveParagraph size="lg" weight="bold" className="text-[#F3651B] mb-2">
-                {sample.amount}
-              </ResponsiveParagraph>
-
-              {/* Shift */}
-              <Paragraph size="sm" className="md:text-base text-[#252B37] mb-1 text-center">
+              <Paragraph weight="semibold" className="text-[#181D27] md:text-lg">
                 {sample.shift}
               </Paragraph>
-
-              {/* Status */}
-              <Paragraph size="xs" className="md:text-sm text-[#717680]">
-                {sample.status}
-              </Paragraph>
-
-              {PEOPLE.map((person) => (
-                <div
-                  key={person.src}
-                  className={`absolute ${person.position} w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded-full bg-white overflow-hidden shadow-xl`}
-                >
-                  <div className="absolute inset-0">
-                    <Image src={person.src} alt="" fill sizes="160px" className="object-cover p-2" />
-                  </div>
-                </div>
-              ))}
+            </div>
+            <div className="text-right space-y-1">
+              <p className="text-3xl md:text-4xl font-bold leading-none text-[#F3651B]">{sample.amount}</p>
+              {sample.status ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF3] px-2.5 py-0.5 text-xs font-semibold text-[#067647]">
+                  <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  {sample.status}
+                </span>
+              ) : null}
             </div>
           </div>
+
+          <div className="my-5 h-px bg-[#E9EAEB]" />
+
+          <ol className="relative">
+            {steps.map((step, index) => {
+              const Icon = stepIcon(index, steps.length);
+              const last = index === steps.length - 1;
+              return (
+                <li key={`${index}-${step}`} className="relative flex items-center gap-4 pb-5 last:pb-0">
+                  {/* Line linking each step to the next */}
+                  {!last ? <span className="absolute left-5 top-10 bottom-0 w-px bg-[#FCD3B0]" aria-hidden="true" /> : null}
+                  <IconChip icon={Icon} variant={last ? "solid" : "light"} size="sm" />
+                  <Paragraph className="flex-1 text-[#252B37]">{step}</Paragraph>
+                  <CircleCheck className="size-5 flex-shrink-0 text-[#079455]" strokeWidth={2} aria-hidden="true" />
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </Section>
