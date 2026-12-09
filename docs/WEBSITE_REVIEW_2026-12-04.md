@@ -150,7 +150,7 @@ Read from the live site and its public admin data after the follow-up deploy. No
 | R8 | Blog author | All 6 posts by "KeRaeva Team"; no author role set | At least one named author with role and bio |
 | R9 | Founding date | ✅ April 2025 (`2025-04`) | Done |
 | R10 | Organizations photo | The original stock photo | A real or commissioned photo is uploaded |
-| R21 | App screenshots | ✅ Hero, Job Marketplace, Shifts & Check-In and "career on the go" show the new design. ⏳ Map View, Wallet and Document Verification still show the old placeholder data. | The last 3 images are replaced |
+| R21 | App screenshots | ✅ Hero, Job Marketplace, Shifts & Check-In and "career on the go" show the new design. ✅ Map View shows the new design (9 Dec). ⏳ Wallet and Document Verification are designed in Figma; their website images are still the old ones. | The last 3 images are replaced |
 | R14 | Blog | 6 live; 29 more scheduled, one a day until 1 Jan 2027 | ✅ Covered to 1 Jan 2027; plan the next batch after that |
 
 **Suggested order for the founders (most value first):**
