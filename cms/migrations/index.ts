@@ -42,6 +42,7 @@ import * as migration_20261209_123000_ios_smart_features from './20261209_123000
 import * as migration_20261209_124000_about_purpose from './20261209_124000_about_purpose';
 import * as migration_20261209_125000_director_bios from './20261209_125000_director_bios';
 import * as migration_20261209_130000_rutvij_photo from './20261209_130000_rutvij_photo';
+import * as migration_20261209_140000_rutvij_photo_crop from './20261209_140000_rutvij_photo_crop';
 
 export const migrations = [
   {
@@ -263,5 +264,10 @@ export const migrations = [
     up: migration_20261209_130000_rutvij_photo.up,
     down: migration_20261209_130000_rutvij_photo.down,
     name: '20261209_130000_rutvij_photo',
+  },
+  {
+    up: migration_20261209_140000_rutvij_photo_crop.up,
+    down: migration_20261209_140000_rutvij_photo_crop.down,
+    name: '20261209_140000_rutvij_photo_crop',
   },
 ];

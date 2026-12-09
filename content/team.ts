@@ -10,7 +10,7 @@ export const TEAM: {
 }[] = [
   { name: "Kewal Mangukia", role: "CEO & Founder", category: "board", image: "/images/team/kewal.webp", showOnAbout: true,
     bio: "Kewal founded KeRaeva to make sure care is never delayed by staffing. As CEO, Kewal leads the company's strategy, its partnerships with healthcare organizations and its growth across Canada.\n- Company strategy and vision\n- Healthcare partnerships\n- Growth and fundraising" },
-  { name: "Rutvij Patel", role: "CTO & Director", category: "board", image: "/images/team/rutvij-v2.webp", showOnAbout: true,
+  { name: "Rutvij Patel", role: "CTO & Director", category: "board", image: "/images/team/rutvij-v3.webp", showOnAbout: true,
     bio: "As CTO, Rutvij leads KeRaeva's technology: the hiring and staffing platform, the AI interview and scorecard engine, and the Android and iOS apps. As a director, Rutvij also helps shape the company's product roadmap.\n- Platform and AI\n- Android and iOS apps\n- Security and data" },
   { name: "Yash Prajapati", role: "BDE", category: "marketing", image: null, showOnAbout: false },
   { name: "Kevin Parmar", role: "Lead Fullstack Developer", category: "dev", image: "/images/team/kevin.webp", showOnAbout: false },

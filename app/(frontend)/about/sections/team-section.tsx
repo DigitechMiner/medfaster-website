@@ -59,9 +59,9 @@ export function TeamSection({ content, members }: { content: AboutContent["team"
               key={member.id}
               className={`grid grid-cols-1 ${flip ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"} gap-6 lg:gap-12 items-center rounded-3xl border border-gray-200 p-4 md:p-6 lg:p-8`}
             >
-              <div className={`relative w-full aspect-[4/5] max-h-[520px] rounded-2xl overflow-hidden bg-gray-100 ${flip ? "md:order-2" : ""}`}>
+              <div className={`relative w-full max-w-[420px] mx-auto aspect-[4/5] rounded-2xl overflow-hidden bg-gray-100 ${flip ? "md:order-2 md:mr-0" : "md:ml-0"}`}>
                 {member.image ? (
-                  <Image src={member.image} alt={member.name} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover object-top" />
+                  <Image src={member.image} alt={member.name} fill sizes="(max-width: 768px) 100vw, 420px" className="object-cover object-top" />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-[#F3651B]" aria-hidden="true">
                     <span className="text-white text-7xl font-medium tracking-wide">{initialsOf(member.name)}</span>
