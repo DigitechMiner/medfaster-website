@@ -122,3 +122,33 @@ export async function updateOldAppScreenshotCovers(payload: Payload): Promise<st
   }
   return done;
 }
+
+// iOS launch (9 December 2026): the launch post said iOS was coming soon. Swap that
+// sentence in the live post's text, only where it still reads as originally written.
+const IOS_SENTENCE: [from: string, to: string] = [
+  "The KeRaeva app is live on Android through Google Play, with iOS coming soon.",
+  "The KeRaeva app is live on Android through Google Play and on iPhone through the App Store.",
+];
+
+export async function updateIosLaunchPostText(payload: Payload): Promise<string[]> {
+  const slug = "what-healthcare-professionals-want-from-a-job-app";
+  const result = await payload.find({ collection: "posts", where: { slug: { equals: slug } }, depth: 0, limit: 1, overrideAccess: true });
+  const doc = result.docs[0];
+  if (!doc?.content) return [];
+  let changed = false;
+  const walk = (node: unknown): unknown => {
+    if (Array.isArray(node)) return node.map(walk);
+    if (!node || typeof node !== "object") return node;
+    const copy: Record<string, unknown> = { ...(node as Record<string, unknown>) };
+    if (copy.type === "text" && typeof copy.text === "string" && copy.text.includes(IOS_SENTENCE[0])) {
+      copy.text = copy.text.replace(IOS_SENTENCE[0], IOS_SENTENCE[1]);
+      changed = true;
+    }
+    for (const key of Object.keys(copy)) if (key !== "text") copy[key] = walk(copy[key]);
+    return copy;
+  };
+  const content = walk(doc.content);
+  if (!changed) return [];
+  await payload.update({ collection: "posts", id: doc.id, data: { content: content as never }, depth: 0, overrideAccess: true });
+  return [slug];
+}

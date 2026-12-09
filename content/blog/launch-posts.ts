@@ -165,7 +165,7 @@ export const LAUNCH_POSTS: LaunchPost[] = [
         ],
       },
       { h2: "Try KeRaeva" },
-      { p: "The KeRaeva app is live on Android through Google Play, with iOS coming soon. Download it to find jobs and shifts across Canada, apply in a few taps and keep everything, from your applications to your earnings, in one place." },
+      { p: "The KeRaeva app is live on Android through Google Play and on iPhone through the App Store. Download it to find jobs and shifts across Canada, apply in a few taps and keep everything, from your applications to your earnings, in one place." },
     ],
   },
   {
