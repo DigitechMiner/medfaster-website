@@ -601,3 +601,55 @@ export async function applyIosSmartFeatureFixes(payload: Payload): Promise<strin
   await applyGlobalFixes(payload, IOS_SMART_FEATURE_FIXES, done);
   return done;
 }
+
+// About page, 9 December 2026: fuller mission and vision text (a statement plus
+// "- " point lines, shown as a checklist) and a CTA that fits the section
+// ("Learn More" pointed at the Organizations page).
+export const ABOUT_PURPOSE_FIXES: Record<string, GlobalFixes> = {
+  "page-about": {
+    texts: [
+      [
+        "We aim to reduce staffing shortages and help healthcare organizations and professionals work together faster and more reliably.",
+        "Care should never wait on staffing. We help Canadian healthcare organizations find verified, ready-to-work professionals quickly, and give professionals a simpler way to find good-fit work, show their credentials and get paid.\n- Fill urgent and planned shifts faster with AI-powered matching\n- Review licences and credentials before anyone is hired\n- Keep shifts, check-ins and payments in one transparent place",
+      ],
+      [
+        "To become the world's most trusted digital healthcare ecosystem\u2014a future where no patient waits, no hospital runs short-staffed, and every medical professional works at their full potential.",
+        "To become the world's most trusted digital healthcare ecosystem, starting in Canada: a future where no patient waits, no hospital runs short-staffed, and every medical professional works at their full potential.\n- Healthcare teams that can fill a gap the same day it opens\n- Professionals who choose flexible work that fits their lives\n- Organizations that hire with confidence, backed by verified profiles",
+      ],
+    ],
+    items: [{ match: { label: "Learn More", link: "/medical-organizations" }, set: { label: "Join Our Mission", link: "/careers" } }],
+  },
+};
+
+export async function applyAboutPurposeFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, ABOUT_PURPOSE_FIXES, done);
+  return done;
+}
+
+// About page, 9 December 2026: the two directors get a short, role-based bio
+// (statement + "- " focus lines) so the About page can show a profile for each.
+// Only an empty bio is filled; anything an editor wrote stays.
+export const DIRECTOR_BIOS: { name: string; bio: string }[] = [
+  {
+    name: "Kewal Mangukia",
+    bio: "Kewal founded KeRaeva to make sure care is never delayed by staffing. As CEO, Kewal leads the company's strategy, its partnerships with healthcare organizations and its growth across Canada.\n- Company strategy and vision\n- Healthcare partnerships\n- Growth and fundraising",
+  },
+  {
+    name: "Rutvij Patel",
+    bio: "As CTO, Rutvij leads KeRaeva's technology: the hiring and staffing platform, the AI interview and scorecard engine, and the Android and iOS apps. As a director, Rutvij also helps shape the company's product roadmap.\n- Platform and AI\n- Android and iOS apps\n- Security and data",
+  },
+];
+
+export async function applyDirectorBios(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  for (const { name, bio } of DIRECTOR_BIOS) {
+    const found = await payload.find({ collection: "team-members", where: { name: { equals: name } }, limit: 1, overrideAccess: true });
+    const doc = found.docs[0];
+    if (doc && !doc.bio) {
+      await payload.update({ collection: "team-members", id: doc.id, data: { bio }, overrideAccess: true });
+      done.push(name);
+    }
+  }
+  return done;
+}

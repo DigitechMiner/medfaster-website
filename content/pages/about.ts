@@ -81,16 +81,17 @@ export const ABOUT_DEFAULTS = {
       {
         icon: "Stethoscope",
         title: "Our Mission",
-        description: "We aim to reduce staffing shortages and help healthcare organizations and professionals work together faster and more reliably.",
+        description:
+          "Care should never wait on staffing. We help Canadian healthcare organizations find verified, ready-to-work professionals quickly, and give professionals a simpler way to find good-fit work, show their credentials and get paid.\n- Fill urgent and planned shifts faster with AI-powered matching\n- Review licences and credentials before anyone is hired\n- Keep shifts, check-ins and payments in one transparent place",
       },
       {
         icon: "Globe",
         title: "Our Vision",
         description:
-          "To become the world's most trusted digital healthcare ecosystem—a future where no patient waits, no hospital runs short-staffed, and every medical professional works at their full potential.",
+          "To become the world's most trusted digital healthcare ecosystem, starting in Canada: a future where no patient waits, no hospital runs short-staffed, and every medical professional works at their full potential.\n- Healthcare teams that can fill a gap the same day it opens\n- Professionals who choose flexible work that fits their lives\n- Organizations that hire with confidence, backed by verified profiles",
       },
     ],
-    cta: { label: "Learn More", link: "/medical-organizations" },
+    cta: { label: "Join Our Mission", link: "/careers" },
   },
   whyKeRaeva: {
     show: true,

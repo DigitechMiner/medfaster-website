@@ -41,7 +41,6 @@ export function TeamGrid({ members, filters }: { members: TeamMember[]; filters:
             id={Number(member.id)}
             name={member.name}
             role={member.role}
-            bio={member.bio}
             image={member.image}
             social={{ linkedin: member.linkedin, twitter: member.twitter }}
           />

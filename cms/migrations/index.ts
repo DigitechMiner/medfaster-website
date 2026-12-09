@@ -39,6 +39,8 @@ import * as migration_20261209_120000_ios_launch_content from './20261209_120000
 import * as migration_20261209_121000_blog_cover_screenshot from './20261209_121000_blog_cover_screenshot';
 import * as migration_20261209_122000_ios_launch_post from './20261209_122000_ios_launch_post';
 import * as migration_20261209_123000_ios_smart_features from './20261209_123000_ios_smart_features';
+import * as migration_20261209_124000_about_purpose from './20261209_124000_about_purpose';
+import * as migration_20261209_125000_director_bios from './20261209_125000_director_bios';
 
 export const migrations = [
   {
@@ -245,5 +247,15 @@ export const migrations = [
     up: migration_20261209_123000_ios_smart_features.up,
     down: migration_20261209_123000_ios_smart_features.down,
     name: '20261209_123000_ios_smart_features',
+  },
+  {
+    up: migration_20261209_124000_about_purpose.up,
+    down: migration_20261209_124000_about_purpose.down,
+    name: '20261209_124000_about_purpose',
+  },
+  {
+    up: migration_20261209_125000_director_bios.up,
+    down: migration_20261209_125000_director_bios.down,
+    name: '20261209_125000_director_bios',
   },
 ];

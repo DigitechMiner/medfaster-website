@@ -80,8 +80,12 @@ export function TeamMemberCard({
                   </Paragraph>
                 </div>
 
-                {/* Arrow icon */}
-                <ArrowUpRight className="w-5 h-5 text-white flex-shrink-0 mt-1" strokeWidth={2.5} />
+                {/* Arrow icon: only when there is a profile to open */}
+                {isProfileUrl(social?.linkedin) && (
+                  <a href={social!.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}'s LinkedIn profile`} className="flex-shrink-0 mt-1">
+                    <ArrowUpRight className="w-5 h-5 text-white" strokeWidth={2.5} />
+                  </a>
+                )}
               </div>
 
               {/* Bio text */}
