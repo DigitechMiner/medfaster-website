@@ -20,7 +20,7 @@ export const LAUNCH_POSTS: LaunchPost[] = [
   {
     slug: "why-healthcare-hiring-feels-broken-in-canada",
     title: "Why Healthcare Hiring Feels Broken in Canada, and What Actually Helps",
-    excerpt: "Staff shortages, burnout and slow hiring are squeezing hospitals, clinics and care homes. Here's where the process breaks down and what a better system looks like.",
+    excerpt: "Shortages, burnout and slow hiring are squeezing hospitals, clinics and care homes. Where the hiring process breaks down and what a better system looks like.",
     publishedDate: "2026-11-17T12:00:00.000Z",
     tags: ["Healthcare staffing", "Hiring", "Canada"],
     featured: true,
@@ -103,7 +103,7 @@ export const LAUNCH_POSTS: LaunchPost[] = [
   {
     slug: "ai-interviews-and-scorecards-in-healthcare-hiring",
     title: "AI Interviews and Scorecards: Faster Screening Without Cutting Corners",
-    excerpt: "Screening every applicant by phone doesn't scale. Here's how AI interviews and scorecards help healthcare recruiters move faster while people stay in charge of the decisions.",
+    excerpt: "Screening every applicant by phone doesn't scale. How AI interviews and scorecards help healthcare recruiters move faster while people make the decisions.",
     publishedDate: "2026-11-24T12:00:00.000Z",
     tags: ["KeRaeva AI", "Recruiting", "Screening"],
     cover: { path: "/images/blog/ai-interviews.webp", alt: "A smiling doctor with a stethoscope" },
@@ -171,7 +171,7 @@ export const LAUNCH_POSTS: LaunchPost[] = [
   {
     slug: "staffing-agency-job-board-or-workforce-platform",
     title: "Agencies, Job Boards or a Workforce Platform? A Practical Guide for Healthcare Employers",
-    excerpt: "Every way of finding healthcare staff has trade-offs. Here's how staffing agencies, job boards and workforce platforms compare, and what to look for before you choose.",
+    excerpt: "Every way of finding healthcare staff has trade-offs. How agencies, job boards and workforce platforms compare, and what to check before you choose.",
     publishedDate: "2026-12-01T12:00:00.000Z",
     tags: ["Healthcare staffing", "Buying guide", "Workforce management"],
     cover: { path: "/images/blog/choosing-a-workforce-platform-v2.webp", alt: "Sample KeRaeva app screen showing a recommended Registered Nurse job" },

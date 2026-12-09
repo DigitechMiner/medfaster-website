@@ -10,12 +10,14 @@ import { InvestorsHero } from "./components/hero";
 import { WhyKeraeva } from "./components/why";
 import { InvestorContact } from "./components/contact";
 import { pagePath } from "@/lib/cms/page-addresses";
+import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
 
 // Text, round details and the pitch deck PDF come from the admin panel (Pages → Investors)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("investors");
   const canonical = await pagePath("investors");
-  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
+  const title = stripAccents(seo.title);
+  return { title, description: seo.description, alternates: { canonical }, openGraph: { ...BASE_OPEN_GRAPH, url: canonical, title, description: seo.description } };
 }
 
 export default async function InvestorsPage() {

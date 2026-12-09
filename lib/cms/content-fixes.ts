@@ -701,3 +701,36 @@ export async function applyRecruiterScreenshotFixes(payload: Payload): Promise<s
   await applyGlobalFixes(payload, RECRUITER_SCREENSHOT_FIXES, done);
   return done;
 }
+
+// SEO check, 9 December 2026: search results cut descriptions off at about 155
+// characters, so the longest page and blog descriptions are shortened. A blog
+// post's description is its excerpt (also shown on the blog cards). Only text
+// that still has its original value is changed.
+export const SEO_DESCRIPTION_FIXES: Record<string, GlobalFixes> = {
+  "page-home": { texts: [["Hire, verify and match healthcare professionals, fill urgent shifts and manage shifts and payments with KeRaeva, the AI-powered healthcare workforce platform for Canada.", "Hire, verify and match healthcare professionals, fill urgent shifts and track shifts to payment with KeRaeva, the AI-powered workforce platform for Canada."]] },
+  "page-organizations": { texts: [["Hire verified healthcare professionals, review AI interview scorecards and fill urgent shifts with KeRaeva, built for Canadian hospitals, clinics and care teams.", "Hire verified healthcare professionals, review AI interview scorecards and fill urgent shifts with KeRaeva, built for Canadian healthcare teams."]] },
+};
+
+export const POST_EXCERPT_FIXES: [slug: string, from: string, to: string][] = [
+  ["staffing-agency-vs-job-board-vs-in-house-pool", "Each way of finding healthcare staff has a place. Here's how agencies, job boards and an in-house pool on a workforce platform compare on speed, cost, control and familiarity.", "Each way of finding healthcare staff has a place. How agencies, job boards and an in-house pool on a workforce platform compare on speed, cost and control."],
+  ["staffing-agency-job-board-or-workforce-platform", "Every way of finding healthcare staff has trade-offs. Here's how staffing agencies, job boards and workforce platforms compare, and what to look for before you choose.", "Every way of finding healthcare staff has trade-offs. How agencies, job boards and workforce platforms compare, and what to check before you choose."],
+  ["ai-interviews-and-scorecards-in-healthcare-hiring", "Screening every applicant by phone doesn't scale. Here's how AI interviews and scorecards help healthcare recruiters move faster while people stay in charge of the decisions.", "Screening every applicant by phone doesn't scale. How AI interviews and scorecards help healthcare recruiters move faster while people make the decisions."],
+  ["why-healthcare-hiring-feels-broken-in-canada", "Staff shortages, burnout and slow hiring are squeezing hospitals, clinics and care homes. Here's where the process breaks down and what a better system looks like.", "Shortages, burnout and slow hiring are squeezing hospitals, clinics and care homes. Where the hiring process breaks down and what a better system looks like."],
+];
+
+export async function applySeoDescriptionFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, SEO_DESCRIPTION_FIXES, done);
+  for (const [postSlug, from, to] of POST_EXCERPT_FIXES) {
+    try {
+      const result = await payload.find({ collection: "posts", where: { slug: { equals: postSlug } }, depth: 0, limit: 1, overrideAccess: true });
+      const post = result.docs[0];
+      if (!post || post.excerpt !== from) continue;
+      await payload.update({ collection: "posts", id: post.id, data: { excerpt: to }, depth: 0, overrideAccess: true });
+      done.push(`excerpt ${postSlug}`);
+    } catch (error) {
+      payload.logger.error({ err: error, msg: `SEO fixes: post ${postSlug} was not updated` });
+    }
+  }
+  return done;
+}

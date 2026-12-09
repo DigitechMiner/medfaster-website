@@ -4,7 +4,7 @@ export const HOME_DEFAULTS = {
   seo: {
     title: "KeRaeva | AI-Powered Healthcare Workforce Platform in Canada",
     description:
-      "Hire, verify and match healthcare professionals, fill urgent shifts and manage shifts and payments with KeRaeva, the AI-powered healthcare workforce platform for Canada.",
+      "Hire, verify and match healthcare professionals, fill urgent shifts and track shifts to payment with KeRaeva, the AI-powered workforce platform for Canada.",
     shareTitle: "KeRaeva | Healthcare Workforce, Powered by Intelligence",
     shareDescription:
       "AI interviews, smart matching, urgent staffing, shifts and payments for healthcare organizations and professionals across Canada.",

@@ -1,4 +1,5 @@
 import type { ModalId } from "@/stores/modalStore";
+import type { AddressMoves } from "@/lib/page-addresses";
 
 // How a link typed in the admin panel behaves on the website
 export type ResolvedLink =
@@ -14,13 +15,22 @@ const MODAL_LINKS: Record<string, ModalId> = {
   "#request-demo": "request-demo",
 };
 
-export function resolveLink(link?: string | null): ResolvedLink {
+// An internal link to a built-in page whose address was changed in the admin
+// goes straight to the new address (keeping any #section or ?query), not through a redirect
+function followMove(href: string, moves?: AddressMoves) {
+  if (!moves || !href.startsWith("/")) return href;
+  const [, path, rest] = href.match(/^([^?#]*)(.*)$/) as RegExpMatchArray;
+  const moved = moves[path.replace(/\/+$/, "").toLowerCase() || "/"];
+  return moved ? moved + rest : href;
+}
+
+export function resolveLink(link?: string | null, moves?: AddressMoves): ResolvedLink {
   const value = (link || "").trim();
   if (!value) return { kind: "none" };
   if (MODAL_LINKS[value]) return { kind: "modal", modal: MODAL_LINKS[value] };
   if (value === "#start-hiring") return { kind: "recruiter" };
   if (/^(https?:|mailto:|tel:)/i.test(value)) return { kind: "external", href: value };
-  return { kind: "internal", href: value.startsWith("/") || value.startsWith("#") ? value : `/${value}` };
+  return { kind: "internal", href: followMove(value.startsWith("/") || value.startsWith("#") ? value : `/${value}`, moves) };
 }
 
 // Digits for tel: links, assuming North American numbers

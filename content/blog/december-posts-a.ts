@@ -53,7 +53,7 @@ export const POSTS_A: SeriesPost[] = [
   {
     slug: "staffing-agency-vs-job-board-vs-in-house-pool",
     title: "Staffing Agency, Job Board or In-House Pool: An Honest Comparison",
-    excerpt: "Each way of finding healthcare staff has a place. Here's how agencies, job boards and an in-house pool on a workforce platform compare on speed, cost, control and familiarity.",
+    excerpt: "Each way of finding healthcare staff has a place. How agencies, job boards and an in-house pool on a workforce platform compare on speed, cost and control.",
     tags: ["Comparison", "Healthcare staffing", "In-house pool"],
     cover: { eyebrow: "Comparison", line: "Agency, job board or in-house pool?", icon: "scale" },
     graphic: {

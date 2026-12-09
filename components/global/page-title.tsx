@@ -9,6 +9,7 @@ import { AccentText } from "@/components/ui/accent-text";
 import { resolveLink } from "@/lib/links";
 import { useModalStore } from "@/stores/modalStore";
 import { useSiteSettings } from "@/components/providers/site-settings";
+import { usePageMoves } from "@/components/providers/page-moves";
 
 export type Crumb = { label: string; href?: string };
 export type QuickLink = { label: string; link: string };
@@ -40,6 +41,7 @@ function QuickLinks({
 }) {
   const openModal = useModalStore((state) => state.openModal);
   const { apps, pages } = useSiteSettings();
+  const moves = usePageMoves();
   const row =
     "group flex w-full items-center justify-between gap-4 py-3.5 text-left text-base font-semibold text-white transition-colors hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
   const arrow = (
@@ -61,7 +63,7 @@ function QuickLinks({
         )}
         <ul className="mt-3 divide-y divide-white/20">
           {links.map((item) => {
-            const resolved = resolveLink(item.link);
+            const resolved = resolveLink(item.link, moves);
             if (resolved.kind === "none") return null;
             // Skip the Our Team page while it is turned off in Site Settings
             if (resolved.kind === "internal" && !pages.showOurTeamPage && /^\/our-team(\/|#|\?|$)/.test(resolved.href)) return null;

@@ -9,12 +9,14 @@ import { AccentText, stripAccents } from "@/components/ui/accent-text";
 import { getPageContent } from "@/lib/cms/content";
 import { PricingCards } from "./components/pricing-cards";
 import { pagePath } from "@/lib/cms/page-addresses";
+import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
 
 // Text and plans come from the admin panel (Pages → Pricing)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("pricing");
   const canonical = await pagePath("pricing");
-  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
+  const title = stripAccents(seo.title);
+  return { title, description: seo.description, alternates: { canonical }, openGraph: { ...BASE_OPEN_GRAPH, url: canonical, title, description: seo.description } };
 }
 
 export default async function SubscriptionsPage() {

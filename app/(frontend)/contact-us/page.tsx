@@ -9,12 +9,14 @@ import { getPageContent } from "@/lib/cms/content";
 import { ContactInfoSection } from "./components/info";
 import { ContactForm } from "./components/form";
 import { pagePath } from "@/lib/cms/page-addresses";
+import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
 
 // Text comes from the admin panel (Pages → Contact Us)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("contact");
   const canonical = await pagePath("contact");
-  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
+  const title = stripAccents(seo.title);
+  return { title, description: seo.description, alternates: { canonical }, openGraph: { ...BASE_OPEN_GRAPH, url: canonical, title, description: seo.description } };
 }
 
 export default async function ContactUsPage() {

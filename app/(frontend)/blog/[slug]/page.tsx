@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   return {
     // A short SEO title (Blog Posts → SEO title) keeps Google from cutting it off
-    title: post.seoTitle ? `${post.seoTitle} | KeRaeva` : `${post.title} | Blog | KeRaeva`,
+    title: post.seoTitle ? `${post.seoTitle} | KeRaeva` : `${post.title} | KeRaeva`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {

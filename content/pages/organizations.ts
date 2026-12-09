@@ -10,7 +10,7 @@ export const ORGANIZATIONS_DEFAULTS = {
   seo: {
     title: "Healthcare Staffing & AI Hiring Platform | KeRaeva",
     description:
-      "Hire verified healthcare professionals, review AI interview scorecards and fill urgent shifts with KeRaeva, built for Canadian hospitals, clinics and care teams.",
+      "Hire verified healthcare professionals, review AI interview scorecards and fill urgent shifts with KeRaeva, built for Canadian healthcare teams.",
     shareTitle: "KeRaeva for Healthcare Organizations",
     shareDescription: "AI-powered hiring, urgent staffing and shift management for Canadian healthcare organizations.",
   },

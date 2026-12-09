@@ -8,12 +8,14 @@ import { getPageContent } from "@/lib/cms/content";
 import { getTeam } from "@/lib/cms/team";
 import { AboutSections } from "./sections";
 import { pagePath } from "@/lib/cms/page-addresses";
+import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
 
 // Text, images and buttons come from the admin panel (Pages → About)
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getPageContent("about");
   const canonical = await pagePath("about");
-  return { title: stripAccents(seo.title), description: seo.description, alternates: { canonical } };
+  const title = stripAccents(seo.title);
+  return { title, description: seo.description, alternates: { canonical }, openGraph: { ...BASE_OPEN_GRAPH, url: canonical, title, description: seo.description } };
 }
 
 export default async function AboutUsPage() {
