@@ -4,7 +4,7 @@
 // sends their name and email.
 export const INVESTORS_DEFAULTS = {
   seo: {
-    title: "Investors | KeRaeva",
+    title: "Invest in KeRaeva | AI Healthcare Workforce Platform",
     description: "KeRaeva is raising. Download our pitch deck or talk to our team about investing in the AI-powered healthcare workforce platform for Canada.",
   },
   // Title area at the top of the page. Quick links show beside it on large screens.

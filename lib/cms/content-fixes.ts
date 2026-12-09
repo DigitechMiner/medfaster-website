@@ -734,3 +734,21 @@ export async function applySeoDescriptionFixes(payload: Payload): Promise<string
   }
   return done;
 }
+
+// SEO, 9 December 2026: the Investors page title ("Investors Deck | KeRaeva" in
+// the admin, "Investors | KeRaeva" by default) says what the page offers.
+// Agreed with the site owner; only those two exact titles are replaced.
+export const INVESTORS_TITLE_FIXES: Record<string, GlobalFixes> = {
+  "page-investors": {
+    texts: [
+      ["Investors Deck | KeRaeva", "Invest in KeRaeva | AI Healthcare Workforce Platform"],
+      ["Investors | KeRaeva", "Invest in KeRaeva | AI Healthcare Workforce Platform"],
+    ],
+  },
+};
+
+export async function applyInvestorsTitleFix(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, INVESTORS_TITLE_FIXES, done);
+  return done;
+}

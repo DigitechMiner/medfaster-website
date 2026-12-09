@@ -10,6 +10,8 @@ import { getPageContent } from "@/lib/cms/content";
 import { PricingCards } from "./components/pricing-cards";
 import { pagePath } from "@/lib/cms/page-addresses";
 import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
+import { JsonLd } from "@/components/global/json-ld";
+import { pageGraph } from "@/lib/seo/structured-data";
 
 // Text and plans come from the admin panel (Pages → Pricing)
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,9 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SubscriptionsPage() {
-  const content = await getPageContent("pricing");
+  const [content, path] = await Promise.all([getPageContent("pricing"), pagePath("pricing")]);
   return (
     <Screen>
+      <JsonLd data={pageGraph({ title: stripAccents(content.seo.title), description: content.seo.description, path, crumb: "Pricing" })} />
       <Header>
         {/* Hero */}
         <Section className="pt-2 md:pt-4 lg:pt-6 xl:pt-8 text-center">

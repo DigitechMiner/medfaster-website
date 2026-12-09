@@ -11,6 +11,8 @@ import { WhyKeraeva } from "./components/why";
 import { InvestorContact } from "./components/contact";
 import { pagePath } from "@/lib/cms/page-addresses";
 import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
+import { JsonLd } from "@/components/global/json-ld";
+import { pageGraph } from "@/lib/seo/structured-data";
 
 // Text, round details and the pitch deck PDF come from the admin panel (Pages → Investors)
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,13 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function InvestorsPage() {
-  const content = await getPageContent("investors");
+  const [content, path] = await Promise.all([getPageContent("investors"), pagePath("investors")]);
   // Only whether a deck exists reaches the browser; the file itself is private
   const { deckFile, ...deck } = content.deck;
   const hasDeck = Boolean(deckFile);
 
   return (
     <Screen>
+      <JsonLd data={pageGraph({ title: stripAccents(content.seo.title), description: content.seo.description, path, crumb: "Investors" })} />
       <Header>
         <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} eyebrow={content.pageHeader.eyebrow} intro={content.pageHeader.intro} linksHeading={content.pageHeader.linksHeading} links={content.pageHeader.links} />
       </Header>

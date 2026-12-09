@@ -17,6 +17,8 @@ import {
   PrinciplesSection,
 } from "./sections";
 import { pagePath } from "@/lib/cms/page-addresses";
+import { JsonLd } from "@/components/global/json-ld";
+import { pageGraph } from "@/lib/seo/structured-data";
 
 // Text, images and buttons come from the admin panel (Pages → KeRaeva AI)
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,10 +38,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function KeRaevaAIPage() {
-  const content = await getPageContent("keraevaAi");
+  const [content, path] = await Promise.all([getPageContent("keraevaAi"), pagePath("keraevaAi")]);
 
   return (
     <Screen>
+      <JsonLd data={pageGraph({ title: stripAccents(content.seo.title), description: content.seo.description, path, crumb: "KeRaeva AI" })} />
       <Header>
         <AIHero content={content.hero} />
       </Header>

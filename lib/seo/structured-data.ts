@@ -29,17 +29,71 @@ export function organizationNode(site: SiteSettings) {
   };
 }
 
-/** Home › … › current page. Each item is a label and a site path. */
-export function breadcrumbList(items: { name: string; path: string }[]) {
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const pageUrl = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
+
+type Crumb = { name: string; path: string };
+
+function breadcrumbNode(items: Crumb[]) {
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+      item: pageUrl(item.path),
     })),
+  };
+}
+
+/**
+ * One page of the site (WebPage, AboutPage, ContactPage, CollectionPage) with
+ * its breadcrumb trail, linked to the KeRaeva website and organization.
+ * "Page title | KeRaeva" becomes the name "Page title".
+ */
+export function pageGraph({
+  type = "WebPage",
+  title,
+  description,
+  path,
+  crumb,
+  mainEntity,
+}: {
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  title: string;
+  description?: string;
+  path: string;
+  crumb: string;
+  mainEntity?: Record<string, unknown>;
+}) {
+  const url = pageUrl(path);
+  const breadcrumb = { "@id": `${url}#breadcrumb`, ...breadcrumbNode([{ name: "Home", path: "/" }, { name: crumb, path }]) };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${url}#webpage`,
+        url,
+        name: title.replace(/\s*\|\s*KeRaeva\s*$/i, "") || title,
+        description: description || undefined,
+        inLanguage: "en-CA",
+        isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL },
+        publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL },
+        breadcrumb: { "@id": breadcrumb["@id"] },
+        ...(mainEntity ? { mainEntity } : {}),
+      },
+      breadcrumb,
+    ],
+  };
+}
+
+/** Home › … › current page. Each item is a label and a site path. */
+export function breadcrumbList(items: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    ...breadcrumbNode(items),
   };
 }
 

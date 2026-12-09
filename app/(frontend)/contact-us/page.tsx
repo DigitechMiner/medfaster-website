@@ -10,6 +10,9 @@ import { ContactInfoSection } from "./components/info";
 import { ContactForm } from "./components/form";
 import { pagePath } from "@/lib/cms/page-addresses";
 import { BASE_OPEN_GRAPH } from "@/lib/seo/site";
+import { JsonLd } from "@/components/global/json-ld";
+import { pageGraph, organizationNode } from "@/lib/seo/structured-data";
+import { getSiteSettings } from "@/lib/cms/site";
 
 // Text comes from the admin panel (Pages → Contact Us)
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,9 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactUsPage() {
-  const content = await getPageContent("contact");
+  const [content, site, path] = await Promise.all([getPageContent("contact"), getSiteSettings(), pagePath("contact")]);
   return (
     <Screen>
+      <JsonLd data={pageGraph({ type: "ContactPage", title: stripAccents(content.seo.title), description: content.seo.description, path, crumb: "Contact Us", mainEntity: organizationNode(site) })} />
       <Header>
         <PageTitle title={content.pageHeader.title} crumbs={[{ label: "Home", href: "/" }, { label: content.pageHeader.breadcrumb }]} eyebrow={content.pageHeader.eyebrow} intro={content.pageHeader.intro} linksHeading={content.pageHeader.linksHeading} links={content.pageHeader.links} />
       </Header>
