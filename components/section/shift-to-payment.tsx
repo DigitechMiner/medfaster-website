@@ -65,7 +65,7 @@ function stepIcon(index: number, count: number): LucideIcon {
 export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftToPaymentSectionProps) {
   const openModal = useModalStore((state) => state.openModal);
   const { branding } = useSiteSettings();
-  const copy = content ? { heading: <AccentText text={content.heading} accentClassName="text-white underline decoration-white/60" />, body: content.body } : COPY[audience];
+  const copy = content ? { heading: <AccentText text={content.heading} accentClassName="text-[#F3651B]" />, body: content.body } : COPY[audience];
   const steps: readonly string[] = content ? content.steps : WORKFORCE_STEPS[audience];
   const sample = content
     ? { amount: content.sampleAmount, shift: content.sampleShift, status: content.sampleStatus }
@@ -73,14 +73,17 @@ export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftT
 
   return (
     <Section
-      backgroundColor="bg-[#F3651B]"
+      backgroundColor="bg-[#0E1015]"
       padding={false}
       style={{
-        backgroundImage: "url(/images/patterns/orange-pattern-2.webp)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundBlendMode: "overlay",
-        backgroundRepeat: "no-repeat",
+        // Dark panel so the flow stands out between the orange sections: a soft orange
+        // glow behind the sample card, over the site's wave pattern
+        backgroundImage:
+          "radial-gradient(ellipse at 78% 50%, rgba(243, 101, 27, 0.38), rgba(243, 101, 27, 0) 58%), url(/images/patterns/orange-pattern-2.webp)",
+        backgroundSize: "cover, cover",
+        backgroundPosition: "center, center",
+        backgroundBlendMode: "normal, soft-light",
+        backgroundRepeat: "no-repeat, no-repeat",
       }}
     >
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center p-6 md:p-10 lg:p-16">
@@ -94,7 +97,7 @@ export function ShiftToPaymentSection({ audience = "everyone", content }: ShiftT
             <Heading as="h2" size="md" className="text-white">
               {copy.heading}
             </Heading>
-            <ResponsiveParagraph size="base" className="text-white/90 max-w-xl">
+            <ResponsiveParagraph size="base" className="text-white/75 max-w-xl">
               {copy.body}
             </ResponsiveParagraph>
           </div>
