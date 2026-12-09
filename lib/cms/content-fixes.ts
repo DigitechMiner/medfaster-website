@@ -653,3 +653,18 @@ export async function applyDirectorBios(payload: Payload): Promise<string[]> {
   }
   return done;
 }
+
+// Team photo, 9 December 2026: Rutvij Patel's photo zoomed out to match the
+// framing of the other director's photo, with the image tool's watermark removed.
+// Swapped only while the team member still uses the original photo (rutvij.webp).
+export async function applyRutvijPhotoUpdate(payload: Payload): Promise<string[]> {
+  const { coverId } = await import("./blog-seed");
+  const found = await payload.find({ collection: "team-members", where: { name: { equals: "Rutvij Patel" } }, limit: 1, depth: 1, overrideAccess: true });
+  const member = found.docs[0];
+  const photo = member?.photo;
+  const filename = photo && typeof photo === "object" ? photo.filename : undefined;
+  if (!member || !filename || !/^rutvij(-\d+)?\.\w+$/i.test(filename)) return [];
+  const newPhoto = await coverId(payload, "/images/team/rutvij-v2.webp", "Rutvij Patel, CTO & Director at KeRaeva");
+  await payload.update({ collection: "team-members", id: member.id, data: { photo: newPhoto }, overrideAccess: true });
+  return ["Rutvij Patel photo"];
+}

@@ -38,6 +38,8 @@ To add new changes to the table, run `node scripts/change-log.mjs`. To capture b
 | 10 | Mission and vision: fuller statements, three points each, larger text. The CTA "Learn More" went to the Organizations page; it is now "Join Our Mission" → Careers | About | Content, Design | [`37a83a6`](https://github.com/DigitechMiner/medfaster-website/commit/37a83a6) | [Before / after](changes/2026-12-09/about-mission-vision.webp) |
 | 11 | Team: each director shown as a profile with role, bio, focus areas and a link to the full team. The Our Team grid no longer shows a clickable-looking arrow without a link | About, Our Team | Content, Design | [`37a83a6`](https://github.com/DigitechMiner/medfaster-website/commit/37a83a6) | [Before / after](changes/2026-12-09/about-team.webp) |
 | 12 | Temporary export frames removed from the Figma file after the app screens were exported | Figma (not in this repo) | Design | — | — |
+| 13 | Rutvij Patel's photo reframed to match the other director's photo (zoomed out on the same grey backdrop) and the image tool's "✦" watermark removed | About, Our Team | Design | *(see history below)* | [Before / after](changes/2026-12-09/team-photo-rutvij.webp) |
+| 14 | Security: all known vulnerabilities in the site's packages fixed (`npm audit`: 26 → 0; GitHub listed 84 alerts for the same packages). Safe updates applied; four packages bundled inside Tailwind and Payload (tar, DOMPurify, happy-dom, esbuild) pinned to patched versions with npm `overrides` | Whole site (packages) | Setup | *(see history below)* | `npm audit` output below |
 
 **Text changes (rows 4 and 6)**
 
@@ -47,6 +49,15 @@ To add new changes to the table, run `node scripts/change-log.mjs`. To capture b
 | KeRaeva AI: App Actions, Siri & Spotlight | Use Android App Actions to open urgent jobs, your work, saved jobs or start an AI interview. Siri and Spotlight come with the iOS app. | Ask Siri or use Android App Actions to open urgent jobs, your work, saved jobs or start an AI interview. |
 | KeRaeva AI: Live Shift & Interview Status | Android live updates for active shifts and interview countdowns, with Live Activities and Dynamic Island coming in the iOS app. | Live Activities, Dynamic Island and Android live updates for active shifts and interview countdowns. |
 | KeRaeva AI: Quick Controls | Android Quick Settings tiles for Urgent Jobs, My Work and availability setup, with Control Center controls coming in the iOS app. | Control Center and Quick Settings tiles for Urgent Jobs, My Work and availability setup. |
+
+**Security fix (row 14)**
+
+| Check | Before | After |
+| --- | --- | --- |
+| `npm audit` | 26 vulnerabilities (2 critical, 14 high, 7 moderate, 3 low) | **0 vulnerabilities** |
+| Critical | cross-spawn (command injection), tar (archive parsing) | fixed |
+| High | axios, sharp, DOMPurify, happy-dom, form-data, js-yaml, svgo, flatted, brace-expansion, browserslist, source-map-js, Babel and Payload's rich-text editor (through happy-dom) | fixed |
+| How it was checked | — | Production build passes; data migrations run on a test database; site pages render |
 
 ### Before and after
 
@@ -73,6 +84,9 @@ To add new changes to the table, run `node scripts/change-log.mjs`. To capture b
 
 **Blog cover**
 ![Blog cover, before and after](changes/2026-12-09/blog-cover.webp)
+
+**Team photo: Rutvij Patel**
+![Rutvij Patel photo, before and after, next to Kewal's photo for comparison](changes/2026-12-09/team-photo-rutvij.webp)
 
 **iOS launch, live on keraeva.com**
 ![Download section with Google Play and App Store QR codes](changes/2026-12-09/ios-app-store-live.webp)
