@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) return {};
+  // JPEG copy of the cover at a crawlable address (see share-image.jpg/route.ts)
+  const shareImage = post.image ? { url: `/blog/${post.slug}/share-image.jpg`, width: 1200, height: 630, alt: post.imageAlt || post.title } : null;
   return {
     // A short SEO title (Blog Posts → SEO title) keeps Google from cutting it off
     title: post.seoTitle ? `${post.seoTitle} | KeRaeva` : `${post.title} | KeRaeva`,
@@ -49,8 +51,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       url: `/blog/${post.slug}`,
-      ...(post.image ? { images: [{ url: post.image }] } : {}),
+      ...(shareImage ? { images: [shareImage] } : {}),
     },
+    ...(shareImage ? { twitter: { card: "summary_large_image", images: [shareImage] } } : {}),
   };
 }
 
