@@ -174,7 +174,7 @@ export const LAUNCH_POSTS: LaunchPost[] = [
     excerpt: "Every way of finding healthcare staff has trade-offs. Here's how staffing agencies, job boards and workforce platforms compare, and what to look for before you choose.",
     publishedDate: "2026-12-01T12:00:00.000Z",
     tags: ["Healthcare staffing", "Buying guide", "Workforce management"],
-    cover: { path: "/images/blog/choosing-a-workforce-platform.webp", alt: "The KeRaeva app showing a list of healthcare jobs" },
+    cover: { path: "/images/blog/choosing-a-workforce-platform-v2.webp", alt: "Sample KeRaeva app screen showing a recommended Registered Nurse job" },
     body: [
       { p: "Healthcare organizations have more ways than ever to find staff, and each one solves a different problem. Choosing well starts with being clear about what you need: permanent hires, reliable short-notice cover, or both." },
       { h2: "Traditional staffing agencies" },

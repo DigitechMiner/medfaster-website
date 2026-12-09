@@ -96,3 +96,29 @@ export async function seedLaunchPosts(payload: Payload) {
   }
   return created;
 }
+
+// New app screenshots (9 December 2026): the "agency, job board or workforce platform"
+// post's cover showed the old app with placeholder data. Swap it for the new cover, only
+// while the post still uses the original cover, so a cover chosen in the admin is kept.
+export async function updateOldAppScreenshotCovers(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  const swaps = [
+    {
+      slug: "staffing-agency-job-board-or-workforce-platform",
+      oldFile: /^choosing-a-workforce-platform(-\d+)?\.\w+$/i,
+    },
+  ];
+  for (const swap of swaps) {
+    const post = LAUNCH_POSTS.find((item) => item.slug === swap.slug);
+    if (!post) continue;
+    const result = await payload.find({ collection: "posts", where: { slug: { equals: swap.slug } }, depth: 1, limit: 1, overrideAccess: true });
+    const doc = result.docs[0];
+    const cover = doc?.coverImage;
+    const filename = cover && typeof cover === "object" ? cover.filename : null;
+    if (!doc || !filename || !swap.oldFile.test(filename)) continue;
+    const coverImage = await coverId(payload, post.cover.path, post.cover.alt);
+    await payload.update({ collection: "posts", id: doc.id, data: { coverImage }, depth: 0, overrideAccess: true });
+    done.push(swap.slug);
+  }
+  return done;
+}
