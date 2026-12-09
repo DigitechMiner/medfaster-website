@@ -572,3 +572,32 @@ export async function applyIosLaunchFixes(payload: Payload): Promise<string[]> {
   }
   return done;
 }
+
+// iOS smart features (9 December 2026): the iOS app ships Siri and Spotlight App Shortcuts,
+// shift and interview Live Activities with Dynamic Island, and Control Center controls.
+// Put back the wording that covers both platforms, where the "coming in the iOS app" text
+// is still unchanged.
+export const IOS_SMART_FEATURE_FIXES: Record<string, GlobalFixes> = {
+  "page-keraeva-ai": {
+    texts: [
+      [
+        "Use Android App Actions to open urgent jobs, your work, saved jobs or start an AI interview. Siri and Spotlight come with the iOS app.",
+        "Ask Siri or use Android App Actions to open urgent jobs, your work, saved jobs or start an AI interview.",
+      ],
+      [
+        "Android live updates for active shifts and interview countdowns, with Live Activities and Dynamic Island coming in the iOS app.",
+        "Live Activities, Dynamic Island and Android live updates for active shifts and interview countdowns.",
+      ],
+      [
+        "Android Quick Settings tiles for Urgent Jobs, My Work and availability setup, with Control Center controls coming in the iOS app.",
+        "Control Center and Quick Settings tiles for Urgent Jobs, My Work and availability setup.",
+      ],
+    ],
+  },
+};
+
+export async function applyIosSmartFeatureFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, IOS_SMART_FEATURE_FIXES, done);
+  return done;
+}
