@@ -34,15 +34,15 @@ Spell-check every visible string (the current map screen says "Totronto, ON").
 | ✅ `public/images/features/wallet-payment.webp` | Professionals | Placeholder data | Wallet with a $480 completed RN shift (Candidate App) |
 | ✅ `public/images/hero/mobile-address.webp` | Professionals hero | "Hospital Name" placeholders on a map of Herräng, Sweden | Home or job detail screen (Candidate App) |
 | ✅ `public/images/ui/verified-card-sample.webp` | Home, Professionals | "Noah Liam, RN" with a placeholder phone ("+1 123 123 1213") and a personal-looking Gmail address | Profile with verified badge and AI interview scorecard, fictional RN (Candidate App) |
-| `public/img/dashboard/dashboard-hero.webp` | Organizations hero | "Hello, Toronto Hospital", "Narayana Hospital", invented metrics, MedFaster footer | Recruiter dashboard for "Sample Healthcare Organization" (Recruiter Platform) |
-| `public/img/dashboard/*` (pipeline, calendar) | Organizations | "© copyright reserved by MedFasterrrr" | Candidate pipeline and shift calendar (Recruiter Platform) |
-| `public/img/features/confidence.webp` | Organizations, KeRaeva AI | Check data | Candidate profile with documents and scorecard (Recruiter Platform) |
-| `public/img/dashboard/feature-ai-ranking.webp` | KeRaeva AI | Check data | AI interview scorecard close-up (Recruiter Platform) |
+| ✅ `public/img/recruiter/dashboard.webp` (was `img/dashboard/dashboard-hero.webp`) | Organizations hero | "Hello, Toronto Hospital", "Narayana Hospital", invented metrics, MedFaster footer | Recruiter dashboard for "Sample Healthcare Organization" (Recruiter Platform) |
+| ✅ `public/img/recruiter/candidate-pipeline.webp`, `shift-rotation.webp`, `jobs-list.webp` (were `img/dashboard/feature-*.webp`) | Organizations | "© copyright reserved by MedFasterrrr" | Candidate pipeline and shift calendar (Recruiter Platform) |
+| ✅ `public/img/recruiter/candidate-profile.webp` (was `img/features/confidence.webp`) | Organizations, KeRaeva AI | Check data | Candidate profile with documents and scorecard (Recruiter Platform) |
+| ✅ `public/img/recruiter/ai-scorecard.webp` (was `img/dashboard/feature-ai-ranking.webp`) | KeRaeva AI | Check data | AI interview scorecard close-up (Recruiter Platform) |
 
 ## 3. Export and optimization
 
 - Export at 2x the largest displayed size, then convert to WebP (quality ~80)
-  with `sharp`; keep the same file name so no code changes are needed. If the
+  with `sharp`; keep the same file name so no code changes are needed, unless the image is served through the Next.js image optimizer, which caches by file name: then save under a new name and update the path (as done for `public/img/recruiter/`). If the
   aspect ratio changes, update the `width`/`height` props where the image is used.
 - Keep each phone screenshot under ~120 KB and dashboard screenshots under ~250 KB.
 - Crop phone screens to the meaningful part when shown in landscape cards.

@@ -19,8 +19,8 @@ export const ORGANIZATIONS_DEFAULTS = {
     body: "AI-powered hiring, urgent staffing and shift management for Canadian hospitals, clinics and care organizations. Find pre-screened, credentialed professionals, review AI interview scorecards and fill shifts from one platform.",
     primaryCta: { label: "Request Demo", link: "#request-demo" },
     secondaryCta: { label: "Post a Job", link: "#start-hiring" },
-    image: "/img/dashboard/dashboard-hero.webp",
-    imageAlt: "KeRaeva recruiter dashboard showing open jobs and a candidate pipeline",
+    image: "/img/recruiter/dashboard.webp",
+    imageAlt: "KeRaeva recruiter dashboard with job and shift counts, today's operations and quick actions, shown with sample data",
   },
   // Row of partner and customer logos under the hero. Stays hidden until at
   // least one logo is uploaded; only add logos you have permission to show.
@@ -53,7 +53,7 @@ export const ORGANIZATIONS_DEFAULTS = {
   dashboard: {
     show: true,
     heading: "Everything You Need, in **One Dashboard**",
-    body: "Post jobs, review AI-assessed candidates, schedule interviews and track hiring progress from one recruiter dashboard.",
+    body: "Post jobs, review AI-assessed candidates, plan shift rotations and track hiring progress from one recruiter dashboard.",
     features: dashboardFeatures.map((feature) => ({ screenshot: feature.screen, title: feature.title, description: feature.description })),
   },
   capabilities: {
@@ -73,8 +73,8 @@ export const ORGANIZATIONS_DEFAULTS = {
     show: true,
     heading: "Hire with **Confidence**",
     body: "Every candidate profile brings together uploaded documents, verification status and AI interview results, so you can decide with the full picture.",
-    image: "/img/features/confidence.webp",
-    imageAlt: "Candidate profile with uploaded documents, AI interview scores and strengths",
+    image: "/img/recruiter/candidate-profile.webp",
+    imageAlt: "Sample candidate profile with AI interview score, strengths, risk flags and clinical competency scores",
   },
   shiftToPayment: {
     show: true,

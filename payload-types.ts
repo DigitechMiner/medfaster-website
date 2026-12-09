@@ -3096,7 +3096,7 @@ export interface PageOrganization {
       link?: string | null;
     };
     /**
-     * Leave empty to keep the current image (/img/dashboard/dashboard-hero.webp).
+     * Leave empty to keep the current image (/img/recruiter/dashboard.webp).
      */
     image?: (number | null) | Media;
     imageAlt?: string | null;
@@ -3370,7 +3370,7 @@ export interface PageOrganization {
     features?:
       | {
           /**
-           * Leave empty to keep the current image (/img/dashboard/feature-candidate-pipeline.webp).
+           * Leave empty to keep the current image (/img/recruiter/candidate-pipeline.webp).
            */
           screenshot?: (number | null) | Media;
           title?: string | null;
@@ -3490,7 +3490,7 @@ export interface PageOrganization {
     heading?: string | null;
     body?: string | null;
     /**
-     * Leave empty to keep the current image (/img/features/confidence.webp).
+     * Leave empty to keep the current image (/img/recruiter/candidate-profile.webp).
      */
     image?: (number | null) | Media;
     imageAlt?: string | null;
@@ -4662,7 +4662,7 @@ export interface PageKeraevaAi {
       link?: string | null;
     };
     /**
-     * Leave empty to keep the current image (/img/features/confidence.webp).
+     * Leave empty to keep the current image (/img/recruiter/candidate-profile.webp).
      */
     image?: (number | null) | Media;
     imageAlt?: string | null;
@@ -4903,7 +4903,7 @@ export interface PageKeraevaAi {
         }[]
       | null;
     /**
-     * Leave empty to keep the current image (/img/dashboard/feature-ai-ranking.webp).
+     * Leave empty to keep the current image (/img/recruiter/ai-scorecard.webp).
      */
     image?: (number | null) | Media;
     imageAlt?: string | null;

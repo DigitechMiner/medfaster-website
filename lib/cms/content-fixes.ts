@@ -670,3 +670,34 @@ export async function applyRutvijPhotoUpdate(payload: Payload, file = "/images/t
   await payload.update({ collection: "team-members", id: member.id, data: { photo: newPhoto }, overrideAccess: true });
   return ["Rutvij Patel photo"];
 }
+
+// Recruiter platform screenshots, 9 December 2026: the Healthcare Organizations
+// and KeRaeva AI images now show the live recruiter platform with sample data, so
+// the dashboard feature cards and image descriptions match what is shown.
+export const RECRUITER_SCREENSHOT_FIXES: Record<string, GlobalFixes> = {
+  "page-organizations": {
+    texts: [
+      ["KeRaeva recruiter dashboard showing open jobs and a candidate pipeline", "KeRaeva recruiter dashboard with job and shift counts, today's operations and quick actions, shown with sample data"],
+      ["Post jobs, review AI-assessed candidates, schedule interviews and track hiring progress from one recruiter dashboard.", "Post jobs, review AI-assessed candidates, plan shift rotations and track hiring progress from one recruiter dashboard."],
+      ["Move candidates from Applied to Shortlisted, Interviewed and Hired, with each person's AI score on their card.", "Follow every role from Open to Reviewing, Shortlisted, Interview and Hired, with each applicant's AI interview score beside their name."],
+      ["Review each candidate's interview rounds, category scores and strengths before you decide.", "Read each candidate's AI interview summary, strengths, risk flags and category scores before you decide."],
+      ["Calendar & Scheduling", "Shift Templates & Rotations"],
+      ["See interviews and scheduled professionals across the week in one calendar.", "Set shift times once, build a repeating rotation and see who works which days across the cycle."],
+      ["Hiring Dashboard", "Jobs at a Glance"],
+      ["Track active jobs, candidates, AI matches, interviews and hires at a glance.", "See every role with its dates, shift, hires against openings, applications and status in one list."],
+      ["Candidate profile with uploaded documents, AI interview scores and strengths", "Sample candidate profile with AI interview score, strengths, risk flags and clinical competency scores"],
+    ],
+  },
+  "page-keraeva-ai": {
+    texts: [
+      ["An AI-assessed candidate profile with uploaded documents, interview scores and strengths", "A sample AI-assessed candidate profile with interview score, strengths, risk flags and category scores"],
+      ["KeRaeva AI interview scorecard with conversational and behavioural round scores", "KeRaeva AI interview scorecard with summary, strengths, risk flags and category scores, shown with sample data"],
+    ],
+  },
+};
+
+export async function applyRecruiterScreenshotFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, RECRUITER_SCREENSHOT_FIXES, done);
+  return done;
+}

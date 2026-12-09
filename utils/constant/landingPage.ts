@@ -31,24 +31,24 @@ export const testimonials: Testimonial[] = [
 export type DashboardFeature = { screen: string; title: string; description: string };
 export const dashboardFeatures: DashboardFeature[] = [
   {
-    screen: "/img/dashboard/feature-candidate-pipeline.webp",
+    screen: "/img/recruiter/candidate-pipeline.webp",
     title: "Candidate Pipeline",
-    description: "Move candidates from Applied to Shortlisted, Interviewed and Hired, with each person's AI score on their card.",
+    description: "Follow every role from Open to Reviewing, Shortlisted, Interview and Hired, with each applicant's AI interview score beside their name.",
   },
   {
-    screen: "/img/dashboard/feature-ai-ranking.webp",
+    screen: "/img/recruiter/ai-scorecard.webp",
     title: "AI Interview Scorecards",
-    description: "Review each candidate's interview rounds, category scores and strengths before you decide.",
+    description: "Read each candidate's AI interview summary, strengths, risk flags and category scores before you decide.",
   },
   {
-    screen: "/img/dashboard/feature-interview-scheduling.webp",
-    title: "Calendar & Scheduling",
-    description: "See interviews and scheduled professionals across the week in one calendar.",
+    screen: "/img/recruiter/shift-rotation.webp",
+    title: "Shift Templates & Rotations",
+    description: "Set shift times once, build a repeating rotation and see who works which days across the cycle.",
   },
   {
-    screen: "/img/dashboard/feature-analytics-dashboard.webp",
-    title: "Hiring Dashboard",
-    description: "Track active jobs, candidates, AI matches, interviews and hires at a glance.",
+    screen: "/img/recruiter/jobs-list.webp",
+    title: "Jobs at a Glance",
+    description: "See every role with its dates, shift, hires against openings, applications and status in one list.",
   },
 ];
 

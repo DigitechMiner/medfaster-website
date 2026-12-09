@@ -15,8 +15,8 @@ export const KERAEVA_AI_DEFAULTS = {
     body: "KeRaeva AI isn't a chatbot bolted on. It's built into how profiles are created, how professionals are interviewed and assessed, how roles and urgent shifts are matched, and how hiring teams make decisions.",
     primaryCta: { label: "Get the App", link: "#get-app" },
     secondaryCta: { label: "Request Demo", link: "#request-demo" },
-    image: "/img/features/confidence.webp",
-    imageAlt: "An AI-assessed candidate profile with uploaded documents, interview scores and strengths",
+    image: "/img/recruiter/candidate-profile.webp",
+    imageAlt: "A sample AI-assessed candidate profile with interview score, strengths, risk flags and category scores",
   },
   journey: {
     show: true,
@@ -76,8 +76,8 @@ export const KERAEVA_AI_DEFAULTS = {
       "Risk flags for safety and communication",
       "Full interview transcript",
     ],
-    image: "/img/dashboard/feature-ai-ranking.webp",
-    imageAlt: "KeRaeva AI interview scorecard with conversational and behavioural round scores",
+    image: "/img/recruiter/ai-scorecard.webp",
+    imageAlt: "KeRaeva AI interview scorecard with summary, strengths, risk flags and category scores, shown with sample data",
   },
   integrity: {
     show: true,
