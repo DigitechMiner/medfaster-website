@@ -72,7 +72,7 @@ export const INVESTORS_DEFAULTS = {
       { icon: "Sparkles", title: "AI Interviews & Scorecards", description: "Candidates complete an AI interview and recruiters get a scorecard to review." },
       { icon: "Clock", title: "Urgent Shifts, Filled Fast", description: "Urgent jobs and invites that professionals can accept or decline right in the app." },
       { icon: "Wallet", title: "Shifts, Check-in & Payouts", description: "Shift check-in plus an in-app wallet with Stripe withdrawals." },
-      { icon: "Smartphone", title: "Live on Android", description: "Our app is live on Google Play, with iOS coming soon." },
+      { icon: "Smartphone", title: "Live on Android & iOS", description: "Our app is live on Google Play and the App Store." },
     ],
   },
   contact: {

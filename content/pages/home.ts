@@ -146,7 +146,7 @@ export const HOME_DEFAULTS = {
       },
     ],
     downloadHeading: "**Download** the App",
-    downloadBody: "Scan to get KeRaeva on Android. iOS is coming soon.",
+    downloadBody: "Scan the code for Android, or get KeRaeva on the App Store for iPhone.",
   },
   shiftToPayment: {
     show: true,

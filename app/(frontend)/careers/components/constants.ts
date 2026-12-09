@@ -54,7 +54,7 @@ export const JOBS: Job[] = [
         "Teamwork",
       ],
       howToApply: [
-        "Download the KeRaeva app (Android now, iOS coming soon)",
+        "Download the KeRaeva app from Google Play or the App Store",
         "Register and set up your profile, then upload your resume and documents",
         "Complete your pre-verification in the app so employers can hire you quickly",
       ],

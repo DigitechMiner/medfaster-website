@@ -531,3 +531,44 @@ export async function applyAppScreenshotFixes(payload: Payload): Promise<string[
   await applyGlobalFixes(payload, APP_SCREENSHOT_FIXES, done);
   return done;
 }
+
+// ---------------------------------------------------------------------------
+// iOS launch (9 December 2026): the app is now on the App Store. Fill the App Store
+// link (only while it is empty, which also switches the greyed-out badges to live
+// links) and replace the "iOS coming soon" wording where it is still the original.
+export const APP_STORE_URL = "https://apps.apple.com/ca/app/keraeva-healthcare-jobs/id6763727004";
+const OLD_AI_SUMMARY_LINE = "- The app is on Google Play; iPhone users can use https://candidate.keraeva.com until the iOS app is published";
+const NEW_AI_SUMMARY_LINE = `- The app is on Google Play (https://play.google.com/store/apps/details?id=com.keraeva) and the App Store (${APP_STORE_URL})`;
+
+export const IOS_LAUNCH_FIXES: Record<string, GlobalFixes> = {
+  "site-settings": { fill: [{ path: "apps.appStoreUrl", value: APP_STORE_URL }] },
+  "page-home": {
+    texts: [["Scan to get KeRaeva on Android. iOS is coming soon.", "Scan the code for Android, or get KeRaeva on the App Store for iPhone."]],
+  },
+  "page-investors": {
+    items: [
+      {
+        match: { title: "Live on Android", description: "Our app is live on Google Play, with iOS coming soon." },
+        set: { title: "Live on Android & iOS", description: "Our app is live on Google Play and the App Store." },
+      },
+    ],
+  },
+};
+
+export async function applyIosLaunchFixes(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, IOS_LAUNCH_FIXES, done);
+  // The AI summary is one long text: swap only its app line, if it is still the original
+  try {
+    const settings = (await payload.findGlobal({ slug: "site-settings" as GlobalSlug, depth: 0, overrideAccess: true })) as unknown as Plain;
+    const seo = isPlain(settings.seo) ? settings.seo : null;
+    if (seo && typeof seo.aiSummary === "string" && seo.aiSummary.includes(OLD_AI_SUMMARY_LINE)) {
+      const data = { seo: { ...seo, aiSummary: seo.aiSummary.replace(OLD_AI_SUMMARY_LINE, NEW_AI_SUMMARY_LINE) } };
+      await payload.updateGlobal({ slug: "site-settings" as GlobalSlug, data: data as never, depth: 0, overrideAccess: true, draft: false });
+      done.push("site-settings AI summary");
+    }
+  } catch (error) {
+    payload.logger.error({ err: error, msg: "iOS launch: the AI summary was not updated" });
+  }
+  return done;
+}

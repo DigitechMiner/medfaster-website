@@ -35,6 +35,7 @@ import * as migration_20261203_202700_founding_date_content from './20261203_202
 import * as migration_20261203_203000_blog_fixes from './20261203_203000_blog_fixes';
 import * as migration_20261203_210032_app_screenshots from './20261203_210032_app_screenshots';
 import * as migration_20261203_210100_app_screenshots_content from './20261203_210100_app_screenshots_content';
+import * as migration_20261209_120000_ios_launch_content from './20261209_120000_ios_launch_content';
 
 export const migrations = [
   {
@@ -221,5 +222,10 @@ export const migrations = [
     up: migration_20261203_210100_app_screenshots_content.up,
     down: migration_20261203_210100_app_screenshots_content.down,
     name: '20261203_210100_app_screenshots_content',
+  },
+  {
+    up: migration_20261209_120000_ios_launch_content.up,
+    down: migration_20261209_120000_ios_launch_content.down,
+    name: '20261209_120000_ios_launch_content',
   },
 ];

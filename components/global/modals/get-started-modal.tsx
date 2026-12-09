@@ -115,7 +115,7 @@ export function GetStartedModal({ content }: { content: PopupsContent }) {
               />
             </a>
 
-            <IosAppBadge apps={apps} imageClassName="w-36" />
+            <IosAppBadge apps={apps} className="w-36" />
           </div>
         </div>
       )}

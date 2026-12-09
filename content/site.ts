@@ -8,9 +8,9 @@ export const SITE_DEFAULTS = {
   },
   apps: {
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.keraeva",
-    appStoreUrl: "",
+    appStoreUrl: "https://apps.apple.com/ca/app/keraeva-healthcare-jobs/id6763727004",
     iosComingSoonLabel: "Coming soon on iOS",
-    // Candidate web app, linked under the App Store badge until the iOS app is published
+    // Candidate web app, linked under the App Store badge only while no App Store link is set
     candidateWebUrl: "https://candidate.keraeva.com",
     candidateWebLabel: "Use it on the web",
     recruiterRegistrationUrl: "https://recruiter.keraeva.com/registration",
@@ -42,7 +42,7 @@ export const SITE_DEFAULTS = {
 
 ## For healthcare professionals
 - [Healthcare Professionals](https://keraeva.com/medical-professionals): free app for verified profiles, AI interviews, recommended jobs, urgent shifts, shift check-in and wallet payouts
-- The app is on Google Play; iPhone users can use https://candidate.keraeva.com until the iOS app is published
+- The app is on Google Play (https://play.google.com/store/apps/details?id=com.keraeva) and the App Store (https://apps.apple.com/ca/app/keraeva-healthcare-jobs/id6763727004)
 
 ## AI
 - [KeRaeva AI](https://keraeva.com/keraeva-ai): AI resume parsing, structured AI voice interviews with identity and liveness checks, scorecards and matching. AI assists; hiring decisions are made by people.
