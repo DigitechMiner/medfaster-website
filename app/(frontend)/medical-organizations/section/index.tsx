@@ -121,7 +121,7 @@ export function DataDrivenHiring({ content }: { content: Content["dataDriven"] }
         </div>
 
         {/* Right Button */}
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 w-full sm:w-auto">
           <CtaButton cta={content.cta} size="lg" rightIcon={ArrowRight} />
         </div>
       </div>

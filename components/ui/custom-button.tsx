@@ -57,7 +57,9 @@ const BASE =
 
 /** Classes for anything that should look like a site button (links included). */
 export function buttonClasses({ variant = "primary", withIcon = false, className }: { variant?: ButtonVariant; withIcon?: boolean; className?: string } = {}) {
-  return cn("inline-flex", BASE, withIcon ? "pl-5 pr-1" : "px-6", variantClasses[variant].button, className);
+  // On phones every button is full width with its label (and arrow) centred, so
+  // buttons stacked in a group always line up. From 640px up they size to the text.
+  return cn("inline-flex", BASE, withIcon ? "pl-5 pr-1" : "px-6", variantClasses[variant].button, className, "max-sm:w-full justify-center");
 }
 
 /** The round arrow chip at the end of a button. */

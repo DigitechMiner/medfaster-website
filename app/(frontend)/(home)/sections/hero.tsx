@@ -28,7 +28,7 @@ export default function HeroSection({ content }: { content: (typeof HOME_DEFAULT
         </div>
 
         {/* Call-to-Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-4">
           <CtaButton cta={content.primaryCta} rightIcon={ArrowRight} size="lg" />
           <CtaButton cta={content.secondaryCta} size="lg" variant="muted" />
         </div>
