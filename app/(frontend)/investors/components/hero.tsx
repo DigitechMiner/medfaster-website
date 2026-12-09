@@ -7,6 +7,7 @@ import type { InvestorsContent } from "@/content/pages/investors";
 import { DeckButton } from "./deck";
 import { visibleRounds } from "@/lib/investors/rounds";
 import { RoundsCard } from "./rounds";
+import { buttonClasses, ButtonIcon } from "@/components/ui/custom-button";
 
 // Orange "now raising" band with the round details card
 export function InvestorsHero({ hero, round, hasDeck }: { hero: InvestorsContent["hero"]; round: InvestorsContent["round"]; hasDeck: boolean }) {
@@ -47,10 +48,10 @@ export function InvestorsHero({ hero, round, hasDeck }: { hero: InvestorsContent
             {hero.contactButtonLabel && (
               <a
                 href="#investor-form"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white px-6 min-h-12 text-base font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3651B]"
+                className={buttonClasses({ variant: "inverse-outline", withIcon: true, className: "w-full sm:w-fit" })}
               >
-                {hero.contactButtonLabel}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span>{hero.contactButtonLabel}</span>
+                <ButtonIcon icon={ArrowRight} variant="inverse-outline" />
               </a>
             )}
           </div>

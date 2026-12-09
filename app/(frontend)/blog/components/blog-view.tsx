@@ -14,6 +14,7 @@ import { BlogCard, FeaturedBlogCard } from "./blog-card";
 import { BlogHeader } from "./blog-header";
 import { AccentText } from "@/components/ui/accent-text";
 import type { BLOG_DEFAULTS } from "@/content/pages/blog";
+import { buttonClasses } from "@/components/ui/custom-button";
 
 const PAGE_SIZE = 9;
 
@@ -144,7 +145,7 @@ export function BlogView({ posts: BLOG_POSTS, content }: { posts: BlogPost[]; co
                 <button
                   type="button"
                   onClick={() => setVisible((count) => count + PAGE_SIZE)}
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E9EAEB] bg-white px-6 text-sm font-semibold text-[#252B37] transition-colors hover:border-[#F3651B] hover:text-[#C44408] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50"
+                  className={buttonClasses({ variant: "secondary" })}
                 >
                   {list.loadMoreLabel}
                 </button>

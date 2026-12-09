@@ -166,7 +166,7 @@ export function ArticleCtaButtons({ primary, secondary }: { primary: Cta; second
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       <CtaButton cta={primary} variant="inverse" size="lg" rightIcon={ArrowRight} className="my-0 justify-center" />
-      <CtaButton cta={secondary} variant="inverse" size="lg" className="my-0 justify-center bg-transparent text-white border border-white shadow-none hover:bg-white/10" />
+      <CtaButton cta={secondary} variant="inverse-outline" className="my-0 justify-center" />
     </div>
   );
 }

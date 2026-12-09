@@ -1,10 +1,9 @@
-import { ArrowRight, Linkedin, Twitter } from "lucide-react";
+import { Linkedin, Twitter } from "lucide-react";
 import Image from "@/components/ui/image";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Paragraph } from "@/components/ui/paragraph";
 import { AccentText } from "@/components/ui/accent-text";
-import Link from "next/link";
 import type { TeamMember } from "@/lib/cms/team";
 import type { AboutContent } from "@/content/pages/about";
 
@@ -30,7 +29,7 @@ export function TeamSection({ content, members }: { content: AboutContent["team"
   if (members.length === 0) return null;
   return (
     <Section>
-      <div className="mb-10 lg:mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mb-10 lg:mb-14">
         <div className="max-w-2xl">
           <Heading as="h2" size="md" className="text-[#252B37] mb-3">
             <AccentText text={content.heading} />
@@ -39,15 +38,6 @@ export function TeamSection({ content, members }: { content: AboutContent["team"
             {content.body}
           </Paragraph>
         </div>
-        <Link
-          href="/our-team"
-          className="group inline-flex w-fit items-center gap-3 rounded-full border border-[#F3651B] py-2 pl-5 pr-2 font-medium text-[#F3651B] transition-colors hover:bg-[#F3651B] hover:text-white"
-        >
-          Meet the Full Team
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F3651B] text-white group-hover:bg-white group-hover:text-[#F3651B]">
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </span>
-        </Link>
       </div>
 
       <div className="space-y-6 lg:space-y-8">

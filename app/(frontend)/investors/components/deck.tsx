@@ -8,6 +8,7 @@ import { Paragraph } from "@/components/ui/paragraph";
 import { submitLead } from "@/utils/leads";
 import { useSiteSettings } from "@/components/providers/site-settings";
 import type { InvestorsContent } from "@/content/pages/investors";
+import { buttonClasses, ButtonIcon } from "@/components/ui/custom-button";
 
 // The pitch deck is private: people leave their name and email first, then the
 // server hands back a 24-hour link and the download starts straight away.
@@ -38,10 +39,10 @@ export function DeckButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 min-h-12 text-base font-medium text-[#C44408] shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3651B]"
+      className={buttonClasses({ variant: "inverse", withIcon: true, className: "w-full sm:w-fit" })}
     >
-      {label}
-      <Download className="w-4 h-4" aria-hidden="true" />
+      <span>{label}</span>
+      <ButtonIcon icon={Download} variant="inverse" />
     </button>
   );
 }
@@ -118,10 +119,10 @@ export function DeckCard({ deck, form }: { deck: DeckContent; form: FormText }) 
             onClick={openForm}
             aria-expanded={open}
             aria-controls={`${id}-form`}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3651B] px-5 min-h-11 text-sm font-medium text-white shadow hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50 focus-visible:ring-offset-2"
+            className={buttonClasses({ withIcon: true })}
           >
-            {deck.buttonLabel}
-            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>{deck.buttonLabel}</span>
+            <ButtonIcon icon={Download} />
           </button>
         )}
       </div>
@@ -190,10 +191,10 @@ export function DeckCard({ deck, form }: { deck: DeckContent; form: FormText }) 
                 <button
                   type="submit"
                   disabled={sending}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F3651B] px-5 min-h-11 text-sm font-medium text-white shadow hover:opacity-90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50 focus-visible:ring-offset-2"
+                  className={buttonClasses({ withIcon: true })}
                 >
-                  {sending ? deck.downloadingLabel : deck.gateSubmitLabel}
-                  {!sending && <Download className="w-4 h-4" aria-hidden="true" />}
+                  <span>{sending ? deck.downloadingLabel : deck.gateSubmitLabel}</span>
+                  <ButtonIcon icon={Download} />
                 </button>
                 <Paragraph size="xs" className="text-[#717680]">
                   {form.privacyNote}{" "}
