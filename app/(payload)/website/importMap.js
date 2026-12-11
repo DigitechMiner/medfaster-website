@@ -1,4 +1,5 @@
 import { MediaView as MediaView_45b19099d2831aa7974d06dbb4d62c2a } from '../../../components/admin/media-view'
+import { ButtonStyleField as ButtonStyleField_30f6f8f64ac95e5fa9e444efb3fdbbf5 } from '../../../components/admin/button-style-field'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -30,6 +31,7 @@ import { StatusTabs as StatusTabs_87ac15abbebc49d5e4ede6825ad68f7c } from '../..
 import { PostScheduleField as PostScheduleField_273c7acb3278922296da23a3771b8149 } from '../../../components/admin/post-schedule'
 import { PostScheduleCell as PostScheduleCell_273c7acb3278922296da23a3771b8149 } from '../../../components/admin/post-schedule'
 import { InboxView as InboxView_f019da0a41a6dd77524109fa2a1a5a17 } from '../../../components/admin/inbox-view'
+import { ColorField as ColorField_5712d974ea5283c5fe268bfb18c4c58e } from '../../../components/admin/color-field'
 import { AdminNav as AdminNav_17372ecfb774b723c45e7850896fd315 } from '../../../components/admin/nav'
 import { AdminIcon as AdminIcon_626e24b987f1ce07afe3d44061a1a2bf } from '../../../components/admin/graphics'
 import { AdminLogo as AdminLogo_626e24b987f1ce07afe3d44061a1a2bf } from '../../../components/admin/graphics'
@@ -46,6 +48,7 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 /** @type import('payload').ImportMap */
 export const importMap = {
   "/components/admin/media-view#MediaView": MediaView_45b19099d2831aa7974d06dbb4d62c2a,
+  "/components/admin/button-style-field#ButtonStyleField": ButtonStyleField_30f6f8f64ac95e5fa9e444efb3fdbbf5,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -77,6 +80,7 @@ export const importMap = {
   "/components/admin/post-schedule#PostScheduleField": PostScheduleField_273c7acb3278922296da23a3771b8149,
   "/components/admin/post-schedule#PostScheduleCell": PostScheduleCell_273c7acb3278922296da23a3771b8149,
   "/components/admin/inbox-view#InboxView": InboxView_f019da0a41a6dd77524109fa2a1a5a17,
+  "/components/admin/color-field#ColorField": ColorField_5712d974ea5283c5fe268bfb18c4c58e,
   "/components/admin/nav#AdminNav": AdminNav_17372ecfb774b723c45e7850896fd315,
   "/components/admin/graphics#AdminIcon": AdminIcon_626e24b987f1ce07afe3d44061a1a2bf,
   "/components/admin/graphics#AdminLogo": AdminLogo_626e24b987f1ce07afe3d44061a1a2bf,

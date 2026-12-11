@@ -107,6 +107,151 @@ const FIELD_HELP: Record<string, { label?: string; help: string }> = {
   },
 };
 
+
+// ---- Buttons (Settings → Site Settings → Buttons) ----
+
+const BUTTONS = "site-settings.buttons";
+const COLOUR_FIELD = "/components/admin/color-field#ColorField";
+const BUTTON_STYLE_FIELD = "/components/admin/button-style-field#ButtonStyleField";
+const HEX_OR_TRANSPARENT = /^(#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|transparent)$/i;
+
+const BUTTON_SELECTS: Record<string, { label: string; help: string; options: { label: string; value: string }[] }> = {
+  [`${BUTTONS}.shape`]: {
+    label: "Shape",
+    help: "Pill: fully round ends. Rounded: soft corners (set Corner Radius). Square: sharp corners.",
+    options: [
+      { label: "Pill", value: "pill" },
+      { label: "Rounded", value: "rounded" },
+      { label: "Square", value: "square" },
+    ],
+  },
+  [`${BUTTONS}.textWeight`]: {
+    label: "Text Weight",
+    help: "How bold button text is.",
+    options: [
+      { label: "Regular", value: "400" },
+      { label: "Medium", value: "500" },
+      { label: "Semibold", value: "600" },
+      { label: "Bold", value: "700" },
+    ],
+  },
+  [`${BUTTONS}.textCase`]: {
+    label: "Text Case",
+    help: "Normal keeps the text as typed. Uppercase shows every button in capitals.",
+    options: [
+      { label: "Normal", value: "normal" },
+      { label: "UPPERCASE", value: "uppercase" },
+    ],
+  },
+  [`${BUTTONS}.arrow`]: {
+    label: "Arrow",
+    help: "A round arrow at the end of every button. It's on all buttons or none, so they always match.",
+    options: [
+      { label: "Show on every button", value: "show" },
+      { label: "Hide on every button", value: "hide" },
+    ],
+  },
+  [`${BUTTONS}.mobileWidth`]: {
+    label: "Mobile Width",
+    help: "On phones: full width keeps stacked buttons lined up; fit to text keeps them as wide as their label.",
+    options: [
+      { label: "Full width", value: "full" },
+      { label: "Fit to text", value: "auto" },
+    ],
+  },
+};
+
+const BUTTON_NUMBERS: Record<string, { label: string; min: number; max: number; help: string }> = {
+  [`${BUTTONS}.cornerRadius`]: { label: "Corner Radius (px)", min: 0, max: 36, help: "Only used when Shape is Rounded." },
+  [`${BUTTONS}.height`]: { label: "Height on Desktop (px)", min: 32, max: 72, help: "Every button on tablets and computers." },
+  [`${BUTTONS}.mobileHeight`]: { label: "Height on Mobile (px)", min: 32, max: 72, help: "Every button on phones. 44 or more is easiest to tap." },
+  [`${BUTTONS}.textSize`]: { label: "Text Size on Desktop (px)", min: 12, max: 24, help: "" },
+  [`${BUTTONS}.mobileTextSize`]: { label: "Text Size on Mobile (px)", min: 12, max: 24, help: "" },
+  [`${BUTTONS}.sidePadding`]: { label: "Side Padding (px)", min: 8, max: 48, help: "Space between the text and the button's edges." },
+  [`${BUTTONS}.borderWidth`]: { label: "Border Width (px)", min: 0, max: 4, help: "Outline thickness. Solid buttons use a border of their own colour, so every style is the same size." },
+};
+
+const GROUP_HELP: Record<string, string> = {
+  [`${BUTTONS}.solid`]: "Main buttons, e.g. Get the App, Request Demo.",
+  [`${BUTTONS}.outline`]: "Second buttons next to a main one, e.g. Contact Us.",
+  [`${BUTTONS}.light`]: "Buttons on orange or dark panels. Their outline version uses this background colour for its border and text.",
+};
+
+const COLOUR_LABELS: Record<string, string> = {
+  backgroundColor: "Background",
+  textColor: "Text",
+  borderColor: "Border",
+  hoverBackgroundColor: "Background on Hover",
+  hoverTextColor: "Text on Hover",
+  hoverBorderColor: "Border on Hover",
+};
+
+function colourField(key: string, value: string): Field {
+  return {
+    name: key,
+    label: COLOUR_LABELS[key] ?? humanize(key),
+    type: "text",
+    defaultValue: value,
+    validate: (input: unknown) =>
+      !input || HEX_OR_TRANSPARENT.test(String(input).trim()) || "Use a hex colour such as #F3651B, or transparent.",
+    admin: { components: { Field: COLOUR_FIELD } },
+  } as Field;
+}
+
+const STYLE_COLOURS = {
+  backgroundColor: "#F3651B",
+  textColor: "#FFFFFF",
+  borderColor: "#F3651B",
+  hoverBackgroundColor: "#E2560F",
+  hoverTextColor: "#FFFFFF",
+  hoverBorderColor: "#E2560F",
+};
+
+// Settings → Buttons → Custom Styles: extra styles any button field can pick
+function customStylesField(fieldPath: string): Field {
+  return {
+    name: "customStyles",
+    label: "Added Styles",
+    type: "array",
+    dbName: `a_${shortName(fieldPath)}`,
+    labels: { singular: "Style", plural: "Added Styles" },
+    admin: {
+      initCollapsed: true,
+      components: { RowLabel: ROW_LABEL },
+      description:
+        "Add your own button style, then pick it on any button (the Button Style dropdown under each button in Pages and Header & Footer). Shape and size stay the same as every other button; a style only sets colours.",
+    },
+    fields: [
+      {
+        name: "name",
+        label: "Style Name",
+        type: "text",
+        required: true,
+        admin: { description: "Shown in each button's Button Style dropdown, e.g. Dark or Green." },
+      } as Field,
+      ...Object.entries(STYLE_COLOURS).map(([key, value]) => colourField(key, value)),
+    ],
+  };
+}
+
+// Added under every button field (keys ending in Cta or Button with a label and link)
+export function buttonStyleField(): Field {
+  return {
+    name: "style",
+    label: "Button Style",
+    type: "text",
+    defaultValue: "",
+    admin: {
+      components: { Field: BUTTON_STYLE_FIELD },
+      description: "Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.",
+    },
+  } as Field;
+}
+
+function isButtonGroup(key: string, value: Record<string, unknown>) {
+  return /(cta|button)$/i.test(key) && typeof value.label === "string" && typeof value.link === "string" && !("style" in value);
+}
+
 export function isImageKey(key: string) {
   return IMAGE_KEY.test(key);
 }
@@ -117,6 +262,19 @@ export function isFileKey(key: string) {
 }
 
 function stringField(key: string, value: string, path: string): Field {
+  if (/Color$/.test(key) && path.startsWith(`${BUTTONS}.`)) return colourField(key, value);
+  if (BUTTON_SELECTS[path]) {
+    const rule = BUTTON_SELECTS[path];
+    return {
+      name: key,
+      label: rule.label,
+      type: "select",
+      defaultValue: value,
+      enumName: `e_${shortName(path)}`,
+      options: rule.options,
+      admin: { description: rule.help },
+    } as Field;
+  }
   if (key === "icon") {
     return {
       name: key,
@@ -273,7 +431,14 @@ export function fieldsFromDefaults(defaults: Record<string, unknown>, path = "")
     } else if (typeof value === "boolean") {
       fields.push({ name: key, label: humanize(key), type: "checkbox", defaultValue: value });
     } else if (typeof value === "number") {
-      fields.push({ name: key, label: humanize(key), type: "number", defaultValue: value });
+      const rule = BUTTON_NUMBERS[fieldPath];
+      fields.push(
+        rule
+          ? ({ name: key, label: rule.label, type: "number", defaultValue: value, min: rule.min, max: rule.max, admin: { step: key === "borderWidth" ? 0.5 : 1, description: rule.help || undefined } } as Field)
+          : { name: key, label: humanize(key), type: "number", defaultValue: value }
+      );
+    } else if (key === "customStyles" && fieldPath === `${BUTTONS}.customStyles`) {
+      fields.push(customStylesField(fieldPath));
     } else if (typeof value === "string") {
       fields.push(stringField(key, value, fieldPath));
     } else if (Array.isArray(value)) {
@@ -297,8 +462,8 @@ export function fieldsFromDefaults(defaults: Record<string, unknown>, path = "")
         name: key,
         label: humanize(key),
         type: "group",
-        admin: typeof nested.show === "boolean" ? { description: undefined } : undefined,
-        fields: fieldsFromDefaults(nested, fieldPath),
+        admin: GROUP_HELP[fieldPath] ? { description: GROUP_HELP[fieldPath] } : typeof nested.show === "boolean" ? { description: undefined } : undefined,
+        fields: [...fieldsFromDefaults(nested, fieldPath), ...(isButtonGroup(key, nested) ? [buttonStyleField()] : [])],
       });
     }
   }

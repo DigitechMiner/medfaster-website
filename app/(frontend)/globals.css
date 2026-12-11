@@ -314,3 +314,95 @@
   .kr-article h2 { font-size: 1.875rem; }
   .kr-article h3 { font-size: 1.375rem; }
 }
+
+/* ------------------------------------------------------------------
+   Buttons. Every button on the site is .kr-btn plus one style class.
+   Sizes and colours come from Settings → Site Settings → Buttons
+   (lib/buttons.ts writes the variables into each page). These rules
+   sit outside Tailwind's layers on purpose: they win over one-off
+   utility classes, so every button keeps the same shape and size.
+   ------------------------------------------------------------------ */
+:root {
+  --kr-btn-h: 44px;
+  --kr-btn-fs: 16px;
+  --kr-btn-fw: 500;
+  --kr-btn-case: none;
+  --kr-btn-px: 24px;
+  --kr-btn-pr: 50px;
+  --kr-btn-bw: 1.5px;
+  --kr-btn-radius: 9999px;
+  --kr-btn-chip-radius: 9999px;
+  --kr-btn-arrow: block;
+  --kr-btn-mw: 100%;
+  --kr-btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+}
+
+.kr-btn {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center;
+  height: var(--kr-btn-h);
+  min-height: 0;
+  margin-block: 0;
+  padding: 0 var(--kr-btn-pr) 0 var(--kr-btn-px);
+  border: var(--kr-btn-bw) solid var(--kr-b-border, #f3651b);
+  border-radius: var(--kr-btn-radius);
+  background-color: var(--kr-b-bg, #f3651b);
+  color: var(--kr-b-text, #fff);
+  font-size: var(--kr-btn-fs);
+  font-weight: var(--kr-btn-fw);
+  text-transform: var(--kr-btn-case);
+  letter-spacing: normal;
+  line-height: 1;
+  white-space: nowrap;
+}
+.kr-btn:hover:not(:disabled) {
+  background-color: var(--kr-b-hbg);
+  color: var(--kr-b-htext);
+  border-color: var(--kr-b-hborder);
+}
+
+/* The circle with an arrow at the end (Buttons → Arrow) */
+.kr-btn::before,
+.kr-btn::after {
+  content: "";
+  display: var(--kr-btn-arrow);
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: calc(var(--kr-btn-h) - 2 * var(--kr-btn-bw) - 6px);
+  height: calc(var(--kr-btn-h) - 2 * var(--kr-btn-bw) - 6px);
+  border-radius: var(--kr-btn-chip-radius);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.kr-btn::before {
+  background-color: var(--kr-b-chip, #fff);
+}
+.kr-btn::after {
+  background-color: var(--kr-b-chip-icon, #f3651b);
+  -webkit-mask: var(--kr-btn-icon) center / 16px 16px no-repeat;
+  mask: var(--kr-btn-icon) center / 16px 16px no-repeat;
+  transition: transform 0.2s ease;
+}
+.kr-btn--icon-download {
+  --kr-btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3'/%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+.kr-btn--icon-menu {
+  --kr-btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.kr-btn--icon-menu[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-btn::after {
+    transition: none;
+  }
+}
+
+/* Phones: every button the same width (Buttons → Mobile width), label centred */
+@media (max-width: 639.98px) {
+  .kr-btn {
+    width: var(--kr-btn-mw);
+  }
+}

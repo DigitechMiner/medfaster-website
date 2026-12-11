@@ -2,6 +2,7 @@ import type { Block, Field } from "payload";
 import { ICON_NAMES } from "../../lib/cms/icon-names";
 import { CTA_LINK_HELP } from "../../lib/cms/cta-help";
 import { textList } from "../fields/text-list";
+import { buttonStyleField } from "../fields/from-defaults";
 
 // Sections an editor can stack to build a custom page (cms/collections/Pages.ts).
 // Each one is drawn on the website by components/blocks/*.
@@ -26,6 +27,7 @@ function button(name: string, label: string): Field {
           { name: "link", type: "text", admin: { description: CTA_LINK_HELP } },
         ],
       },
+      buttonStyleField(),
     ],
   };
 }

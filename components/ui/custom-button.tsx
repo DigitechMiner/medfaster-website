@@ -1,82 +1,69 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { LucideIcon } from "lucide-react";
+import { styleClass } from "@/lib/buttons";
 
-// The site has exactly two button designs, identical in shape and size on
-// every screen: SOLID (filled) and OUTLINE (hollow, bordered).
-//   primary         - solid orange
-//   secondary       - outline orange
-//   inverse         - solid white, for orange or dark panels
-//   inverse-outline - outline white, for orange or dark panels
-//   muted           - kept for older content; renders as outline
-// `size` is accepted for compatibility but every button is the same size.
+// Every button on the website looks the same: shape, size, text and the arrow
+// come from Settings → Site Settings → Buttons, and only the colours change
+// with the style. The rules are .kr-btn in app/(frontend)/globals.css.
+//
+// Styles a button uses by default (`variant`):
+//   primary         - Solid
+//   secondary       - Outline
+//   inverse         - Light, for orange or dark panels
+//   inverse-outline - outline version of Light, for orange or dark panels
+//   muted           - older content; same as Outline
+// A style picked on the button's field in the admin (`buttonStyle`) wins over the default.
 export type ButtonVariant = "primary" | "secondary" | "inverse" | "inverse-outline" | "muted";
 
-export interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  rightIcon?: LucideIcon;
-  iconClassName?: string;
-  iconContainerClassName?: string;
-  size?: "xs" | "sm" | "md" | "lg";
-  variant?: ButtonVariant;
-}
+/** The symbol in the circle at the end of the button (shown when Buttons → Arrow is on). */
+export type ButtonIconKind = "arrow" | "download" | "menu";
 
-const variantClasses: Record<ButtonVariant, { button: string; chip: string; icon: string }> = {
-  primary: {
-    button: "bg-[#F3651B] border-[#F3651B] text-white hover:bg-[#E2560F] hover:border-[#E2560F]",
-    chip: "bg-white",
-    icon: "text-[#F3651B]",
-  },
-  secondary: {
-    button: "bg-white border-[#F3651B] text-[#F3651B] hover:bg-[#FEF0E7]",
-    chip: "bg-[#F3651B]",
-    icon: "text-white",
-  },
-  inverse: {
-    button: "bg-white border-white text-[#252B37] hover:bg-[#FEF0E7] hover:border-[#FEF0E7]",
-    chip: "bg-[#F3651B]",
-    icon: "text-white",
-  },
-  "inverse-outline": {
-    button: "bg-transparent border-white text-white hover:bg-white/10",
-    chip: "bg-white",
-    icon: "text-[#F3651B]",
-  },
-  muted: {
-    button: "bg-white border-[#F3651B] text-[#F3651B] hover:bg-[#FEF0E7]",
-    chip: "bg-[#F3651B]",
-    icon: "text-white",
-  },
+const VARIANT_CLASS: Record<ButtonVariant, string> = {
+  primary: "kr-btn--solid",
+  secondary: "kr-btn--outline",
+  muted: "kr-btn--outline",
+  inverse: "kr-btn--light",
+  "inverse-outline": "kr-btn--light-outline",
 };
 
-// Shared shape: 44px tall pill, 16px medium text, 1.5px border on both designs
-// (solid buttons get a same-colour border so both are exactly the same size).
-const BASE =
-  "items-center justify-center gap-3 shrink-0 w-fit rounded-full border-[1.5px] h-11 text-base font-medium leading-none whitespace-nowrap " +
-  "transition-colors duration-200 motion-reduce:transition-none " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
-
-/** Classes for anything that should look like a site button (links included). */
-export function buttonClasses({ variant = "primary", withIcon = false, className }: { variant?: ButtonVariant; withIcon?: boolean; className?: string } = {}) {
-  // On phones every button is full width with its label (and arrow) centred, so
-  // buttons stacked in a group always line up. From 640px up they size to the text.
-  return cn("inline-flex", BASE, withIcon ? "pl-5 pr-1" : "px-6", variantClasses[variant].button, className, "max-sm:w-full justify-center");
+export interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  /** Style picked in the admin for this button ("solid", "outline", "light" or an added style) */
+  buttonStyle?: string;
+  icon?: ButtonIconKind;
+  /** @deprecated The arrow is set for every button in Site Settings → Buttons */
+  rightIcon?: unknown;
+  /** @deprecated */
+  iconClassName?: string;
+  /** @deprecated */
+  iconContainerClassName?: string;
+  /** @deprecated Every button is the same size */
+  size?: "xs" | "sm" | "md" | "lg";
 }
 
-/** The round arrow chip at the end of a button. */
-export function ButtonIcon({ icon: Icon, variant = "primary", className, iconClassName }: { icon: LucideIcon; variant?: ButtonVariant; className?: string; iconClassName?: string }) {
-  return (
-    <span className={cn("inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full", variantClasses[variant].chip, className)}>
-      <Icon className={cn("h-4 w-4", variantClasses[variant].icon, iconClassName)} aria-hidden="true" />
-    </span>
+/** Classes for anything that should look like a site button (links included). */
+export function buttonClasses({
+  variant = "primary",
+  buttonStyle,
+  icon = "arrow",
+  className,
+}: { variant?: ButtonVariant; buttonStyle?: string; icon?: ButtonIconKind; className?: string; withIcon?: boolean } = {}) {
+  return cn(
+    "inline-flex items-center gap-2 shrink-0 w-fit transition-colors duration-200 motion-reduce:transition-none",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3651B]/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+    className,
+    "kr-btn",
+    VARIANT_CLASS[variant],
+    styleClass(buttonStyle),
+    icon !== "arrow" && `kr-btn--icon-${icon}`
   );
 }
 
 const CustomButton = React.forwardRef<HTMLButtonElement, CustomButtonProps>(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  ({ className, rightIcon: RightIcon, iconClassName, iconContainerClassName, size, variant = "primary", children, ...props }, ref) => (
-    <button ref={ref} className={buttonClasses({ variant, withIcon: !!RightIcon, className: cn("flex my-2", className) })} {...props}>
+  ({ className, rightIcon, iconClassName, iconContainerClassName, size, variant = "primary", buttonStyle, icon, children, ...props }, ref) => (
+    <button ref={ref} className={buttonClasses({ variant, buttonStyle, icon, className: cn("flex", className) })} {...props}>
       <span>{children}</span>
-      {RightIcon && <ButtonIcon icon={RightIcon} variant={variant} className={iconContainerClassName} />}
     </button>
   )
 );

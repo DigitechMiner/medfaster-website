@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { ResponsiveParagraph } from "@/components/ui/paragraph";
@@ -7,7 +6,7 @@ import type { InvestorsContent } from "@/content/pages/investors";
 import { DeckButton } from "./deck";
 import { visibleRounds } from "@/lib/investors/rounds";
 import { RoundsCard } from "./rounds";
-import { buttonClasses, ButtonIcon } from "@/components/ui/custom-button";
+import { buttonClasses } from "@/components/ui/custom-button";
 
 // Orange "now raising" band with the round details card
 export function InvestorsHero({ hero, round, hasDeck }: { hero: InvestorsContent["hero"]; round: InvestorsContent["round"]; hasDeck: boolean }) {
@@ -48,10 +47,9 @@ export function InvestorsHero({ hero, round, hasDeck }: { hero: InvestorsContent
             {hero.contactButtonLabel && (
               <a
                 href="#investor-form"
-                className={buttonClasses({ variant: "inverse-outline", withIcon: true, className: "w-full sm:w-fit" })}
+                className={buttonClasses({ variant: "inverse-outline" })}
               >
                 <span>{hero.contactButtonLabel}</span>
-                <ButtonIcon icon={ArrowRight} variant="inverse-outline" />
               </a>
             )}
           </div>

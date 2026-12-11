@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Script from "next/script";
+import { buttonClasses } from "@/components/ui/custom-button";
 import { usePathname } from "next/navigation";
 import { useTracking } from "@/components/providers/tracking";
 import { CONSENT_EVENT, cleanContainerId, cleanMeasurementId, cleanPixelId, saveConsent, subscribeConsent, readConsent, type Consent } from "@/lib/tracking";
@@ -70,18 +71,18 @@ export function Tracking() {
                 </Link>
               )}
             </p>
-            <div className="flex shrink-0 gap-2">
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
               <button
                 type="button"
                 onClick={() => choose("denied")}
-                className="flex-1 rounded-full border border-[#D5D7DA] px-5 py-2.5 text-sm font-medium text-[#252B37] hover:bg-[#FAFAFA] sm:flex-none"
+                className={buttonClasses({ variant: "secondary" })}
               >
                 {cookieBanner.declineLabel}
               </button>
               <button
                 type="button"
                 onClick={() => choose("granted")}
-                className="flex-1 rounded-full bg-[#F3651B] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 sm:flex-none"
+                className={buttonClasses()}
               >
                 {cookieBanner.acceptLabel}
               </button>

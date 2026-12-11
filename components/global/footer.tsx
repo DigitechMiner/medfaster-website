@@ -3,11 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Facebook, Instagram, Linkedin, Mail, Phone, Smartphone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { submitLead } from "@/utils/leads";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { CustomButton } from "@/components/ui/custom-button";
+import { chosenStyle } from "@/lib/buttons";
 import { ResponsiveParagraph } from "@/components/ui/paragraph";
 import { useModalStore } from "@/stores/modalStore";
 import Image from "@/components/ui/image";
@@ -106,9 +107,7 @@ export function Footer() {
               <CustomButton
                 type="submit"
                 disabled={isSubmitting}
-                rightIcon={ArrowRight}
-                size="md"
-                className="w-full sm:w-auto my-0 justify-center"
+                className="w-full sm:w-auto"
               >
                 {isSubmitting ? footer.newsletter.sendingLabel : footer.newsletter.buttonLabel}
               </CustomButton>
@@ -170,10 +169,7 @@ export function Footer() {
                 {footer.appButton.label && (
                   <CustomButton
                     variant="secondary"
-                    size="sm"
-                    rightIcon={Smartphone}
-                    iconClassName="w-3.5 h-3.5"
-                    className="my-0 min-h-10 pl-4"
+                    buttonStyle={chosenStyle(footer.appButton)}
                     onClick={() => runLink(footer.appButton.link)}
                   >
                     {footer.appButton.label}

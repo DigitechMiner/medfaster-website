@@ -21,6 +21,7 @@ import { getTracking } from "@/lib/cms/tracking";
 import { getAddressMoves, pagePath } from "@/lib/cms/page-addresses";
 import { PageMovesProvider } from "@/components/providers/page-moves";
 import { visibleRounds } from "@/lib/investors/rounds";
+import { buttonCss } from "@/lib/buttons";
 
 // Favicon comes from Settings → Site Settings → Branding
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,6 +62,8 @@ export default async function RootLayout({
         // Loading placeholder for photos (Site Settings → Branding)
         style={{ "--kr-placeholder-image": `url("${siteSettings.branding.placeholderImage}")` } as React.CSSProperties}
       >
+        {/* Every button's shape, size and colours (Site Settings → Buttons) */}
+        <style id="kr-buttons" dangerouslySetInnerHTML={{ __html: buttonCss(siteSettings.buttons) }} />
         <SiteSettingsProvider value={siteSettings}>
         <HeaderFooterProvider value={headerFooter}>
         <TrackingProvider value={tracking}>

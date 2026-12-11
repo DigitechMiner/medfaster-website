@@ -5,7 +5,8 @@ import { CustomButton, type CustomButtonProps } from "@/components/ui/custom-but
 import { useModalStore, type ModalId } from "@/stores/modalStore";
 import { useSiteSettings } from "@/components/providers/site-settings";
 
-export type Cta = { label: string; link: string };
+// `style` is the Button Style picked on the button field in the admin ("" = the button's default)
+export type Cta = { label: string; link: string; style?: string };
 
 // Special links editors can use to open the site's popups
 const MODAL_LINKS: Record<string, ModalId> = {
@@ -33,7 +34,7 @@ export function CtaButton({ cta, ...props }: { cta: Cta } & Omit<CustomButtonPro
   const go = useCtaAction();
   if (!cta?.label) return null;
   return (
-    <CustomButton {...props} onClick={() => cta.link && go(cta.link)}>
+    <CustomButton buttonStyle={cta.style} {...props} onClick={() => cta.link && go(cta.link)}>
       {cta.label}
     </CustomButton>
   );

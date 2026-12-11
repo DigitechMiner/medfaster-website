@@ -46,6 +46,7 @@ import * as migration_20261209_140000_rutvij_photo_crop from './20261209_140000_
 import * as migration_20261209_150000_recruiter_screenshots from './20261209_150000_recruiter_screenshots';
 import * as migration_20261209_160000_seo_descriptions from './20261209_160000_seo_descriptions';
 import * as migration_20261209_170000_investors_title from './20261209_170000_investors_title';
+import * as migration_20261210_092515_button_settings from './20261210_092515_button_settings';
 
 export const migrations = [
   {
@@ -226,7 +227,7 @@ export const migrations = [
   {
     up: migration_20261203_210032_app_screenshots.up,
     down: migration_20261203_210032_app_screenshots.down,
-    name: '20261203_210032_app_screenshots'
+    name: '20261203_210032_app_screenshots',
   },
   {
     up: migration_20261203_210100_app_screenshots_content.up,
@@ -287,5 +288,10 @@ export const migrations = [
     up: migration_20261209_170000_investors_title.up,
     down: migration_20261209_170000_investors_title.down,
     name: '20261209_170000_investors_title',
+  },
+  {
+    up: migration_20261210_092515_button_settings.up,
+    down: migration_20261210_092515_button_settings.down,
+    name: '20261210_092515_button_settings'
   },
 ];

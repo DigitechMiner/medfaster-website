@@ -295,6 +295,10 @@ export interface Page {
                * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
                */
               link?: string | null;
+              /**
+               * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+               */
+              style?: string | null;
             };
             /**
              * Leave the label empty to hide this button.
@@ -305,6 +309,10 @@ export interface Page {
                * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
                */
               link?: string | null;
+              /**
+               * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+               */
+              style?: string | null;
             };
             /**
              * Section background.
@@ -365,6 +373,10 @@ export interface Page {
                * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
                */
               link?: string | null;
+              /**
+               * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+               */
+              style?: string | null;
             };
             /**
              * Section background.
@@ -594,6 +606,10 @@ export interface Page {
                * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
                */
               link?: string | null;
+              /**
+               * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+               */
+              style?: string | null;
             };
             /**
              * Section background.
@@ -657,6 +673,10 @@ export interface Page {
                * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
                */
               link?: string | null;
+              /**
+               * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+               */
+              style?: string | null;
             };
             id?: string | null;
             blockName?: string | null;
@@ -677,6 +697,10 @@ export interface Page {
                * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
                */
               link?: string | null;
+              /**
+               * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+               */
+              style?: string | null;
             };
             /**
              * Section background.
@@ -1176,12 +1200,14 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               secondaryButton?:
                 | T
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               background?: T;
               id?: T;
@@ -1214,6 +1240,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               background?: T;
               id?: T;
@@ -1255,6 +1282,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               background?: T;
               id?: T;
@@ -1296,6 +1324,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               id?: T;
               blockName?: T;
@@ -1310,6 +1339,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               background?: T;
               id?: T;
@@ -1622,6 +1652,101 @@ export interface SiteSetting {
     notConnectedMessage?: string | null;
     networkErrorMessage?: string | null;
   };
+  buttons?: {
+    /**
+     * Pill: fully round ends. Rounded: soft corners (set Corner Radius). Square: sharp corners.
+     */
+    shape?: ('pill' | 'rounded' | 'square') | null;
+    /**
+     * Only used when Shape is Rounded.
+     */
+    cornerRadius?: number | null;
+    /**
+     * Every button on tablets and computers.
+     */
+    height?: number | null;
+    /**
+     * Every button on phones. 44 or more is easiest to tap.
+     */
+    mobileHeight?: number | null;
+    textSize?: number | null;
+    mobileTextSize?: number | null;
+    /**
+     * How bold button text is.
+     */
+    textWeight?: ('400' | '500' | '600' | '700') | null;
+    /**
+     * Normal keeps the text as typed. Uppercase shows every button in capitals.
+     */
+    textCase?: ('normal' | 'uppercase') | null;
+    /**
+     * Space between the text and the button's edges.
+     */
+    sidePadding?: number | null;
+    /**
+     * Outline thickness. Solid buttons use a border of their own colour, so every style is the same size.
+     */
+    borderWidth?: number | null;
+    /**
+     * A round arrow at the end of every button. It's on all buttons or none, so they always match.
+     */
+    arrow?: ('show' | 'hide') | null;
+    /**
+     * On phones: full width keeps stacked buttons lined up; fit to text keeps them as wide as their label.
+     */
+    mobileWidth?: ('full' | 'auto') | null;
+    /**
+     * Main buttons, e.g. Get the App, Request Demo.
+     */
+    solid?: {
+      backgroundColor?: string | null;
+      textColor?: string | null;
+      borderColor?: string | null;
+      hoverBackgroundColor?: string | null;
+      hoverTextColor?: string | null;
+      hoverBorderColor?: string | null;
+    };
+    /**
+     * Second buttons next to a main one, e.g. Contact Us.
+     */
+    outline?: {
+      backgroundColor?: string | null;
+      textColor?: string | null;
+      borderColor?: string | null;
+      hoverBackgroundColor?: string | null;
+      hoverTextColor?: string | null;
+      hoverBorderColor?: string | null;
+    };
+    /**
+     * Buttons on orange or dark panels. Their outline version uses this background colour for its border and text.
+     */
+    light?: {
+      backgroundColor?: string | null;
+      textColor?: string | null;
+      borderColor?: string | null;
+      hoverBackgroundColor?: string | null;
+      hoverTextColor?: string | null;
+      hoverBorderColor?: string | null;
+    };
+    /**
+     * Add your own button style, then pick it on any button (the Button Style dropdown under each button in Pages and Header & Footer). Shape and size stay the same as every other button; a style only sets colours.
+     */
+    customStyles?:
+      | {
+          /**
+           * Shown in each button's Button Style dropdown, e.g. Dark or Green.
+           */
+          name: string;
+          backgroundColor?: string | null;
+          textColor?: string | null;
+          borderColor?: string | null;
+          hoverBackgroundColor?: string | null;
+          hoverTextColor?: string | null;
+          hoverBorderColor?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   branding?: {
     /**
      * Shown in the header, footer, pop-ups and loading screen. SVG works best; otherwise a wide transparent PNG. Leave empty to keep the current image.
@@ -1758,6 +1883,10 @@ export interface HeaderFooter {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     primaryButton?: {
       label?: string | null;
@@ -1765,6 +1894,10 @@ export interface HeaderFooter {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     loginLinks?:
       | {
@@ -1805,6 +1938,10 @@ export interface HeaderFooter {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     columns?:
       | {
@@ -1863,6 +2000,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -1870,6 +2011,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/images/hero/card-photo.webp).
@@ -1897,6 +2042,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   urgentStaffing?: {
@@ -2013,6 +2162,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -2020,6 +2173,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   ai?: {
@@ -2130,6 +2287,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   trust?: {
@@ -2269,6 +2430,10 @@ export interface PageHome {
              * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
              */
             link?: string | null;
+            /**
+             * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+             */
+            style?: string | null;
           };
           id?: string | null;
         }[]
@@ -2298,6 +2463,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     sampleAmount?: string | null;
     sampleShift?: string | null;
@@ -2324,6 +2493,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
@@ -2336,6 +2509,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     organizationsSecondaryCta?: {
       label?: string | null;
@@ -2343,6 +2520,10 @@ export interface PageHome {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   _status?: ('draft' | 'published') | null;
@@ -2388,6 +2569,10 @@ export interface PageProfessional {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/images/hero/mobile-address.webp).
@@ -2522,6 +2707,10 @@ export interface PageProfessional {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   urgentStaffing?: {
@@ -2638,6 +2827,10 @@ export interface PageProfessional {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -2645,6 +2838,10 @@ export interface PageProfessional {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   ai?: {
@@ -2904,6 +3101,10 @@ export interface PageProfessional {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     sampleAmount?: string | null;
     sampleShift?: string | null;
@@ -3033,6 +3234,10 @@ export interface PageProfessional {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/images/hero/nurse.webp).
@@ -3087,6 +3292,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -3094,6 +3303,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/img/recruiter/dashboard.webp).
@@ -3235,6 +3448,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   urgentStaffing?: {
@@ -3351,6 +3568,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -3358,6 +3579,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   dashboard?: {
@@ -3514,6 +3739,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     sampleAmount?: string | null;
     sampleShift?: string | null;
@@ -3532,6 +3761,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   testimonials?: {
@@ -3555,6 +3788,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -3562,6 +3799,10 @@ export interface PageOrganization {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/img/people/nurse-02.webp).
@@ -4094,6 +4335,10 @@ export interface PagePricing {
              * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
              */
             link?: string | null;
+            /**
+             * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+             */
+            style?: string | null;
           };
           highlighted?: boolean | null;
           badge?: string | null;
@@ -4187,6 +4432,10 @@ export interface PageCareer {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/images/team/girl-with-specs.webp).
@@ -4277,6 +4526,10 @@ export interface PageBlog {
          * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
          */
         link?: string | null;
+        /**
+         * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+         */
+        style?: string | null;
       };
       secondaryButton?: {
         label?: string | null;
@@ -4284,6 +4537,10 @@ export interface PageBlog {
          * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
          */
         link?: string | null;
+        /**
+         * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+         */
+        style?: string | null;
       };
     };
     /**
@@ -4580,6 +4837,10 @@ export interface PageAbout {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   whyKeRaeva?: {
@@ -4617,6 +4878,10 @@ export interface PageAbout {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   _status?: ('draft' | 'published') | null;
@@ -4653,6 +4918,10 @@ export interface PageKeraevaAi {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryCta?: {
       label?: string | null;
@@ -4660,6 +4929,10 @@ export interface PageKeraevaAi {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Leave empty to keep the current image (/img/recruiter/candidate-profile.webp).
@@ -5232,6 +5505,10 @@ export interface PageKeraevaAi {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
@@ -5244,6 +5521,10 @@ export interface PageKeraevaAi {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     organizationsSecondaryCta?: {
       label?: string | null;
@@ -5251,6 +5532,10 @@ export interface PageKeraevaAi {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   _status?: ('draft' | 'published') | null;
@@ -5308,6 +5593,10 @@ export interface PageOurTeam {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
   };
   filters?: {
@@ -5385,6 +5674,10 @@ export interface PageNotFound {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     secondaryButton?: {
       label?: string | null;
@@ -5392,6 +5685,10 @@ export interface PageNotFound {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     /**
      * Wrap words in **double asterisks** to show them in orange. Start a new line with Enter.
@@ -5523,6 +5820,10 @@ export interface PagePopup {
        * A page (/about), a page section (/medical-organizations#urgent-staffing), a full URL, or #get-app, #get-started, #request-demo or #start-hiring to open the matching popup or the recruiter sign-up.
        */
       link?: string | null;
+      /**
+       * Default keeps the style this button was designed with. Styles are set in Settings → Site Settings → Buttons.
+       */
+      style?: string | null;
     };
     dismissLabel?: string | null;
   };
@@ -5584,6 +5885,64 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         sendFailedMessage?: T;
         notConnectedMessage?: T;
         networkErrorMessage?: T;
+      };
+  buttons?:
+    | T
+    | {
+        shape?: T;
+        cornerRadius?: T;
+        height?: T;
+        mobileHeight?: T;
+        textSize?: T;
+        mobileTextSize?: T;
+        textWeight?: T;
+        textCase?: T;
+        sidePadding?: T;
+        borderWidth?: T;
+        arrow?: T;
+        mobileWidth?: T;
+        solid?:
+          | T
+          | {
+              backgroundColor?: T;
+              textColor?: T;
+              borderColor?: T;
+              hoverBackgroundColor?: T;
+              hoverTextColor?: T;
+              hoverBorderColor?: T;
+            };
+        outline?:
+          | T
+          | {
+              backgroundColor?: T;
+              textColor?: T;
+              borderColor?: T;
+              hoverBackgroundColor?: T;
+              hoverTextColor?: T;
+              hoverBorderColor?: T;
+            };
+        light?:
+          | T
+          | {
+              backgroundColor?: T;
+              textColor?: T;
+              borderColor?: T;
+              hoverBackgroundColor?: T;
+              hoverTextColor?: T;
+              hoverBorderColor?: T;
+            };
+        customStyles?:
+          | T
+          | {
+              name?: T;
+              backgroundColor?: T;
+              textColor?: T;
+              borderColor?: T;
+              hoverBackgroundColor?: T;
+              hoverTextColor?: T;
+              hoverBorderColor?: T;
+              id?: T;
+            };
       };
   branding?:
     | T
@@ -5677,12 +6036,14 @@ export interface HeaderFooterSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         primaryButton?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         loginLinks?:
           | T
@@ -5714,6 +6075,7 @@ export interface HeaderFooterSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         columns?:
           | T
@@ -5761,12 +6123,14 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         image?: T;
         imageAlt?: T;
@@ -5789,6 +6153,7 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   urgentStaffing?:
@@ -5816,12 +6181,14 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   ai?:
@@ -5843,6 +6210,7 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   trust?:
@@ -5890,6 +6258,7 @@ export interface PageHomeSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               id?: T;
             };
@@ -5913,6 +6282,7 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         sampleAmount?: T;
         sampleShift?: T;
@@ -5936,6 +6306,7 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         organizationsHeading?: T;
         organizationsBody?: T;
@@ -5944,12 +6315,14 @@ export interface PageHomeSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         organizationsSecondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   _status?: T;
@@ -5984,6 +6357,7 @@ export interface PageProfessionalsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         appImage?: T;
         appImageAlt?: T;
@@ -6014,6 +6388,7 @@ export interface PageProfessionalsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   urgentStaffing?:
@@ -6041,12 +6416,14 @@ export interface PageProfessionalsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   ai?:
@@ -6120,6 +6497,7 @@ export interface PageProfessionalsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         sampleAmount?: T;
         sampleShift?: T;
@@ -6158,6 +6536,7 @@ export interface PageProfessionalsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         image?: T;
         imageAlt?: T;
@@ -6200,12 +6579,14 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         image?: T;
         imageAlt?: T;
@@ -6245,6 +6626,7 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   urgentStaffing?:
@@ -6272,12 +6654,14 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   dashboard?:
@@ -6336,6 +6720,7 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         sampleAmount?: T;
         sampleShift?: T;
@@ -6352,6 +6737,7 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   testimonials?:
@@ -6372,12 +6758,14 @@ export interface PageOrganizationsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         image?: T;
         imageAlt?: T;
@@ -6740,6 +7128,7 @@ export interface PagePricingSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               highlighted?: T;
               badge?: T;
@@ -6809,6 +7198,7 @@ export interface PageCareersSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         image?: T;
         imageAlt?: T;
@@ -6878,12 +7268,14 @@ export interface PageBlogSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
               secondaryButton?:
                 | T
                 | {
                     label?: T;
                     link?: T;
+                    style?: T;
                   };
             };
         moreHeading?: T;
@@ -6990,6 +7382,7 @@ export interface PageAboutSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   whyKeRaeva?:
@@ -7023,6 +7416,7 @@ export interface PageAboutSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   _status?: T;
@@ -7054,12 +7448,14 @@ export interface PageKeraevaAiSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         image?: T;
         imageAlt?: T;
@@ -7182,6 +7578,7 @@ export interface PageKeraevaAiSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         organizationsHeading?: T;
         organizationsBody?: T;
@@ -7190,12 +7587,14 @@ export interface PageKeraevaAiSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         organizationsSecondaryCta?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   _status?: T;
@@ -7244,6 +7643,7 @@ export interface PageOurTeamSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
       };
   filters?:
@@ -7311,12 +7711,14 @@ export interface PageNotFoundSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         secondaryButton?:
           | T
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         linksHeading?: T;
         links?:
@@ -7405,6 +7807,7 @@ export interface PagePopupsSelect<T extends boolean = true> {
           | {
               label?: T;
               link?: T;
+              style?: T;
             };
         dismissLabel?: T;
       };

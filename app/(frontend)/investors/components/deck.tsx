@@ -8,7 +8,7 @@ import { Paragraph } from "@/components/ui/paragraph";
 import { submitLead } from "@/utils/leads";
 import { useSiteSettings } from "@/components/providers/site-settings";
 import type { InvestorsContent } from "@/content/pages/investors";
-import { buttonClasses, ButtonIcon } from "@/components/ui/custom-button";
+import { buttonClasses } from "@/components/ui/custom-button";
 
 // The pitch deck is private: people leave their name and email first, then the
 // server hands back a 24-hour link and the download starts straight away.
@@ -39,10 +39,9 @@ export function DeckButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      className={buttonClasses({ variant: "inverse", withIcon: true, className: "w-full sm:w-fit" })}
+      className={buttonClasses({ variant: "inverse", icon: "download" })}
     >
       <span>{label}</span>
-      <ButtonIcon icon={Download} variant="inverse" />
     </button>
   );
 }
@@ -119,10 +118,9 @@ export function DeckCard({ deck, form }: { deck: DeckContent; form: FormText }) 
             onClick={openForm}
             aria-expanded={open}
             aria-controls={`${id}-form`}
-            className={buttonClasses({ withIcon: true })}
+            className={buttonClasses({ icon: "download" })}
           >
             <span>{deck.buttonLabel}</span>
-            <ButtonIcon icon={Download} />
           </button>
         )}
       </div>
@@ -191,10 +189,9 @@ export function DeckCard({ deck, form }: { deck: DeckContent; form: FormText }) 
                 <button
                   type="submit"
                   disabled={sending}
-                  className={buttonClasses({ withIcon: true })}
+                  className={buttonClasses({ icon: "download" })}
                 >
                   <span>{sending ? deck.downloadingLabel : deck.gateSubmitLabel}</span>
-                  <ButtonIcon icon={Download} />
                 </button>
                 <Paragraph size="xs" className="text-[#717680]">
                   {form.privacyNote}{" "}

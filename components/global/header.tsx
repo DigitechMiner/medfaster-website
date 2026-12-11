@@ -5,6 +5,7 @@ import { useState, ReactNode, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CustomButton } from "@/components/ui/custom-button";
+import { chosenStyle } from "@/lib/buttons";
 import Image from "@/components/ui/image";
 import { useModalStore } from "@/stores/modalStore";
 import { cn } from "@/lib/utils";
@@ -300,7 +301,8 @@ export default function Header({ children }: HeaderProps) {
             {header.secondaryButton.label && (
               <CustomButton
                 variant="secondary"
-                className="hidden lg:flex my-0"
+                buttonStyle={chosenStyle(header.secondaryButton)}
+                className="hidden lg:flex"
                 onClick={() => runLink(header.secondaryButton.link)}
               >
                 {header.secondaryButton.label}
@@ -308,7 +310,8 @@ export default function Header({ children }: HeaderProps) {
             )}
             {header.primaryButton.label && loginLinks.length === 0 && (
               <CustomButton
-                className="hidden md:flex my-0"
+                buttonStyle={chosenStyle(header.primaryButton)}
+                className="hidden md:flex"
                 onClick={() => runLink(header.primaryButton.link)}
               >
                 {header.primaryButton.label}
@@ -323,15 +326,13 @@ export default function Header({ children }: HeaderProps) {
                 onMouseLeave={closeOnLeave}
               >
                 <CustomButton
-                  className="my-0"
+                  icon="menu"
+                  buttonStyle={chosenStyle(header.primaryButton)}
                   aria-expanded={loginOpen}
                   aria-haspopup="true"
                   onClick={(e) => setOpenSubmenu(e.detail === 0 && loginOpen ? null : LOGIN_MENU)}
                 >
-                  <span className="inline-flex items-center gap-1">
-                    {header.primaryButton.label}
-                    <ChevronDown size={18} className={cn(motion, loginOpen && "rotate-180")} aria-hidden="true" />
-                  </span>
+                  {header.primaryButton.label}
                 </CustomButton>
                 <div
                   className={cn(
@@ -504,7 +505,8 @@ export default function Header({ children }: HeaderProps) {
           {header.secondaryButton.label && (
             <CustomButton
               variant="secondary"
-              className="w-full justify-center my-0"
+              buttonStyle={chosenStyle(header.secondaryButton)}
+              className="w-full"
               onClick={() => {
                 setMobileOpen(false);
                 runLink(header.secondaryButton.link);
@@ -515,7 +517,8 @@ export default function Header({ children }: HeaderProps) {
           )}
           {header.primaryButton.label && loginLinks.length === 0 && (
             <CustomButton
-              className="w-full justify-center my-0"
+              buttonStyle={chosenStyle(header.primaryButton)}
+              className="w-full"
               onClick={() => runLink(header.primaryButton.link)}
             >
               {header.primaryButton.label}
@@ -525,8 +528,8 @@ export default function Header({ children }: HeaderProps) {
           {loginLinks.map((item, index) => (
             <CustomButton
               key={item.label}
-              variant={index === 0 ? "primary" : "muted"}
-              className="w-full justify-center my-0"
+              variant={index === 0 ? "primary" : "secondary"}
+              className="w-full"
               onClick={() => {
                 setMobileOpen(false);
                 runLink(item.link);

@@ -64,6 +64,10 @@ export function mergeContent<T>(defaults: T, cms: unknown, saved: boolean): T {
     const source = isPlain(cms) ? cms : {};
     const out: Plain = {};
     for (const [key, value] of Object.entries(defaults)) out[key] = mergeContent(value, source[key], saved);
+    // A button's Button Style (added to every button field in the admin) has no code default
+    if ("label" in defaults && "link" in defaults && !("style" in defaults) && typeof source.style === "string" && source.style.trim()) {
+      out.style = source.style.trim();
+    }
     return out as T;
   }
 
