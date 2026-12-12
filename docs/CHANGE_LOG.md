@@ -22,6 +22,12 @@ To add new changes to the table, run `node scripts/change-log.mjs`. To capture b
 
 ---
 
+## 11 December 2026
+
+| # | Change | Page | Type | Commit | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 22 | **Buttons: one design for every button, set in the admin.** New tab **Settings → Site Settings → Buttons**: shape (pill / rounded / square), corner radius, height and text size for desktop and mobile, text weight and case, side padding, border width, arrow on every button or none, and full-width or fit-to-text on phones. Three built-in styles (Solid, Outline, Light for orange or dark panels) with background, text, border and hover colours. **Added Styles** lets editors create more colour styles, and every button field (Pages, Header & Footer, page builder) has a **Button Style** dropdown to use any style anywhere. Fixed the mixed designs: arrow circle on some buttons only, a phone icon on the footer app button, left vs centred labels on phones, smaller cookie-banner buttons | All pages, Admin panel | Design, Admin / CMS | `1bf60f4` | [Phone: matching buttons](changes/2026-12-11/buttons-mobile-home.webp) · [Admin colours](changes/2026-12-11/admin-buttons-colours.webp) · [Button Style dropdown](changes/2026-12-11/admin-button-style-dropdown.webp) · [Test: rounded, no arrows, added "Dark green" style picked on one button](changes/2026-12-11/buttons-custom-style-test.webp). Audit of all pages at 1440px and 390px: one size and shape for every button (44px desktop, 48px phone) |
+
 ## 9 December 2026
 
 | # | Change | Page | Type | Commit | Evidence |
@@ -121,10 +127,12 @@ Each change is listed in the table below and linked to its commit. The reasons, 
 
 <!-- change-history:start -->
 
-129 changes since 07/10/2026, newest first. Each commit link opens the exact change on GitHub; locally, `git show <commit>` shows the same.
+131 changes since 07/10/2026, newest first. Each commit link opens the exact change on GitHub; locally, `git show <commit>` shows the same.
 
 | # | Date | Change | Type | Pages / areas | Files | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
+| 131 | 11 Dec 2026 | Buttons: one design for every button, set in the admin | Design, Admin / CMS, Content | Investors, Admin panel, All pages | 22 | [`1bf60f4`](https://github.com/DigitechMiner/medfaster-website/commit/1bf60f4ede8383d3aa44ab4bd763559d32ede9de) |
+| 130 | 10 Dec 2026 | Change log: www redirect now permanent, LinkedIn previews verified (row 21) | Docs | — | 1 | [`05a1ffc`](https://github.com/DigitechMiner/medfaster-website/commit/05a1ffc1cbe50575371f4353de8243f291140929) |
 | 129 | 09 Dec 2026 | Change log script: include every commit from the first day | Docs, Setup | — | 2 | [`69e244c`](https://github.com/DigitechMiner/medfaster-website/commit/69e244ca6acbc6af394edc32e49302bb33fb04ba) |
 | 128 | 09 Dec 2026 | Change log: blog share images (row 20) | Docs | — | 1 | [`0149a3d`](https://github.com/DigitechMiner/medfaster-website/commit/0149a3d13a1c6204ad9c88af79341522f8edf139) |
 | 127 | 09 Dec 2026 | Blog share images: JPEG at a crawlable address | Design | Blog | 2 | [`edf615b`](https://github.com/DigitechMiner/medfaster-website/commit/edf615b1410031fb5fc1049b39e977fa061a7de7) |
