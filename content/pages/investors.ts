@@ -2,10 +2,34 @@
 // is edited in the admin panel (Pages → Investors). The pitch deck PDF is
 // uploaded there too; it stays private and is handed out only after a visitor
 // sends their name and email.
+// The current round and the next one, as in the investor pitch deck of
+// 12 December 2026. Also used to update the live admin content (lib/cms/content-fixes.ts).
+export const FUNDING_ROUNDS = [
+  {
+    name: "Pre-Seed / Bridge",
+    status: "Now raising",
+    current: true,
+    items: [
+      { label: "Raising", value: "CAD $500K" },
+      { label: "Structure", value: "SAFE or equity" },
+      { label: "Use of funds", value: "Calgary sales, payroll float, product & compliance" },
+      { label: "Valuation", value: "CAD $3.33M–$5M post-money (indicative)" },
+      { label: "Equity offered", value: "10–15%" },
+      { label: "Runway", value: "12–18 months" },
+    ],
+  },
+  {
+    name: "Series A",
+    status: "Next round",
+    current: false,
+    items: [{ label: "Timing", value: "After our Calgary milestones are met" }],
+  },
+];
+
 export const INVESTORS_DEFAULTS = {
   seo: {
     title: "Invest in KeRaeva | AI Healthcare Workforce Platform",
-    description: "KeRaeva is raising. Download our pitch deck or talk to our team about investing in the AI-powered healthcare workforce platform for Canada.",
+    description: "KeRaeva is raising a CAD $500K pre-seed round. Download our pitch deck or talk to our team about investing in the AI healthcare workforce platform for Canada.",
   },
   // Title area at the top of the page. Quick links show beside it on large screens.
   pageHeader: {
@@ -23,9 +47,9 @@ export const INVESTORS_DEFAULTS = {
   },
   hero: {
     // Leave empty to hide the badge (e.g. when the round closes)
-    badge: "Now raising · Open to investor conversations",
+    badge: "Now raising · CAD $500K pre-seed / bridge round",
     heading: "Invest in the Future of Healthcare Staffing in Canada",
-    body: "KeRaeva is an AI-powered healthcare workforce platform connecting healthcare organizations and professionals across Canada. We're actively raising to grow our team, our reach and our product, and we'd love to talk with investors who share that vision.",
+    body: "KeRaeva is an AI-powered healthcare workforce platform connecting healthcare organizations and professionals across Canada, live in Calgary since October 2026. We're raising a CAD $500K pre-seed / bridge round to prove our Calgary economics over the next 12–18 months, and we'd love to talk with investors who share that vision.",
     deckButtonLabel: "Download Pitch Deck",
     contactButtonLabel: "Talk to Our Team",
   },
@@ -43,21 +67,12 @@ export const INVESTORS_DEFAULTS = {
         current: false,
         items: [
           { label: "Stage", value: "" },
-          { label: "Raised", value: "" },
-          { label: "Use of funds", value: "" },
+          { label: "Raised", value: "CAD $100K" },
+          { label: "Use of funds", value: "Product research & development" },
           { label: "Valuation", value: "" },
         ],
       },
-      {
-        name: "Series A",
-        status: "Now raising",
-        current: true,
-        items: [
-          { label: "Raising", value: "" },
-          { label: "Use of funds", value: "" },
-          { label: "Minimum cheque", value: "" },
-        ],
-      },
+      ...FUNDING_ROUNDS,
     ],
     previousLabel: "Previous round",
     nextLabel: "Next round",

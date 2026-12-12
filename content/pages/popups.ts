@@ -51,8 +51,8 @@ export const POPUPS_DEFAULTS = {
     // Fundraising stays off the pages hospitals and nurses use. Admin: Pages → Pop-ups → Series A → Show On Pages
     showOnPages: "/about",
     badge: "Now raising",
-    heading: "Our Series A Is **Open**",
-    body: "KeRaeva is raising its Series A to grow our team, our reach and our product across Canada. If you're interested in investing, we'd love to hear from you.",
+    heading: "Our Pre-Seed Round Is **Open**",
+    body: "KeRaeva is raising a CAD $500K pre-seed / bridge round to prove our Calgary economics and grow across Canada. If you're interested in investing, we'd love to hear from you.",
     showRoundDetails: true,
     primaryButton: { label: "Learn More & Invest", link: "/investors" },
     dismissLabel: "Maybe later",

@@ -1,4 +1,6 @@
 import type { Payload } from "payload";
+import { FUNDING_ROUNDS, INVESTORS_DEFAULTS } from "../../content/pages/investors";
+import { POPUPS_DEFAULTS } from "../../content/pages/popups";
 
 // One-off content fixes from the website review of 4 December 2026
 // (docs/WEBSITE_REVIEW_2026-12-04.md), applied to the live admin content by a
@@ -750,5 +752,49 @@ export const INVESTORS_TITLE_FIXES: Record<string, GlobalFixes> = {
 export async function applyInvestorsTitleFix(payload: Payload): Promise<string[]> {
   const done: string[] = [];
   await applyGlobalFixes(payload, INVESTORS_TITLE_FIXES, done);
+  return done;
+}
+
+// Funding, 12 December 2026 (investor pitch deck v2.11): the round now open is a
+// CAD $500K pre-seed / bridge round, and Series A comes after the Calgary
+// milestones. The live "Series A · Now raising" round becomes the pre-seed round
+// (only while it still has that exact name and status), Series A is added as the
+// next round, and the page and pop-up text change only where it is still the
+// earlier wording.
+export const FUNDING_UPDATE_FIXES: Record<string, GlobalFixes> = {
+  "page-investors": {
+    items: [
+      {
+        match: { name: "Series A", status: "Now raising", current: true },
+        set: { name: FUNDING_ROUNDS[0].name, status: FUNDING_ROUNDS[0].status, items: FUNDING_ROUNDS[0].items.map((item) => ({ ...item })) },
+      },
+    ],
+    append: [{ path: "round.rounds", key: "name", item: { ...FUNDING_ROUNDS[1], items: FUNDING_ROUNDS[1].items.map((item) => ({ ...item })) }, onlyIfFilled: true }],
+    texts: [
+      ["Now raising · Open to investor conversations", INVESTORS_DEFAULTS.hero.badge],
+      [
+        "KeRaeva is an AI-powered healthcare workforce platform connecting healthcare organizations and professionals across Canada. We're actively raising to grow our team, our reach and our product, and we'd love to talk with investors who share that vision.",
+        INVESTORS_DEFAULTS.hero.body,
+      ],
+      [
+        "KeRaeva is raising. Download our pitch deck or talk to our team about investing in the AI-powered healthcare workforce platform for Canada.",
+        INVESTORS_DEFAULTS.seo.description,
+      ],
+    ],
+  },
+  "page-popups": {
+    texts: [
+      ["Our Series A Is **Open**", POPUPS_DEFAULTS.seriesA.heading],
+      [
+        "KeRaeva is raising its Series A to grow our team, our reach and our product across Canada. If you're interested in investing, we'd love to hear from you.",
+        POPUPS_DEFAULTS.seriesA.body,
+      ],
+    ],
+  },
+};
+
+export async function applyFundingUpdate(payload: Payload): Promise<string[]> {
+  const done: string[] = [];
+  await applyGlobalFixes(payload, FUNDING_UPDATE_FIXES, done);
   return done;
 }
