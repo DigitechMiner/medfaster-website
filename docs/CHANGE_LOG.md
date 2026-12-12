@@ -22,6 +22,12 @@ To add new changes to the table, run `node scripts/change-log.mjs`. To capture b
 
 ---
 
+## 12 December 2026
+
+| # | Change | Page | Type | Commit | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| 23 | **Investors: funding details match the December pitch deck.** The round now open is a **CAD $500K pre-seed / bridge** round (SAFE or equity, 12–18 month runway, 10–15% equity, indicative CAD $3.33M–$5M post-money, funds for Calgary sales, payroll float, product & compliance), replacing "Series A · Now raising · CAD 500k · Marketing, Advertisement & Scaling". Series A now shows as the **next round**, after the Calgary milestones. Hero badge and text, search description and the About page fundraising pop-up updated to match. Seed (CAD 100k raised) unchanged. Live admin content updated by a data-only migration that changes only the earlier wording | Investors, About (pop-up) | Content | `0f65a82` | [Before](changes/2026-12-12/investors-before.webp) · [After](changes/2026-12-12/investors-after.webp) · [Pop-up after](changes/2026-12-12/popup-after.webp). Migration tested on a copy of the live content: 5 values changed on Investors, 2 in the pop-up; a second run changed nothing |
+
 ## 11 December 2026
 
 | # | Change | Page | Type | Commit | Evidence |
@@ -127,10 +133,12 @@ Each change is listed in the table below and linked to its commit. The reasons, 
 
 <!-- change-history:start -->
 
-131 changes since 07/10/2026, newest first. Each commit link opens the exact change on GitHub; locally, `git show <commit>` shows the same.
+133 changes since 07/10/2026, newest first. Each commit link opens the exact change on GitHub; locally, `git show <commit>` shows the same.
 
 | # | Date | Change | Type | Pages / areas | Files | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
+| 133 | 12 Dec 2026 | Investors: funding details from the December pitch deck | Admin / CMS, Content | Admin panel, Investors | 5 | [`0f65a82`](https://github.com/DigitechMiner/medfaster-website/commit/0f65a82b28e7b4a30872bae269c9a74c27c1eceb) |
+| 132 | 12 Dec 2026 | Change log: universal button settings (row 22) | Docs | — | 5 | [`740dcaa`](https://github.com/DigitechMiner/medfaster-website/commit/740dcaa180c3310430fa1566d5b1aa5ed2b5d2a3) |
 | 131 | 11 Dec 2026 | Buttons: one design for every button, set in the admin | Design, Admin / CMS, Content | Investors, Admin panel, All pages | 22 | [`1bf60f4`](https://github.com/DigitechMiner/medfaster-website/commit/1bf60f4ede8383d3aa44ab4bd763559d32ede9de) |
 | 130 | 10 Dec 2026 | Change log: www redirect now permanent, LinkedIn previews verified (row 21) | Docs | — | 1 | [`05a1ffc`](https://github.com/DigitechMiner/medfaster-website/commit/05a1ffc1cbe50575371f4353de8243f291140929) |
 | 129 | 09 Dec 2026 | Change log script: include every commit from the first day | Docs, Setup | — | 2 | [`69e244c`](https://github.com/DigitechMiner/medfaster-website/commit/69e244ca6acbc6af394edc32e49302bb33fb04ba) |
